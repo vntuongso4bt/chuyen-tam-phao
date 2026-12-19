@@ -44,6 +44,7 @@ BỘ NHÂN VẬT (bắt buộc dùng): {bo}
 SỰ THẬT GỐC (chỉ được dựa trên đây và kiến thức phổ thông chắc chắn): {facts}
 {loi}
 YÊU CẦU:
+- GIỌNG: đối thoại thoải mái, tự nhiên như bạn bè trêu nhau, có thể tự giễu, bất ngờ, đời thường. TRÁNH giọng thuyết giảng, giáo điều, lên lớp, "các bạn nên...". Kiến thức lộ ra qua lời cãi và bằng chứng của nhân vật; phần nhớ nhanh cuối tập chỉ tóm gọn ngắn, nhẹ nhàng.
 - 46-60 câu thoại, tổng 1100-1350 tiếng (tính theo khoảng trắng, vì tiếng Việt đọc ~4,5 tiếng/giây nên cần đủ dài để tập dài ~5 phút), mỗi câu thoại ≤ 30 tiếng, tiếng Việt tự nhiên, hài hước, nhân vật có tính cách bắt nguồn từ đặc tính thật.
 - Cấu trúc: mở bằng cảnh đang cãi nhau (hook, KHÔNG chào hỏi) → dẫn truyện (who="dan") giới thiệu không gian và nhân vật → 3 hiệp cãi nhau, mỗi hiệp có bằng chứng, bị bẻ lại, đảo thế → giải hòa mỗi bên đúng một phần → 3 điều rút ra (thẻ k=1) → 1 câu hỏi cho khán giả → lời mời theo dõi.
 - Số liệu chỉ dùng loại học phổ thông, làm tròn; KHÔNG bịa; không y học/chữa bệnh, không chính trị, không người thật.
