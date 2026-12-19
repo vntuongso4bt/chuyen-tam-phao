@@ -14,14 +14,30 @@
    "sec": 335,
    "yt": "TNde-XWj2WM",
    "fb": "2383844625733936"
+  },
+  {
+   "no": 3,
+   "title": "Ai làm cái đinh bị gỉ?",
+   "t": "2026-12-19 17:23",
+   "sec": 411,
+   "yt": "w7CDMMGCHuw",
+   "fb": "2387829305360756"
   }
  ],
- "count": 2,
+ "count": 3,
  "pending": [
   {
    "fb": "2383844625733936",
    "ans": "💡 Đáp án câu hỏi tập 2: Muối làm đá tan ở nhiệt độ thấp hơn 0°C; đá tan hút nhiệt nên hỗn hợp xuống rất lạnh, đủ làm đông kem.",
    "after": 5
+  },
+  {
+   "fb": "2387829305360756",
+   "ans": "💡 Đáp án câu hỏi tập 3: Vì hơi nước mặn dẫn điện tốt nên đẩy nhanh phản ứng giữa sắt, oxy và nước.",
+   "after": 6
   }
+ ],
+ "queue_done": [
+  "q01.json"
  ]
 }
