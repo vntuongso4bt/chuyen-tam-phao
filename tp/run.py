@@ -18,7 +18,14 @@ def main():
         if (now - last).total_seconds() < 40 * 60: print("Vừa đăng trong 40 phút, bỏ qua."); return
     day = (now.date() - datetime.date(2026, 12, 21)).days
     no = st["count"] + 1
-    if a.episode: ep = json.load(open(a.episode)); ep["no"] = no
+    qdir = "data/queue"; qfiles = sorted(f for f in os.listdir(qdir) if f.endswith(".json")) if os.path.isdir(qdir) else []
+    qnext = next((f for f in qfiles if f not in st.get("queue_done", [])), None)
+    if a.episode:
+        ep = json.load(open(a.episode)); ep["no"] = no; [l.setdefault("react", {}) for l in ep["lines"]]
+        bn = os.path.basename(a.episode)
+        if a.episode.replace("\\","/").startswith("data/queue/") and bn not in st.get("queue_done", []): st.setdefault("queue_done", []).append(bn)
+    elif qnext:
+        ep = json.load(open(os.path.join(qdir, qnext))); ep["no"] = no; [l.setdefault("react", {}) for l in ep["lines"]]; st.setdefault("queue_done", []).append(qnext); print("Dùng tập có sẵn:", qnext)
     else:
         bo = json.load(open("data/bo.json")); ep = None
         for _ in range(4):
