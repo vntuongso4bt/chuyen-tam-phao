@@ -6,7 +6,8 @@ on:
     - cron: "0 14 * * *"
   workflow_dispatch:
     inputs:
-      publish: {description: "Đăng thật (true) hay chỉ dựng xem thử (false)", default: "true"}
+      publish: {description: "Đăng thật (true) hay chỉ dựng xem thử (false)", default: "false"}
+      episode: {description: "Đường dẫn tập có sẵn để dựng thử, vd data/ep_mau_01.json (bỏ trống = AI viết)", default: ""}
 concurrency: {group: dang-tap, cancel-in-progress: false}
 permissions: {contents: write}
 jobs:
@@ -30,11 +31,13 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          EP: ${{ github.event.inputs.episode }}
           PUB: ${{ github.event.inputs.publish }}
         run: |
           H=$(date -u +%H)
           SLOT=0; [ "$H" = "11" ] && SLOT=1; [ "$H" = "14" ] && SLOT=2
           EXTRA=""; [ "$PUB" = "false" ] && EXTRA="--no-publish --force"
+          [ -n "$EP" ] && EXTRA="$EXTRA --episode $EP"
           python -m tp.run --slot $SLOT $EXTRA
       - uses: actions/upload-artifact@v4
         if: always()
