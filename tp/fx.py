@@ -234,3 +234,49 @@ def bg(t, BW, BH, r):
         for lx in (260, 780, 1180): d.rectangle([lx, 250, lx + 8, 480], fill=(60, 60, 75, 255)); d.ellipse([lx - 14, 230, lx + 22, 266], fill=(255, 240, 160, 255))
         return im
     return None
+
+
+INTRO = 3.3
+
+
+def intro(img, t, ep, font, E, wrap):
+    if t >= INTRO: return
+    img0 = img; img = img0.convert("RGBA")
+    fade = 1.0 if t < 2.8 else max(0.0, (INTRO - t) / 0.5)
+    ov = Image.new("RGBA", (W, H), (20, 10, 50, int(150 * fade))); img.alpha_composite(ov)
+    d = ImageDraw.Draw(img, "RGBA")
+    rl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); rd = ImageDraw.Draw(rl)
+    for k in range(12):
+        a = t * 0.5 + k * math.pi / 6; a2 = a + 0.13
+        rd.polygon([(W / 2, 330), (W / 2 + 1400 * math.cos(a), 330 + 1400 * math.sin(a)), (W / 2 + 1400 * math.cos(a2), 330 + 1400 * math.sin(a2))], fill=(255, 220, 90, int(46 * fade)))
+    img.alpha_composite(rl); d = ImageDraw.Draw(img, "RGBA")
+    txt = (ep.get("thumb", {}) or {}).get("text") or ep.get("title", "")
+    s = (t - 0.25) / 0.5
+    sc = 0 if s <= 0 else (1 if s >= 1 else 1 + 2.70158 * (s - 1) ** 3 + 1.70158 * (s - 1) ** 2)
+    if sc > 0.02:
+        f = font(86); lines = wrap(d, txt, f, 1100)[:3]; lh = 100; hh = lh * len(lines) + 30
+        lay = Image.new("RGBA", (1200, hh), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+        cols = [(255, 226, 70), (255, 140, 190), (120, 230, 255)]
+        for i, ln in enumerate(lines):
+            x = (1200 - ld.textlength(ln, font=f)) / 2; y = 10 + i * lh
+            for dx in range(-6, 7, 2):
+                for dy in range(-6, 7, 2): ld.text((x + dx, y + dy), ln, font=f, fill=(25, 15, 55, 255))
+            ld.text((x, y), ln, font=f, fill=cols[i % 3] + (255,))
+        w2, h2 = max(1, int(1200 * sc)), max(1, int(hh * sc)); lay = lay.resize((w2, h2), Image.BILINEAR)
+        if fade < 1: lay.putalpha(lay.getchannel("A").point(lambda v: int(v * fade)))
+        wob = 3 * math.sin(t * 6); lay = lay.rotate(wob, expand=True, resample=Image.BILINEAR)
+        img.alpha_composite(lay, (int(W / 2 - lay.width / 2), int(300 - lay.height / 2)))
+    bs = min(1, max(0, (t - 0.05) / 0.35)); by = int(-70 + 100 * (1 - (1 - bs) ** 3))
+    tag = "CHUYỆN TẦM PHÀO  •  TẬP %s" % ep.get("no", 1); f2 = font(30); tw = d.textlength(tag, font=f2) + 60
+    d.rounded_rectangle([W / 2 - tw / 2, by - 30, W / 2 + tw / 2, by + 22], 26, fill=(255, 90, 60, int(255 * fade))); d.text((W / 2 - tw / 2 + 30, by - 22), tag, font=f2, fill=(255, 255, 255, int(255 * fade)))
+    if t > 1.2:
+        p = 1 + 0.06 * math.sin(t * 9); f3 = font(int(40 * p)); sub = "Cả nhóm cãi nhau, ai đúng đây?"
+        sw = d.textlength(sub, font=f3); d.text((W / 2 - sw / 2, 500), sub, font=f3, fill=(255, 255, 255, int(255 * fade)), stroke_width=4, stroke_fill=(25, 15, 55, int(255 * fade)))
+    em = ["✨", "⭐", "💫", "❓", "❗", "🎉"]
+    for i in range(10):
+        a = t * 1.3 + i * 0.63; r = 470 + 40 * math.sin(t * 2 + i); x = W / 2 + r * math.cos(a) * 1.2; y = 330 + 250 * math.sin(a)
+        im = E(em[i % 6], int(46 + 12 * math.sin(t * 5 + i)))
+        if fade < 1: im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * fade)))
+        img.paste(im, (int(x - im.width / 2), int(y - im.height / 2)), im)
+    if t < 0.18: img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(200 * (1 - t / 0.18)))))
+    img0.paste(img.convert("RGB"))
