@@ -52,9 +52,17 @@
    "sec": 238,
    "yt": "syPbdJC686M",
    "fb": "2154547939269025"
+  },
+  {
+   "no": 8,
+   "title": "Ai làm điện thoại nóng lên?",
+   "t": "2026-12-20 14:40",
+   "sec": 240,
+   "yt": "SFNgldNRMmM",
+   "fb": "1210352411670566"
   }
  ],
- "count": 7,
+ "count": 8,
  "pending": [
   {
    "fb": "1164386476320417",
@@ -65,12 +73,18 @@
    "fb": "2154547939269025",
    "ans": "💡 Đáp án câu hỏi tập 7: Vì lúc đó Mặt Trời, Trái Đất và Mặt Trăng gần thẳng hàng nên sức kéo của hai thiên thể cộng lại, nước dâng cao hơn, gọi là triều cường.",
    "after": 10
+  },
+  {
+   "fb": "1210352411670566",
+   "ans": "💡 Đáp án câu hỏi tập 8: Vì lúc đó pin vừa nhận điện vừa xả điện, chip lại chạy nặng, nên cùng lúc có nhiều nguồn sinh nhiệt cộng dồn lại.",
+   "after": 11
   }
  ],
  "queue_done": [
   "q01.json",
   "q03.json",
   "q02.json",
-  "q04.json"
+  "q04.json",
+  "q05.json"
  ]
 }
