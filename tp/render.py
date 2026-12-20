@@ -3,6 +3,7 @@ máy quay giả, thẻ kiến thức, phụ đề karaoke."""
 import math, os, random, subprocess
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from . import fx
 
 W, H, FPS = 1280, 720, 24
 EMOJI_FONT = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
@@ -45,6 +46,8 @@ def _buildings(d, rnd, y0, col, win, w, light):
 def make_bg(theme, seed=1):
     rnd = random.Random(seed); BW, BH = W + 100, H + 50
     t = theme if isinstance(theme, str) else theme.get("theme", "ban_cong_trua")
+    if t in fx.NEWBG:
+        return fx.bg(t, BW, BH, rnd)
     if t in ("ban_cong_trua", "ban_cong_chieu", "dem"):
         sky = {"ban_cong_trua": ((110, 195, 255), (220, 244, 255)), "ban_cong_chieu": ((255, 150, 90), (255, 220, 150)), "dem": ((15, 20, 60), (60, 60, 120))}[t]
         im = grad(BW, BH, *sky); d = ImageDraw.Draw(im, "RGBA")
@@ -155,8 +158,8 @@ FX = {"angry": "💢", "shock": "❗", "sweat": "💦", "happy": "✨", "sad": "
 
 class Char:
     def __init__(s, c, idx, n):
-        s.id, s.name, s.color = c["id"], c["name"], c.get("color", "#ffffff")
-        s.size = c.get("size", 250); s.base = sticker(c["emoji"], s.size, "#ffffff")
+        s.id, s.name, s.color = c["id"], c["name"], fx.VIV[idx % len(fx.VIV)]
+        s.size = c.get("size", 250); s.base = fx.vivid(sticker(c["emoji"], s.size, "#ffffff"), 1.35); s.aura = fx.aura(s.color, s.base.width, s.base.height, 150)
         s.face = c.get("face", [0, 0.05, 1.0]); s.idx = idx
         xs = {3: [280, 640, 1000], 4: [215, 485, 800, 1065], 2: [380, 900]}.get(n) or [int(W * (i + .5) / n) for i in range(n)]
         s.x = xs[idx]; s.y = 520
@@ -221,14 +224,15 @@ def build_frames(ep, timeline, out_video, total, progress=True):
     cmd = ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p", out_video]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
     cam = np.array([W / 2, H / 2, 1.0]); li = 0; rnd = random.Random(5); blink_at = {c.id: rnd.uniform(1, 3) for c in chars}
+    ev = fx.season(); parts = fx.Parts(ev); lastli = -1
     for f in range(nf):
         t = f / FPS
         while li + 1 < len(timeline) and t >= timeline[li + 1]["t0"]: li += 1
-        L = timeline[li]; lt = t - L["t0"]; speaking = lt <= L["dur"]
+        L = timeline[li]; lt = t - L["t0"]; speaking = lt <= L["dur"]; newl = li != lastli; lastli = li
         sc = L["scene"]; ox = int(40 + 30 * math.sin(t / 7)); oy = int(15 + 8 * math.sin(t / 5))
         base = bgs[sc].crop((ox, oy, ox + W, oy + H)).convert("RGBA")
         e = float(L["env"][min(len(L["env"]) - 1, int(lt * FPS))]) if speaking and len(L["env"]) else 0.0
-        spk = byid.get(L["who"])
+        spk = byid.get(L["who"]); parts.step(spk, e, L["emo"], newl); parts.draw(parts.amb, base, emoji_img); fx.decor(base, ev, t, emoji_img)
         for c in sorted(chars, key=lambda c: c.y):
             emo = L["emo"] if c is spk else L.get("react", {}).get(c.id, "neutral")
             if t > blink_at[c.id]: blink_at[c.id] = t + rnd.uniform(2, 4.5)
@@ -239,17 +243,22 @@ def build_frames(ep, timeline, out_video, total, progress=True):
             spr = c.render(emo, o, t, c is spk, look, blink)
             sc_ = 1.0 + (0.06 + 0.05 * e) * (1 if c is spk else 0)
             bob = math.sin(t * 3 + c.idx) * (6 if c is spk else 3)
+            if c is spk: bob -= abs(math.sin(lt * 7)) * (10 + 22 * e) * (1.6 if emo == "happy" else 1)
+            if emo == "sad" and c is spk: bob += 8
+            bob += fx.enter(t, c.idx)
             if emo == "angry" and c is spk: bob += math.sin(t * 40) * 4
             if emo == "shock" and c is not spk: bob -= 8
             w2, h2 = int(spr.width * sc_), int(spr.height * sc_)
             spr2 = spr.resize((w2, h2), Image.BILINEAR) if sc_ != 1 else spr
             px, py = int(c.x - w2 / 2), int(c.y - h2 + bob + 24)
             sh = Image.new("RGBA", (w2, 40), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse([10, 4, w2 - 10, 36], fill=(0, 0, 0, 70)); base.alpha_composite(sh, (px, int(c.y - 10)))
+            ag = c.aura; base.alpha_composite(ag, (int(c.x - ag.width / 2), int(py + h2 / 2 - ag.height / 2))) if (c is spk) else None
             base.paste(spr2, (px, py), spr2)
             if emo in FX and (c is spk or emo in ("shock", "sweat", "sad")):
                 pulse = 1 + 0.15 * math.sin(t * 10); fe = emoji_img(FX[emo], int(70 * pulse)); base.paste(fe, (int(c.x + spr.width * .28), int(py + 6)), fe)
             d = ImageDraw.Draw(base, "RGBA"); nm = c.name; tw = d.textlength(nm, font=font(24)) + 28
             d.rounded_rectangle([c.x - tw / 2, c.y + 4, c.x + tw / 2, c.y + 40], 14, fill=hexrgb(c.color) + (235,)); d.text((c.x - tw / 2 + 14, c.y + 6), nm, font=font(24), fill=(255, 255, 255, 255))
+        parts.draw(parts.fg, base, emoji_img)
         frame = np.asarray(base.convert("RGB"))
         # máy quay giả
         if spk is not None:
@@ -266,7 +275,7 @@ def build_frames(ep, timeline, out_video, total, progress=True):
         if t > total - 0.8: fade = min(fade, max(0, (total - t) / 0.8))
         if t < 0.3: fade = min(fade, 0.3 + t / 0.3 * .7)
         if fade < 0.999: frame = (frame * fade).astype(np.uint8)
-        img = Image.fromarray(frame); ui = ImageDraw.Draw(img, "RGBA")
+        frame = fx.vig(frame); img = Image.fromarray(frame); ui = ImageDraw.Draw(img, "RGBA"); fx.badge(img, ev, font, emoji_img)
         if t < 3.2 and ep.get("title"):
             ui.rounded_rectangle([30, 26, 30 + ui.textlength(ep["title"], font=font(30)) + 120, 82], 20, fill=(15, 15, 30, 215)); ui.text((48, 34), f"TẬP {ep.get('no', 1)}", font=font(24), fill=(255, 200, 80, 255)); ui.text((148, 36), ep["title"], font=font(30), fill=(255, 255, 255, 255))
         if L.get("card") and lt > 0.15:
