@@ -9,6 +9,8 @@ def build(ep, out, fake=False, limit=None):
     voices = {c["id"]: c.get("voice", "hoaimy") for c in ep["characters"]}; voices["dan"] = ep.get("narrator_voice", "hoaimy")
     lines = ep["lines"][:limit] if limit else ep["lines"]
     t = 3.4; tl = []; speech = []; events = []; prev = None
+    hook = (ep.get("thumb") or {}).get("text") or ep.get("title", "")
+    hw = os.path.join(tmp, "hook.wav"); audio.tts_line(hook, voices["dan"], hw, tmp, fake); speech.append((0.55, audio.read_wav(hw))); events.append((0.3, "whoosh"))
     for i, l in enumerate(lines):
         wav = os.path.join(tmp, f"l{i}.wav"); audio.tts_line(l["text"], voices[l["who"]], wav, tmp, fake)
         w = audio.read_wav(wav); dur = len(w) / audio.SR
