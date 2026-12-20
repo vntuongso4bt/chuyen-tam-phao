@@ -245,7 +245,7 @@ def build_frames(ep, timeline, out_video, total, progress=True):
             bob = math.sin(t * 3 + c.idx) * (6 if c is spk else 3)
             if c is spk: bob -= abs(math.sin(lt * 7)) * (10 + 22 * e) * (1.6 if emo == "happy" else 1)
             if emo == "sad" and c is spk: bob += 8
-            bob += fx.enter(t, c.idx)
+            bob += fx.enter(t - 1.0, c.idx)
             if emo == "angry" and c is spk: bob += math.sin(t * 40) * 4
             if emo == "shock" and c is not spk: bob -= 8
             w2, h2 = int(spr.width * sc_), int(spr.height * sc_)
@@ -276,14 +276,16 @@ def build_frames(ep, timeline, out_video, total, progress=True):
         if t < 0.3: fade = min(fade, 0.3 + t / 0.3 * .7)
         if fade < 0.999: frame = (frame * fade).astype(np.uint8)
         frame = fx.vig(frame); img = Image.fromarray(frame); ui = ImageDraw.Draw(img, "RGBA"); fx.badge(img, ev, font, emoji_img)
-        if t < 3.2 and ep.get("title"):
+        intro = t < fx.INTRO
+        if False:
             ui.rounded_rectangle([30, 26, 30 + ui.textlength(ep["title"], font=font(30)) + 120, 82], 20, fill=(15, 15, 30, 215)); ui.text((48, 34), f"TẬP {ep.get('no', 1)}", font=font(24), fill=(255, 200, 80, 255)); ui.text((148, 36), ep["title"], font=font(30), fill=(255, 255, 255, 255))
         if L.get("card") and lt > 0.15:
             span = max(2.5, L["dur"] + 1.5) if not L["card"].get("k") else L["dur"] + 0.4
             p = min(lt - 0.15, 0.5) / 0.5 if lt - 0.15 < span - 0.5 else max(0, (span - (lt - 0.15)) / 0.5)
             if lt - 0.15 < span: draw_card(img, L["card"], p)
         prog = min(1.0, lt / max(0.1, L["dur"])) if speaking else 1.0
-        draw_subtitle(img, L["text"], prog, None if L["narr"] else spk.name, spk.color if spk else "#555", L["narr"])
+        if intro: fx.intro(img, t, ep, font, emoji_img, wrap)
+        else: draw_subtitle(img, L["text"], prog, None if L["narr"] else spk.name, spk.color if spk else "#555", L["narr"])
         pr.stdin.write(np.asarray(img).tobytes())
     pr.stdin.close(); pr.wait()
 
