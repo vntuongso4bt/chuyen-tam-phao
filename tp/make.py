@@ -8,7 +8,7 @@ def build(ep, out, fake=False, limit=None):
     os.makedirs(out, exist_ok=True); tmp = tempfile.mkdtemp(prefix="tp_")
     voices = {c["id"]: c.get("voice", "hoaimy") for c in ep["characters"]}; voices["dan"] = ep.get("narrator_voice", "hoaimy")
     lines = ep["lines"][:limit] if limit else ep["lines"]
-    t = 0.4; tl = []; speech = []; events = []; prev = None
+    t = 3.4; tl = []; speech = []; events = []; prev = None
     for i, l in enumerate(lines):
         wav = os.path.join(tmp, f"l{i}.wav"); audio.tts_line(l["text"], voices[l["who"]], wav, tmp, fake)
         w = audio.read_wav(wav); dur = len(w) / audio.SR
