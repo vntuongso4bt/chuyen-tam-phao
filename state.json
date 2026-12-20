@@ -22,9 +22,17 @@
    "sec": 411,
    "yt": "w7CDMMGCHuw",
    "fb": "2387829305360756"
+  },
+  {
+   "no": 4,
+   "title": "Ai làm ra cầu vồng?",
+   "t": "2026-12-20 02:44",
+   "sec": 381,
+   "yt": "CGU9qnB_S1A",
+   "fb": "1124959943708996"
   }
  ],
- "count": 3,
+ "count": 4,
  "pending": [
   {
    "fb": "2383844625733936",
@@ -35,9 +43,15 @@
    "fb": "2387829305360756",
    "ans": "💡 Đáp án câu hỏi tập 3: Vì hơi nước mặn dẫn điện tốt nên đẩy nhanh phản ứng giữa sắt, oxy và nước.",
    "after": 6
+  },
+  {
+   "fb": "1124959943708996",
+   "ans": "💡 Đáp án câu hỏi tập 4: Vì Mặt Trời phải đủ thấp, dưới khoảng 42 độ so với đường chân trời, thì cung cầu vồng mới nằm trên mặt đất cho ta thấy.",
+   "after": 7
   }
  ],
  "queue_done": [
-  "q01.json"
+  "q01.json",
+  "q03.json"
  ]
 }
