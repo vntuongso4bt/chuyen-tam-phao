@@ -1,7 +1,7 @@
 """Chọn bộ nhân vật, viết kịch bản (AI 1), kiểm chứng (AI 2), kiểm tra cấu trúc."""
 import json, os, random, requests
 
-THEMES = ["ban_cong_trua", "ban_cong_chieu", "dem", "trong_ly", "bep"]
+THEMES = ["ban_cong_trua", "ban_cong_chieu", "dem", "trong_ly", "bep", "phong_khach", "san_truong", "vuon", "bien", "phong_hoc", "nui", "pho"]
 EMOS = ["neutral", "happy", "angry", "shock", "smug", "sad", "sweat"]
 COLORS = ["#2b8fd6", "#d9427f", "#e8820c", "#1fa08e"]
 VOICES = ["namminh_tram", "hoaimy_cao", "namminh_nhanh", "hoaimy_tram"]
@@ -38,14 +38,14 @@ def pick_set(state, bo, day, slot):
     return random.choice(pref or pool)
 
 
-PROMPT = """Bạn là biên kịch cho kênh "Chuyện tầm phào": mỗi tập ~5 phút, 3-4 sự vật/hiện tượng sống chung trong một không gian THẬT, nói chuyện và cãi nhau rất vui, nhưng MỌI lời cãi đều đúng bản chất khoa học (cãi nhau không ra khỏi quỹ đạo hiện thực), và cuối tập người xem rút ra kiến thức đúng.
+PROMPT = """Bạn là biên kịch cho kênh "Chuyện tầm phào": mỗi tập ~4 phút, 3-4 sự vật/hiện tượng sống chung trong một không gian THẬT, nói chuyện và cãi nhau rất vui, nhưng MỌI lời cãi đều đúng bản chất khoa học (cãi nhau không ra khỏi quỹ đạo hiện thực), và cuối tập người xem rút ra kiến thức đúng.
 
 BỘ NHÂN VẬT (bắt buộc dùng): {bo}
 SỰ THẬT GỐC (chỉ được dựa trên đây và kiến thức phổ thông chắc chắn): {facts}
 {loi}
 YÊU CẦU:
 - GIỌNG: đối thoại thoải mái, tự nhiên như bạn bè trêu nhau, có thể tự giễu, bất ngờ, đời thường. TRÁNH giọng thuyết giảng, giáo điều, lên lớp, "các bạn nên...". Kiến thức lộ ra qua lời cãi và bằng chứng của nhân vật; phần nhớ nhanh cuối tập chỉ tóm gọn ngắn, nhẹ nhàng.
-- 46-60 câu thoại, tổng 1100-1350 tiếng (tính theo khoảng trắng, vì tiếng Việt đọc ~4,5 tiếng/giây nên cần đủ dài để tập dài ~5 phút), mỗi câu thoại ≤ 30 tiếng, tiếng Việt tự nhiên, hài hước, nhân vật có tính cách bắt nguồn từ đặc tính thật.
+- 30-40 câu thoại, tổng 760-860 tiếng (tính theo khoảng trắng; giọng đọc nhanh nên cần đúng chừng đó để tập dài ~4 phút), mỗi câu thoại ≤ 28 tiếng, khoa học vừa phải: chỉ 2-3 ý chính, lồng vào lời cãi, không giảng giải, tiếng Việt tự nhiên, hài hước, nhân vật có tính cách bắt nguồn từ đặc tính thật.
 - Cấu trúc: mở bằng cảnh đang cãi nhau (hook, KHÔNG chào hỏi) → dẫn truyện (who="dan") giới thiệu không gian và nhân vật → 3 hiệp cãi nhau, mỗi hiệp có bằng chứng, bị bẻ lại, đảo thế → giải hòa mỗi bên đúng một phần → 3 điều rút ra (thẻ k=1) → 1 câu hỏi cho khán giả → lời mời theo dõi.
 - Số liệu chỉ dùng loại học phổ thông, làm tròn; KHÔNG bịa; không y học/chữa bệnh, không chính trị, không người thật.
 - Mỗi lần nhắc kiến thức quan trọng đặt "card": {{"t":"KIẾN THỨC","s":"một câu ngắn ≤ 90 ký tự"}} (có 4-7 thẻ). 3 thẻ rút ra có "k":1 và t là "RÚT RA 1/2/3".
@@ -65,7 +65,7 @@ def check_structure(ep, n_chars):
     ids = {c["id"] for c in ep["characters"]}
     assert 3 <= len(ep["characters"]) <= 4, "số nhân vật"
     L = ep["lines"]; words = sum(len(l["text"].split()) for l in L)
-    assert 40 <= len(L) <= 72, f"số câu {len(L)}"; assert 950 <= words <= 1550, f"số từ {words}"
+    assert 28 <= len(L) <= 50, f"số câu {len(L)}"; assert 680 <= words <= 1000, f"số từ {words}"
     for l in L:
         assert l["who"] in ids or l["who"] == "dan", "who sai " + str(l["who"])
         assert l.get("emo", "neutral") in EMOS, "emo sai"; assert 0 <= l.get("scene", 0) < len(ep["scenes"]), "scene sai"
