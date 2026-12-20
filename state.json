@@ -36,29 +36,33 @@
    "title": "Vì sao đường tan trong nước?",
    "t": "2026-12-20 03:20",
    "sec": 302
+  },
+  {
+   "no": 6,
+   "title": "Vì sao nồi áp suất nấu nhanh hơn?",
+   "t": "2026-12-20 05:07",
+   "sec": 294,
+   "yt": "83kDoYrsTI4",
+   "fb": "1164386476320417"
   }
  ],
- "count": 5,
+ "count": 6,
  "pending": [
-  {
-   "fb": "2383844625733936",
-   "ans": "💡 Đáp án câu hỏi tập 2: Muối làm đá tan ở nhiệt độ thấp hơn 0°C; đá tan hút nhiệt nên hỗn hợp xuống rất lạnh, đủ làm đông kem.",
-   "after": 5
-  },
-  {
-   "fb": "2387829305360756",
-   "ans": "💡 Đáp án câu hỏi tập 3: Vì hơi nước mặn dẫn điện tốt nên đẩy nhanh phản ứng giữa sắt, oxy và nước.",
-   "after": 6
-  },
   {
    "fb": "1124959943708996",
    "ans": "💡 Đáp án câu hỏi tập 4: Vì Mặt Trời phải đủ thấp, dưới khoảng 42 độ so với đường chân trời, thì cung cầu vồng mới nằm trên mặt đất cho ta thấy.",
    "after": 7
+  },
+  {
+   "fb": "1164386476320417",
+   "ans": "💡 Đáp án câu hỏi tập 6: Vì trên cao áp suất thấp nên nước sôi dưới 100°C, chưa đủ nóng để làm chín gạo.",
+   "after": 9
   }
  ],
  "queue_done": [
   "q01.json",
   "q03.json",
-  "q09.json"
+  "q09.json",
+  "q02.json"
  ]
 }
