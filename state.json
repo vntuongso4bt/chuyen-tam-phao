@@ -68,15 +68,18 @@
    "sec": 241,
    "yt": "p6EP-AYCKvU",
    "fb": "2489452638543650"
+  },
+  {
+   "no": 10,
+   "title": "Ăn ớt sao lại thấy cháy miệng?",
+   "t": "2026-12-21 14:43",
+   "sec": 236,
+   "yt": "C5J9VlHHEAU",
+   "fb": "1158728333585330"
   }
  ],
- "count": 9,
+ "count": 10,
  "pending": [
-  {
-   "fb": "2154547939269025",
-   "ans": "💡 Đáp án câu hỏi tập 7: Vì lúc đó Mặt Trời, Trái Đất và Mặt Trăng gần thẳng hàng nên sức kéo của hai thiên thể cộng lại, nước dâng cao hơn, gọi là triều cường.",
-   "after": 10
-  },
   {
    "fb": "1210352411670566",
    "ans": "💡 Đáp án câu hỏi tập 8: Vì lúc đó pin vừa nhận điện vừa xả điện, chip lại chạy nặng, nên cùng lúc có nhiều nguồn sinh nhiệt cộng dồn lại.",
@@ -86,6 +89,11 @@
    "fb": "2489452638543650",
    "ans": "💡 Đáp án câu hỏi tập 9: Vì lên cao áp suất không khí giảm nên khí trong bóng nở ra, vỏ bóng căng hết cỡ rồi bục.",
    "after": 12
+  },
+  {
+   "fb": "1158728333585330",
+   "ans": "💡 Đáp án câu hỏi tập 10: Vì não tưởng miệng đang bị bỏng nên kích hoạt cơ chế làm mát và bảo vệ: đổ mồ hôi cho mát, chảy nước mũi và nước mắt để rửa trôi chất kích thích.",
+   "after": 13
   }
  ],
  "queue_done": [
@@ -94,6 +102,7 @@
   "q02.json",
   "q04.json",
   "q05.json",
-  "q06.json"
+  "q06.json",
+  "q07.json"
  ]
 }
