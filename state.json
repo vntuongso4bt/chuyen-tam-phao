@@ -60,15 +60,18 @@
    "sec": 240,
    "yt": "SFNgldNRMmM",
    "fb": "1210352411670566"
+  },
+  {
+   "no": 9,
+   "title": "Vì sao bóng bay lên được?",
+   "t": "2026-12-21 05:28",
+   "sec": 241,
+   "yt": "p6EP-AYCKvU",
+   "fb": "2489452638543650"
   }
  ],
- "count": 8,
+ "count": 9,
  "pending": [
-  {
-   "fb": "1164386476320417",
-   "ans": "💡 Đáp án câu hỏi tập 6: Vì trên cao áp suất thấp nên nước sôi dưới 100°C, chưa đủ nóng để làm chín gạo.",
-   "after": 9
-  },
   {
    "fb": "2154547939269025",
    "ans": "💡 Đáp án câu hỏi tập 7: Vì lúc đó Mặt Trời, Trái Đất và Mặt Trăng gần thẳng hàng nên sức kéo của hai thiên thể cộng lại, nước dâng cao hơn, gọi là triều cường.",
@@ -78,6 +81,11 @@
    "fb": "1210352411670566",
    "ans": "💡 Đáp án câu hỏi tập 8: Vì lúc đó pin vừa nhận điện vừa xả điện, chip lại chạy nặng, nên cùng lúc có nhiều nguồn sinh nhiệt cộng dồn lại.",
    "after": 11
+  },
+  {
+   "fb": "2489452638543650",
+   "ans": "💡 Đáp án câu hỏi tập 9: Vì lên cao áp suất không khí giảm nên khí trong bóng nở ra, vỏ bóng căng hết cỡ rồi bục.",
+   "after": 12
   }
  ],
  "queue_done": [
@@ -85,6 +93,7 @@
   "q03.json",
   "q02.json",
   "q04.json",
-  "q05.json"
+  "q05.json",
+  "q06.json"
  ]
 }
