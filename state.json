@@ -84,15 +84,18 @@
    "sec": 220,
    "yt": "w79N5SpjwkA",
    "fb": "29791612673833781"
+  },
+  {
+   "no": 12,
+   "title": "Vì sao có mùa nóng, mùa lạnh?",
+   "t": "2026-12-22 14:40",
+   "sec": 220,
+   "yt": "FpMndVar0rA",
+   "fb": "2072568246774642"
   }
  ],
- "count": 11,
+ "count": 12,
  "pending": [
-  {
-   "fb": "2489452638543650",
-   "ans": "💡 Đáp án câu hỏi tập 9: Vì lên cao áp suất không khí giảm nên khí trong bóng nở ra, vỏ bóng căng hết cỡ rồi bục.",
-   "after": 12
-  },
   {
    "fb": "1158728333585330",
    "ans": "💡 Đáp án câu hỏi tập 10: Vì não tưởng miệng đang bị bỏng nên kích hoạt cơ chế làm mát và bảo vệ: đổ mồ hôi cho mát, chảy nước mũi và nước mắt để rửa trôi chất kích thích.",
@@ -102,6 +105,11 @@
    "fb": "29791612673833781",
    "ans": "💡 Đáp án câu hỏi tập 11: Vì tiếng sấm phát ra dọc cả đường đi dài của tia sét. Ở gần, âm từ mọi đoạn tới tai gần như cùng lúc nên nghe một tiếng nổ. Ở xa, âm từ các đoạn gần và xa tới lệch nhau nên kéo thành tiếng rền.",
    "after": 14
+  },
+  {
+   "fb": "2072568246774642",
+   "ans": "💡 Đáp án câu hỏi tập 12: Vì trục Trái Đất nghiêng: vào mùa hè, nửa cầu đó ngả về phía Mặt Trời nên Mặt Trời vạch một đường dài và cao hơn trên bầu trời, ở trên đường chân trời lâu hơn, nên ngày dài.",
+   "after": 15
   }
  ],
  "queue_done": [
@@ -112,6 +120,7 @@
   "q05.json",
   "q06.json",
   "q07.json",
-  "q08.json"
+  "q08.json",
+  "q09.json"
  ]
 }
