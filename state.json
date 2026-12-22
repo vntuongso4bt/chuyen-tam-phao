@@ -76,15 +76,18 @@
    "sec": 236,
    "yt": "C5J9VlHHEAU",
    "fb": "1158728333585330"
+  },
+  {
+   "no": 11,
+   "title": "Vì sao thấy chớp trước, nghe sấm sau?",
+   "t": "2026-12-22 05:20",
+   "sec": 220,
+   "yt": "w79N5SpjwkA",
+   "fb": "29791612673833781"
   }
  ],
- "count": 10,
+ "count": 11,
  "pending": [
-  {
-   "fb": "1210352411670566",
-   "ans": "💡 Đáp án câu hỏi tập 8: Vì lúc đó pin vừa nhận điện vừa xả điện, chip lại chạy nặng, nên cùng lúc có nhiều nguồn sinh nhiệt cộng dồn lại.",
-   "after": 11
-  },
   {
    "fb": "2489452638543650",
    "ans": "💡 Đáp án câu hỏi tập 9: Vì lên cao áp suất không khí giảm nên khí trong bóng nở ra, vỏ bóng căng hết cỡ rồi bục.",
@@ -94,6 +97,11 @@
    "fb": "1158728333585330",
    "ans": "💡 Đáp án câu hỏi tập 10: Vì não tưởng miệng đang bị bỏng nên kích hoạt cơ chế làm mát và bảo vệ: đổ mồ hôi cho mát, chảy nước mũi và nước mắt để rửa trôi chất kích thích.",
    "after": 13
+  },
+  {
+   "fb": "29791612673833781",
+   "ans": "💡 Đáp án câu hỏi tập 11: Vì tiếng sấm phát ra dọc cả đường đi dài của tia sét. Ở gần, âm từ mọi đoạn tới tai gần như cùng lúc nên nghe một tiếng nổ. Ở xa, âm từ các đoạn gần và xa tới lệch nhau nên kéo thành tiếng rền.",
+   "after": 14
   }
  ],
  "queue_done": [
@@ -103,6 +111,7 @@
   "q04.json",
   "q05.json",
   "q06.json",
-  "q07.json"
+  "q07.json",
+  "q08.json"
  ]
 }
