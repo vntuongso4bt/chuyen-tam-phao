@@ -108,15 +108,18 @@
    "sec": 219,
    "yt": "Oba65rtP_x8",
    "fb": "1411383280919277"
+  },
+  {
+   "no": 15,
+   "title": "Vì sao bột bánh mì lại phình to?",
+   "t": "2026-12-23 14:41",
+   "sec": 216,
+   "yt": "O5Jk71xSiYc",
+   "fb": "2554726295019966"
   }
  ],
- "count": 14,
+ "count": 15,
  "pending": [
-  {
-   "fb": "2072568246774642",
-   "ans": "💡 Đáp án câu hỏi tập 12: Vì trục Trái Đất nghiêng: vào mùa hè, nửa cầu đó ngả về phía Mặt Trời nên Mặt Trời vạch một đường dài và cao hơn trên bầu trời, ở trên đường chân trời lâu hơn, nên ngày dài.",
-   "after": 15
-  },
   {
    "fb": "1479868521002317",
    "ans": "💡 Đáp án câu hỏi tập 13: Vì nước có muối đóng băng ở nhiệt độ thấp hơn nước thường, nên muối làm băng tan ra ở những ngày hơi lạnh. Nhưng nếu trời lạnh sâu hơn nữa thì muối cũng hết tác dụng.",
@@ -126,6 +129,11 @@
    "fb": "1411383280919277",
    "ans": "💡 Đáp án câu hỏi tập 14: Vì các viên sáng được đẩy ra từ tâm vụ nổ đều theo mọi hướng với cùng lực, nên chúng bay đều ra xa và tạo thành hình cầu.",
    "after": 17
+  },
+  {
+   "fb": "2554726295019966",
+   "ans": "💡 Đáp án câu hỏi tập 15: Vì nhào kỹ làm các sợi protein trong bột kết nối thành mạng gluten chắc và đàn hồi, đủ sức giữ khí để bánh nở xốp.",
+   "after": 18
   }
  ],
  "queue_done": [
@@ -139,6 +147,7 @@
   "q08.json",
   "q09.json",
   "q10.json",
-  "q11.json"
+  "q11.json",
+  "q12.json"
  ]
 }
