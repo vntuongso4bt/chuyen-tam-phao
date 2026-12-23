@@ -100,15 +100,18 @@
    "sec": 219,
    "yt": "fPcM0CAd7xQ",
    "fb": "1479868521002317"
+  },
+  {
+   "no": 14,
+   "title": "Vì sao pháo hoa lại nhiều màu thế?",
+   "t": "2026-12-23 12:12",
+   "sec": 219,
+   "yt": "Oba65rtP_x8",
+   "fb": "1411383280919277"
   }
  ],
- "count": 13,
+ "count": 14,
  "pending": [
-  {
-   "fb": "29791612673833781",
-   "ans": "💡 Đáp án câu hỏi tập 11: Vì tiếng sấm phát ra dọc cả đường đi dài của tia sét. Ở gần, âm từ mọi đoạn tới tai gần như cùng lúc nên nghe một tiếng nổ. Ở xa, âm từ các đoạn gần và xa tới lệch nhau nên kéo thành tiếng rền.",
-   "after": 14
-  },
   {
    "fb": "2072568246774642",
    "ans": "💡 Đáp án câu hỏi tập 12: Vì trục Trái Đất nghiêng: vào mùa hè, nửa cầu đó ngả về phía Mặt Trời nên Mặt Trời vạch một đường dài và cao hơn trên bầu trời, ở trên đường chân trời lâu hơn, nên ngày dài.",
@@ -118,6 +121,11 @@
    "fb": "1479868521002317",
    "ans": "💡 Đáp án câu hỏi tập 13: Vì nước có muối đóng băng ở nhiệt độ thấp hơn nước thường, nên muối làm băng tan ra ở những ngày hơi lạnh. Nhưng nếu trời lạnh sâu hơn nữa thì muối cũng hết tác dụng.",
    "after": 16
+  },
+  {
+   "fb": "1411383280919277",
+   "ans": "💡 Đáp án câu hỏi tập 14: Vì các viên sáng được đẩy ra từ tâm vụ nổ đều theo mọi hướng với cùng lực, nên chúng bay đều ra xa và tạo thành hình cầu.",
+   "after": 17
   }
  ],
  "queue_done": [
@@ -130,6 +138,7 @@
   "q07.json",
   "q08.json",
   "q09.json",
-  "q10.json"
+  "q10.json",
+  "q11.json"
  ]
 }
