@@ -132,15 +132,18 @@
    "sec": 212,
    "yt": "oDgnJMacsq4",
    "fb": "1999307811040994"
+  },
+  {
+   "no": 18,
+   "title": "Vì sao nghe giọng mình ghi âm lại thấy lạ?",
+   "t": "2026-12-24 14:40",
+   "sec": 213,
+   "yt": "fmR46u3-gTM",
+   "fb": "1806015427177531"
   }
  ],
- "count": 17,
+ "count": 18,
  "pending": [
-  {
-   "fb": "2554726295019966",
-   "ans": "💡 Đáp án câu hỏi tập 15: Vì nhào kỹ làm các sợi protein trong bột kết nối thành mạng gluten chắc và đàn hồi, đủ sức giữ khí để bánh nở xốp.",
-   "after": 18
-  },
   {
    "fb": "1740987280927403",
    "ans": "💡 Đáp án câu hỏi tập 16: Vì muối còn đọng lại trên da và tóc khi nước bốc hơi, hút ẩm và làm bề mặt khô, rít. Tắm lại bằng nước ngọt sẽ rửa trôi muối.",
@@ -150,6 +153,11 @@
    "fb": "1999307811040994",
    "ans": "💡 Đáp án câu hỏi tập 17: Vì cửa có lớp lưới kim loại với các lỗ nhỏ hơn bước sóng vi ba nên sóng bị chặn lại, còn ánh sáng có bước sóng ngắn hơn nhiều nên đi lọt qua các lỗ đó.",
    "after": 20
+  },
+  {
+   "fb": "1806015427177531",
+   "ans": "💡 Đáp án câu hỏi tập 18: Vì phòng tắm nhỏ, tường cứng nên âm thanh dội lại nhiều lần, tạo tiếng vang nhẹ làm giọng đầy và vang hơn. Tiếng vang che bớt lỗi nên nghe hay hơn.",
+   "after": 21
   }
  ],
  "queue_done": [
@@ -166,6 +174,7 @@
   "q11.json",
   "q12.json",
   "q13.json",
-  "q14.json"
+  "q14.json",
+  "q15.json"
  ]
 }
