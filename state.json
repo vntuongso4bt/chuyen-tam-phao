@@ -124,15 +124,18 @@
    "sec": 215,
    "yt": "_G2h4kR0zpw",
    "fb": "1740987280927403"
+  },
+  {
+   "no": 17,
+   "title": "Vì sao lò vi sóng làm nóng được cơm?",
+   "t": "2026-12-24 12:12",
+   "sec": 212,
+   "yt": "oDgnJMacsq4",
+   "fb": "1999307811040994"
   }
  ],
- "count": 16,
+ "count": 17,
  "pending": [
-  {
-   "fb": "1411383280919277",
-   "ans": "💡 Đáp án câu hỏi tập 14: Vì các viên sáng được đẩy ra từ tâm vụ nổ đều theo mọi hướng với cùng lực, nên chúng bay đều ra xa và tạo thành hình cầu.",
-   "after": 17
-  },
   {
    "fb": "2554726295019966",
    "ans": "💡 Đáp án câu hỏi tập 15: Vì nhào kỹ làm các sợi protein trong bột kết nối thành mạng gluten chắc và đàn hồi, đủ sức giữ khí để bánh nở xốp.",
@@ -142,6 +145,11 @@
    "fb": "1740987280927403",
    "ans": "💡 Đáp án câu hỏi tập 16: Vì muối còn đọng lại trên da và tóc khi nước bốc hơi, hút ẩm và làm bề mặt khô, rít. Tắm lại bằng nước ngọt sẽ rửa trôi muối.",
    "after": 19
+  },
+  {
+   "fb": "1999307811040994",
+   "ans": "💡 Đáp án câu hỏi tập 17: Vì cửa có lớp lưới kim loại với các lỗ nhỏ hơn bước sóng vi ba nên sóng bị chặn lại, còn ánh sáng có bước sóng ngắn hơn nhiều nên đi lọt qua các lỗ đó.",
+   "after": 20
   }
  ],
  "queue_done": [
@@ -157,6 +165,7 @@
   "q10.json",
   "q11.json",
   "q12.json",
-  "q13.json"
+  "q13.json",
+  "q14.json"
  ]
 }
