@@ -43,11 +43,15 @@ def main():
         except Exception as e: print("YouTube lỗi:", str(e)[:200])
         try:
             rec["fb"] = publish.post_facebook(final, f"{out}/thumb.jpg", title, cap)
-            st.setdefault("pending", []).append({"fb": rec["fb"], "ans": f"💡 Đáp án câu hỏi tập {no}: {ep.get('answer','')}", "after": no + 3})
+            st.setdefault("pending", []).append({"fb": rec["fb"], "ans": f"💡 Đáp án câu hỏi tập {no}: {ep.get('answer','')}", "after": no + 1, "yt": rec.get("yt")})
         except Exception as e: print("Facebook lỗi:", str(e)[:200])
         for p in list(st.get("pending", [])):
             if no >= p["after"] and p["fb"] != rec.get("fb"):
-                if publish.comment_facebook(p["fb"], p["ans"]): st["pending"].remove(p)
+                ok = publish.comment_facebook(p["fb"], p["ans"])
+                if p.get("yt") and not p.get("yt_done"):
+                    try: p["yt_done"] = publish.comment_youtube(p["yt"], p["ans"])
+                    except Exception as e: print("YT bình luận lỗi:", str(e)[:150]); p["yt_done"] = True
+                if ok: st["pending"].remove(p)
     st["count"] = no; st["history"].append(rec); st["history"] = st["history"][-120:]
     json.dump(st, open(STATE, "w"), ensure_ascii=False, indent=1); print(rec)
 
