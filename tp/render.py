@@ -162,7 +162,8 @@ class Char:
         s.size = c.get("size", 250); s.base = fx.vivid(sticker(c["emoji"], s.size, "#ffffff"), 1.35); s.aura = fx.aura(s.color, s.base.width, s.base.height, 150)
         s.face = c.get("face", [0, 0.05, 1.0]); s.idx = idx
         xs = {3: [280, 640, 1000], 4: [215, 485, 800, 1065], 2: [380, 900]}.get(n) or [int(W * (i + .5) / n) for i in range(n)]
-        s.x = xs[idx]; s.y = 520
+        s.x = xs[idx]; s.y = 520; s.k = 1.0; s.phi = 0.0
+        a = np.asarray(s.base).copy(); a[..., :3] = (a[..., :3] * 0.5).astype(np.uint8); s.back = Image.fromarray(a, "RGBA").transpose(Image.FLIP_LEFT_RIGHT)
 
     def render(s, emo, o, t, speaking, look, blink):
         im = s.base.copy(); w, h = im.size
@@ -215,6 +216,30 @@ def envelope(wav, n):
     e = e / (np.percentile(e, 92) + 1e-6); return np.clip(e, 0, 1)
 
 
+def ring_pos(phi):
+    """Vòng quay 3D giả: phi=0 là điểm gần khán giả nhất. Trả (x, độ gần k 0..1)."""
+    phi %= 2 * math.pi
+    return W / 2 + 430 * math.sin(phi) + 150 * math.sin(phi / 2), (math.cos(phi) + 1) / 2
+
+
+def cast_focus(L, chars, lt):
+    """Câu dẫn 'Bốn nhân vật hôm nay: A, B, C, D': đọc tên ai thì zoom vào người đó. Trả (nhân vật, độ zoom 0..1, tiến độ)."""
+    if not L.get("narr") or "nhân vật hôm nay" not in L["text"]: return None, 0.0, 0.0
+    tx = L["text"]; n = max(1, len(tx)); dur = max(0.5, L["dur"]); base = tx.find("hôm nay")
+    pos = []
+    for c in chars:
+        p = tx.find(c.name, base)
+        if p >= 0: pos.append((p, c))
+    pos.sort(key=lambda x: x[0])
+    for k, (p, c) in enumerate(pos):
+        a = p / n * dur - 0.15
+        b = (pos[k + 1][0] / n * dur - 0.15) if k + 1 < len(pos) else (p + len(c.name)) / n * dur + 0.9
+        if a <= lt < b:
+            h = min(1.0, (lt - a) / 0.25, (b - lt) / 0.2 + 0.0)
+            return c, max(0.0, min(1.0, h)), (lt - a) / max(0.3, b - a)
+    return None, 0.0, 0.0
+
+
 def build_frames(ep, timeline, out_video, total, progress=True):
     """timeline: list dict {i, t0, dur, env(np), who, text, emo, card, scene, react, narr}"""
     chars = [Char(c, i, len(ep["characters"])) for i, c in enumerate(ep["characters"])]
@@ -223,7 +248,7 @@ def build_frames(ep, timeline, out_video, total, progress=True):
     nf = int(total * FPS) + 1
     cmd = ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p", out_video]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
-    cam = np.array([W / 2, H / 2, 1.0]); li = 0; rnd = random.Random(5); blink_at = {c.id: rnd.uniform(1, 3) for c in chars}
+    cam = np.array([W / 2, H / 2, 1.0]); li = 0; rot = 0.0; tw0 = {}; rnd = random.Random(5); blink_at = {c.id: rnd.uniform(1, 3) for c in chars}
     ev = fx.season(); parts = fx.Parts(ev); lastli = -1
     for f in range(nf):
         t = f / FPS
@@ -231,9 +256,14 @@ def build_frames(ep, timeline, out_video, total, progress=True):
         L = timeline[li]; lt = t - L["t0"]; speaking = lt <= L["dur"]; newl = li != lastli; lastli = li
         sc = L["scene"]; ox = int(40 + 30 * math.sin(t / 7)); oy = int(15 + 8 * math.sin(t / 5))
         base = bgs[sc].crop((ox, oy, ox + W, oy + H)).convert("RGBA")
-        e = float(L["env"][min(len(L["env"]) - 1, int(lt * FPS))]) if speaking and len(L["env"]) else 0.0
-        spk = byid.get(L["who"]); parts.step(spk, e, L["emo"], newl); parts.draw(parts.amb, base, emoji_img); fx.decor(base, ev, t, emoji_img)
-        for c in sorted(chars, key=lambda c: c.y):
+        e = float(L["env"][min(len(L["env"]) - 1, max(0, int(lt * FPS)))]) if speaking and len(L["env"]) else 0.0
+        spk = byid.get(L["who"]); feat, hl, fp = cast_focus(L, chars, lt); parts.step(spk, e, L["emo"], newl); parts.draw(parts.amb, base, emoji_img); fx.decor(base, ev, t, emoji_img)
+        foc = feat or spk
+        if foc is not None:
+            tgt = -2 * math.pi * foc.idx / len(chars); dd = (tgt - rot + math.pi) % (2 * math.pi) - math.pi; rot += dd * 0.14
+        for c in chars:
+            c.phi = 2 * math.pi * c.idx / len(chars) + rot; c.x, c.k = ring_pos(c.phi); c.y = 520 - 70 * (1 - c.k)
+        for c in sorted(chars, key=lambda c: c.k):
             emo = L["emo"] if c is spk else L.get("react", {}).get(c.id, "neutral")
             if t > blink_at[c.id]: blink_at[c.id] = t + rnd.uniform(2, 4.5)
             blink = abs(((t * 1.0) + c.idx * 1.3) % 3.7) < 0.12
@@ -241,7 +271,13 @@ def build_frames(ep, timeline, out_video, total, progress=True):
             look = (0.0, 0.0)
             if spk is not None and c is not spk: look = (1.0 if spk.x > c.x else -1.0, 0.2)
             spr = c.render(emo, o, t, c is spk, look, blink)
-            sc_ = 1.0 + (0.06 + 0.05 * e) * (1 if c is spk else 0)
+            sc_ = (1.0 + (0.06 + 0.05 * e) * (1 if c is spk else 0) + (0.08 * hl if c is feat else 0)) * (0.64 + 0.48 * c.k)
+            th = 0.0
+            if c is feat: th = 2 * math.pi * ease(min(1.0, max(0.0, fp)))
+            elif c is spk and not L["narr"]:
+                tw0.setdefault(c.id, t)
+                if t - tw0[c.id] < 0.6: th = 2 * math.pi * ease((t - tw0[c.id]) / 0.6)
+            wx = math.cos(th); yaw = math.cos(min(0.65, 0.65 * abs(math.sin(c.phi))))
             bob = math.sin(t * 3 + c.idx) * (6 if c is spk else 3)
             if c is spk: bob -= abs(math.sin(lt * 7)) * (10 + 22 * e) * (1.6 if emo == "happy" else 1)
             if emo == "sad" and c is spk: bob += 8
@@ -249,10 +285,12 @@ def build_frames(ep, timeline, out_video, total, progress=True):
             if emo == "angry" and c is spk: bob += math.sin(t * 40) * 4
             if emo == "shock" and c is not spk: bob -= 8
             w2, h2 = int(spr.width * sc_), int(spr.height * sc_)
-            spr2 = spr.resize((w2, h2), Image.BILINEAR) if sc_ != 1 else spr
+            if wx < -0.02: spr = c.back
+            w2 = max(6, int(w2 * yaw * max(0.05, abs(wx))))
+            spr2 = spr.resize((w2, h2), Image.BILINEAR)
             px, py = int(c.x - w2 / 2), int(c.y - h2 + bob + 24)
-            sh = Image.new("RGBA", (w2, 40), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse([10, 4, w2 - 10, 36], fill=(0, 0, 0, 70)); base.alpha_composite(sh, (px, int(c.y - 10)))
-            ag = c.aura; base.alpha_composite(ag, (int(c.x - ag.width / 2), int(py + h2 / 2 - ag.height / 2))) if (c is spk) else None
+            sh = Image.new("RGBA", (w2, 40), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse([w2 // 6, 4, w2 - w2 // 6, 36], fill=(0, 0, 0, 70)); base.alpha_composite(sh, (px, int(c.y - 10)))
+            ag = c.aura; base.alpha_composite(ag, (int(c.x - ag.width / 2), int(py + h2 / 2 - ag.height / 2))) if (c is spk or c is feat) else None
             base.paste(spr2, (px, py), spr2)
             if emo in FX and (c is spk or emo in ("shock", "sweat", "sad")):
                 pulse = 1 + 0.15 * math.sin(t * 10); fe = emoji_img(FX[emo], int(70 * pulse)); base.paste(fe, (int(c.x + spr.width * .28), int(py + 6)), fe)
@@ -264,7 +302,8 @@ def build_frames(ep, timeline, out_video, total, progress=True):
         if spk is not None:
             tz = 1.02 + 0.03 * e + (0.05 if L["emo"] in ("shock", "angry") else 0); tx, ty = spk.x * .6 + W / 2 * .4, 400
         else: tz, tx, ty = 1.0, W / 2, H / 2
-        cam += (np.array([tx, ty, tz]) - cam) * 0.08; z = cam[2]
+        if feat is not None: tz, tx, ty = 1.0 + 0.6 * hl, feat.x, 410
+        cam += (np.array([tx, ty, tz]) - cam) * (0.22 if feat is not None else 0.08); z = cam[2]
         cx = min(max(cam[0], W / (2 * z)), W - W / (2 * z)); cy = min(max(cam[1], H / (2 * z)), H - H / (2 * z))
         M = np.float32([[z, 0, W / 2 - z * cx], [0, z, H / 2 - z * cy]])
         frame = cv2.warpAffine(frame, M, (W, H), flags=cv2.INTER_LINEAR)
