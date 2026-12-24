@@ -33,3 +33,12 @@ def post_youtube(video, thumb, title, desc, tags):
         with open(thumb, "rb") as t: requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}", headers={**h, "Content-Type": "image/jpeg"}, data=t, timeout=120)
     except Exception as e: print("thumb lỗi", e)
     print(f"YouTube {vid}: yêu cầu public → thực tế {st}"); return vid
+
+
+def comment_youtube(video_id, text):
+    """Bình luận đáp án dưới video YouTube (cần quyền youtube.force-ssl; lỗi thì bỏ qua)."""
+    h = {"Authorization": "Bearer " + _yt_token(), "Content-Type": "application/json"}
+    body = {"snippet": {"videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": text}}}}
+    r = requests.post("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet", headers=h, data=json.dumps(body), timeout=60)
+    if not r.ok: print("YT comment", r.status_code, r.text[:150])
+    return r.ok
