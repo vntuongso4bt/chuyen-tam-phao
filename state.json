@@ -116,15 +116,18 @@
    "sec": 216,
    "yt": "O5Jk71xSiYc",
    "fb": "2554726295019966"
+  },
+  {
+   "no": 16,
+   "title": "Nước sông ngọt, vì sao nước biển lại mặn?",
+   "t": "2026-12-24 05:21",
+   "sec": 215,
+   "yt": "_G2h4kR0zpw",
+   "fb": "1740987280927403"
   }
  ],
- "count": 15,
+ "count": 16,
  "pending": [
-  {
-   "fb": "1479868521002317",
-   "ans": "💡 Đáp án câu hỏi tập 13: Vì nước có muối đóng băng ở nhiệt độ thấp hơn nước thường, nên muối làm băng tan ra ở những ngày hơi lạnh. Nhưng nếu trời lạnh sâu hơn nữa thì muối cũng hết tác dụng.",
-   "after": 16
-  },
   {
    "fb": "1411383280919277",
    "ans": "💡 Đáp án câu hỏi tập 14: Vì các viên sáng được đẩy ra từ tâm vụ nổ đều theo mọi hướng với cùng lực, nên chúng bay đều ra xa và tạo thành hình cầu.",
@@ -134,6 +137,11 @@
    "fb": "2554726295019966",
    "ans": "💡 Đáp án câu hỏi tập 15: Vì nhào kỹ làm các sợi protein trong bột kết nối thành mạng gluten chắc và đàn hồi, đủ sức giữ khí để bánh nở xốp.",
    "after": 18
+  },
+  {
+   "fb": "1740987280927403",
+   "ans": "💡 Đáp án câu hỏi tập 16: Vì muối còn đọng lại trên da và tóc khi nước bốc hơi, hút ẩm và làm bề mặt khô, rít. Tắm lại bằng nước ngọt sẽ rửa trôi muối.",
+   "after": 19
   }
  ],
  "queue_done": [
@@ -148,6 +156,7 @@
   "q09.json",
   "q10.json",
   "q11.json",
-  "q12.json"
+  "q12.json",
+  "q13.json"
  ]
 }
