@@ -4,12 +4,12 @@ import numpy as np
 
 SR = 24000
 VOICES = {  # id giọng -> (voice edge-tts, rate, pitch)
-    "hoaimy_cao": ("vi-VN-HoaiMyNeural", "+22%", "+10Hz"),
-    "hoaimy_tram": ("vi-VN-HoaiMyNeural", "+12%", "-4Hz"),
-    "hoaimy": ("vi-VN-HoaiMyNeural", "+14%", "+0Hz"),
-    "namminh_tram": ("vi-VN-NamMinhNeural", "+10%", "-10Hz"),
-    "namminh_nhanh": ("vi-VN-NamMinhNeural", "+24%", "+6Hz"),
-    "namminh": ("vi-VN-NamMinhNeural", "+14%", "+0Hz"),
+    "hoaimy_cao": ("vi-VN-HoaiMyNeural", "+26%", "+18Hz"),
+    "hoaimy_tram": ("vi-VN-HoaiMyNeural", "+17%", "+5Hz"),
+    "hoaimy": ("vi-VN-HoaiMyNeural", "+18%", "+6Hz"),
+    "namminh_tram": ("vi-VN-NamMinhNeural", "+14%", "-1Hz"),
+    "namminh_nhanh": ("vi-VN-NamMinhNeural", "+28%", "+14Hz"),
+    "namminh": ("vi-VN-NamMinhNeural", "+18%", "+6Hz"),
 }
 
 
