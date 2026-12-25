@@ -156,20 +156,23 @@
    "sec": 205,
    "yt": "t1KeNOf1X7g",
    "fb": "1216567640798718"
-  }
- ],
- "count": 20,
- "pending": [
-  {
-   "fb": "1806015427177531",
-   "ans": "💡 Đáp án câu hỏi tập 18: Vì phòng tắm nhỏ, tường cứng nên âm thanh dội lại nhiều lần, tạo tiếng vang nhẹ làm giọng đầy và vang hơn. Tiếng vang che bớt lỗi nên nghe hay hơn.",
-   "after": 21
   },
   {
-   "fb": "1216567640798718",
-   "ans": "💡 Đáp án câu hỏi tập 20: Vì ánh sáng Mặt Trời bị khí quyển tán xạ khiến cả bầu trời sáng rực, át đi ánh sáng yếu ớt của các ngôi sao, nên mắt ta không nhìn thấy chúng.",
-   "after": 21,
-   "yt": "t1KeNOf1X7g"
+   "no": 21,
+   "title": "Vì sao máy bay nặng thế mà vẫn bay được?",
+   "t": "2026-12-25 12:08",
+   "sec": 207,
+   "yt": "MAutdy0dlyo",
+   "fb": "2375026666672264"
+  }
+ ],
+ "count": 21,
+ "pending": [
+  {
+   "fb": "2375026666672264",
+   "ans": "💡 Đáp án câu hỏi tập 21: Vì ngược chiều gió thì không khí lướt qua cánh nhanh hơn ngay cả khi máy bay chạy chậm trên mặt đất, nên đủ lực nâng sớm hơn và quãng đường trên đường băng ngắn hơn.",
+   "after": 22,
+   "yt": "MAutdy0dlyo"
   }
  ],
  "queue_done": [
@@ -189,6 +192,7 @@
   "q14.json",
   "q15.json",
   "q16.json",
-  "q17.json"
+  "q17.json",
+  "q18.json"
  ]
 }
