@@ -148,25 +148,28 @@
    "sec": 219,
    "yt": "AwxyPYfmyz8",
    "fb": "3465622150403701"
+  },
+  {
+   "no": 20,
+   "title": "Vì sao ngôi sao lại nhấp nháy?",
+   "t": "2026-12-25 05:24",
+   "sec": 205,
+   "yt": "t1KeNOf1X7g",
+   "fb": "1216567640798718"
   }
  ],
- "count": 19,
+ "count": 20,
  "pending": [
-  {
-   "fb": "1999307811040994",
-   "ans": "💡 Đáp án câu hỏi tập 17: Vì cửa có lớp lưới kim loại với các lỗ nhỏ hơn bước sóng vi ba nên sóng bị chặn lại, còn ánh sáng có bước sóng ngắn hơn nhiều nên đi lọt qua các lỗ đó.",
-   "after": 20
-  },
   {
    "fb": "1806015427177531",
    "ans": "💡 Đáp án câu hỏi tập 18: Vì phòng tắm nhỏ, tường cứng nên âm thanh dội lại nhiều lần, tạo tiếng vang nhẹ làm giọng đầy và vang hơn. Tiếng vang che bớt lỗi nên nghe hay hơn.",
    "after": 21
   },
   {
-   "fb": "3465622150403701",
-   "ans": "💡 Đáp án câu hỏi tập 19: Vì xe chạy làm xăng cọ xát vào thành bồn và tích điện. Sợi xích dẫn điện tích xuống đất, tránh tia lửa có thể làm cháy nổ xăng.",
-   "after": 20,
-   "yt": "AwxyPYfmyz8"
+   "fb": "1216567640798718",
+   "ans": "💡 Đáp án câu hỏi tập 20: Vì ánh sáng Mặt Trời bị khí quyển tán xạ khiến cả bầu trời sáng rực, át đi ánh sáng yếu ớt của các ngôi sao, nên mắt ta không nhìn thấy chúng.",
+   "after": 21,
+   "yt": "t1KeNOf1X7g"
   }
  ],
  "queue_done": [
@@ -185,6 +188,7 @@
   "q13.json",
   "q14.json",
   "q15.json",
-  "q16.json"
+  "q16.json",
+  "q17.json"
  ]
 }
