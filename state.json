@@ -164,15 +164,23 @@
    "sec": 207,
    "yt": "MAutdy0dlyo",
    "fb": "2375026666672264"
+  },
+  {
+   "no": 22,
+   "title": "Vì sao xà phòng rửa được dầu mỡ còn nước thì không?",
+   "t": "2026-12-25 14:37",
+   "sec": 209,
+   "yt": "PSX4XXPrGHg",
+   "fb": "1556134423027601"
   }
  ],
- "count": 21,
+ "count": 22,
  "pending": [
   {
-   "fb": "2375026666672264",
-   "ans": "💡 Đáp án câu hỏi tập 21: Vì ngược chiều gió thì không khí lướt qua cánh nhanh hơn ngay cả khi máy bay chạy chậm trên mặt đất, nên đủ lực nâng sớm hơn và quãng đường trên đường băng ngắn hơn.",
-   "after": 22,
-   "yt": "MAutdy0dlyo"
+   "fb": "1556134423027601",
+   "ans": "💡 Đáp án câu hỏi tập 22: Vì cặn trắng chủ yếu là canxi cacbonat từ nước cứng. Giấm và chanh có axit sẽ phản ứng với cặn, hòa tan nó thành chất tan trong nước nên rửa trôi được.",
+   "after": 23,
+   "yt": "PSX4XXPrGHg"
   }
  ],
  "queue_done": [
@@ -193,6 +201,7 @@
   "q15.json",
   "q16.json",
   "q17.json",
-  "q18.json"
+  "q18.json",
+  "q19.json"
  ]
 }
