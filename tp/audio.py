@@ -6,7 +6,7 @@ SR = 24000
 VOICES = {  # id giọng -> (voice edge-tts, rate, pitch)
     "hoaimy_cao": ("vi-VN-HoaiMyNeural", "+26%", "+18Hz"),
     "hoaimy_tram": ("vi-VN-HoaiMyNeural", "+17%", "+5Hz"),
-    "hoaimy": ("vi-VN-HoaiMyNeural", "+18%", "+6Hz"),
+    "hoaimy": ("vi-VN-NamMinhNeural", "+6%", "-9Hz"),  # giọng dẫn: nam Bắc trầm, chắc, mạnh mẽ
     "namminh_tram": ("vi-VN-NamMinhNeural", "+14%", "-1Hz"),
     "namminh_nhanh": ("vi-VN-NamMinhNeural", "+28%", "+14Hz"),
     "namminh": ("vi-VN-NamMinhNeural", "+18%", "+6Hz"),
