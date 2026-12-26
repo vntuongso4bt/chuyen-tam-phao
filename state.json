@@ -172,15 +172,23 @@
    "sec": 209,
    "yt": "PSX4XXPrGHg",
    "fb": "1556134423027601"
+  },
+  {
+   "no": 23,
+   "title": "Vì sao hoàng hôn lại đỏ cam?",
+   "t": "2026-12-26 05:12",
+   "sec": 213,
+   "yt": "7pdtM2A0l8M",
+   "fb": "1721191169355857"
   }
  ],
- "count": 22,
+ "count": 23,
  "pending": [
   {
-   "fb": "1556134423027601",
-   "ans": "💡 Đáp án câu hỏi tập 22: Vì cặn trắng chủ yếu là canxi cacbonat từ nước cứng. Giấm và chanh có axit sẽ phản ứng với cặn, hòa tan nó thành chất tan trong nước nên rửa trôi được.",
-   "after": 23,
-   "yt": "PSX4XXPrGHg"
+   "fb": "1721191169355857",
+   "ans": "💡 Đáp án câu hỏi tập 23: Vì ánh sáng tím tuy bị tán xạ mạnh hơn nhưng Mặt Trời phát ra ít tím hơn, tầng khí quyển hấp thụ bớt tím, và mắt người nhạy với xanh hơn tím, nên ta thấy bầu trời xanh.",
+   "after": 24,
+   "yt": "7pdtM2A0l8M"
   }
  ],
  "queue_done": [
@@ -202,6 +210,7 @@
   "q16.json",
   "q17.json",
   "q18.json",
-  "q19.json"
+  "q19.json",
+  "q20.json"
  ]
 }
