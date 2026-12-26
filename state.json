@@ -188,15 +188,23 @@
    "sec": 213,
    "yt": "jYSdCtHLahs",
    "fb": "2464438164362306"
+  },
+  {
+   "no": 25,
+   "title": "Có phải thổi canh thì canh nguội nhanh hơn thật không?",
+   "t": "2026-12-26 14:24",
+   "sec": 211,
+   "yt": "pNyDPmSevC0",
+   "fb": "1500083308117457"
   }
  ],
- "count": 24,
+ "count": 25,
  "pending": [
   {
-   "fb": "2464438164362306",
-   "ans": "💡 Đáp án câu hỏi tập 24: Vì trứng để lâu mất nước, không khí xâm nhập qua vỏ làm buồng khí lớn dần, khối lượng riêng giảm nên trứng ung nổi lên.",
-   "after": 25,
-   "yt": "jYSdCtHLahs"
+   "fb": "1500083308117457",
+   "ans": "💡 Đáp án câu hỏi tập 25: Vì không khí ẩm làm mồ hôi khó bay hơi, cơ thể không tản được nhiệt nên ta thấy nóng và oi hơn.",
+   "after": 26,
+   "yt": "pNyDPmSevC0"
   }
  ],
  "queue_done": [
@@ -220,6 +228,7 @@
   "q18.json",
   "q19.json",
   "q20.json",
-  "q21.json"
+  "q21.json",
+  "q22.json"
  ]
 }
