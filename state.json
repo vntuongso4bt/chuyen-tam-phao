@@ -180,15 +180,23 @@
    "sec": 213,
    "yt": "7pdtM2A0l8M",
    "fb": "1721191169355857"
+  },
+  {
+   "no": 24,
+   "title": "Điều gì quyết định vật nào nổi, vật nào chìm?",
+   "t": "2026-12-26 12:00",
+   "sec": 213,
+   "yt": "jYSdCtHLahs",
+   "fb": "2464438164362306"
   }
  ],
- "count": 23,
+ "count": 24,
  "pending": [
   {
-   "fb": "1721191169355857",
-   "ans": "💡 Đáp án câu hỏi tập 23: Vì ánh sáng tím tuy bị tán xạ mạnh hơn nhưng Mặt Trời phát ra ít tím hơn, tầng khí quyển hấp thụ bớt tím, và mắt người nhạy với xanh hơn tím, nên ta thấy bầu trời xanh.",
-   "after": 24,
-   "yt": "7pdtM2A0l8M"
+   "fb": "2464438164362306",
+   "ans": "💡 Đáp án câu hỏi tập 24: Vì trứng để lâu mất nước, không khí xâm nhập qua vỏ làm buồng khí lớn dần, khối lượng riêng giảm nên trứng ung nổi lên.",
+   "after": 25,
+   "yt": "jYSdCtHLahs"
   }
  ],
  "queue_done": [
@@ -211,6 +219,7 @@
   "q17.json",
   "q18.json",
   "q19.json",
-  "q20.json"
+  "q20.json",
+  "q21.json"
  ]
 }
