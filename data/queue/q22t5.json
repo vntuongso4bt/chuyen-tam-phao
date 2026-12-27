@@ -1,0 +1,340 @@
+{
+ "no": 0,
+ "title": "Có phải nước nóng đóng băng nhanh hơn nước lạnh thật không?",
+ "characters": [
+  {
+   "id": "nong",
+   "name": "Nước Nóng",
+   "emoji": "♨️",
+   "color": "#00b4ff",
+   "voice": "namminh_tram",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  },
+  {
+   "id": "lanh",
+   "name": "Nước Lạnh",
+   "emoji": "🧊",
+   "color": "#ff2d6f",
+   "voice": "hoaimy_cao",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  },
+  {
+   "id": "tu",
+   "name": "Tủ Đông",
+   "emoji": "❄️",
+   "color": "#ffb100",
+   "voice": "namminh_nhanh",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  },
+  {
+   "id": "nhiet",
+   "name": "Nhiệt Kế",
+   "emoji": "🌡️",
+   "color": "#2fd600",
+   "voice": "hoaimy_tram",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  }
+ ],
+ "narrator_voice": "hoaimy",
+ "scenes": [
+  "bep",
+  "phong_khach"
+ ],
+ "lines": [
+  {
+   "who": "nong",
+   "emo": "smug",
+   "scene": 0,
+   "text": "Tôi, nước nóng, xin báo một tin gây sốc: tôi có thể đóng băng nhanh hơn nước lạnh. Cuộc đua này tôi thắng chắc rồi!",
+   "react": {}
+  },
+  {
+   "who": "lanh",
+   "emo": "angry",
+   "scene": 0,
+   "text": "Hoang đường! Tôi đã lạnh sẵn, chỉ cần thêm chút nữa là thành đá. Làm sao ông nóng hầm hập mà về đích trước tôi?",
+   "react": {}
+  },
+  {
+   "who": "tu",
+   "emo": "shock",
+   "scene": 0,
+   "text": "Khoan đã, hai người đừng cãi nhau trong ngăn đá của tôi! Tôi, tủ đông, còn chưa biết ai đúng ai sai.",
+   "react": {}
+  },
+  {
+   "who": "nhiet",
+   "emo": "sweat",
+   "scene": 0,
+   "text": "Còn tôi, nhiệt kế, tôi chỉ biết đo chứ không dám phán xét. Chuyện này khoa học còn đang tranh cãi đấy.",
+   "react": {}
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 0,
+   "text": "Có một câu chuyện lạ được kể đi kể lại: cho hai ly nước, một nóng một lạnh, vào ngăn đá thì ly nóng đóng băng trước. Có đúng không? Bốn nhân vật hôm nay: Nước Nóng, Nước Lạnh, Tủ Đông và Nhiệt Kế. Có phải nước nóng đóng băng nhanh hơn nước lạnh thật không?",
+   "react": {},
+   "card": {
+    "t": "CÂU HỎI CỦA TẬP",
+    "s": "Có phải nước nóng đóng băng nhanh hơn nước lạnh thật không?"
+   }
+  },
+  {
+   "who": "lanh",
+   "emo": "sweat",
+   "scene": 0,
+   "text": "Theo lẽ thường, ông nóng phải nguội xuống bằng tôi trước đã, rồi mới tính chuyện đóng băng. Vậy ông không thể nhanh hơn được.",
+   "react": {}
+  },
+  {
+   "who": "nong",
+   "emo": "happy",
+   "scene": 0,
+   "text": "Lẽ thường thì đúng vậy. Nhưng người ta đã từng thấy điều ngược lại. Hiện tượng này mang tên một cậu học sinh ở Tanzania tên là Mpemba.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Hiện tượng nước nóng có thể đóng băng nhanh hơn nước lạnh được gọi là hiệu ứng Mpemba."
+   }
+  },
+  {
+   "who": "tu",
+   "emo": "shock",
+   "scene": 0,
+   "text": "Một cậu học sinh? Chuyện này bắt đầu từ đâu vậy?",
+   "react": {}
+  },
+  {
+   "who": "nong",
+   "emo": "smug",
+   "scene": 0,
+   "text": "Vào những năm sáu mươi, cậu Mpemba làm kem. Cậu thấy hỗn hợp còn nóng đông lại nhanh hơn hỗn hợp đã nguội. Cậu hỏi thầy giáo và bị cả lớp cười.",
+   "react": {}
+  },
+  {
+   "who": "nhiet",
+   "emo": "happy",
+   "scene": 0,
+   "text": "Nhưng cậu không bỏ cuộc, rồi cùng một giáo sư làm thí nghiệm và công bố kết quả. Từ đó ai cũng gọi là hiệu ứng Mpemba.",
+   "react": {}
+  },
+  {
+   "who": "lanh",
+   "emo": "angry",
+   "scene": 0,
+   "text": "Vậy thì chắc chắn là đúng rồi! Tôi thua rồi sao?",
+   "react": {}
+  },
+  {
+   "who": "nhiet",
+   "emo": "sweat",
+   "scene": 1,
+   "text": "Khoan, đừng vội. Nhiều thí nghiệm khác làm rất cẩn thận lại không thấy hiện tượng đó, hoặc lúc có lúc không.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Nhiều thí nghiệm cẩn thận không lặp lại được hiệu ứng Mpemba, nên khoa học vẫn còn tranh cãi."
+   }
+  },
+  {
+   "who": "nong",
+   "emo": "shock",
+   "scene": 1,
+   "text": "Cái gì? Sao lại lúc có lúc không? Rốt cuộc tôi nhanh hơn hay không?",
+   "react": {}
+  },
+  {
+   "who": "tu",
+   "emo": "sweat",
+   "scene": 1,
+   "text": "Có nhiều yếu tố ảnh hưởng. Ly nước đựng trong bình gì, đặt trên lớp tuyết hay không, cách đo nhiệt độ ở đâu, ngay cả cách nước kết đá cũng đổi kết quả.",
+   "react": {}
+  },
+  {
+   "who": "nhiet",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Người ta đưa ra vài lời giải thích. Một là nước nóng bay hơi nhiều hơn, nên còn lại ít nước hơn để đóng băng.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Một giả thuyết cho rằng nước nóng bay hơi nhiều hơn nên còn lại ít nước hơn, dễ đóng băng hơn."
+   }
+  },
+  {
+   "who": "nong",
+   "emo": "smug",
+   "scene": 1,
+   "text": "Nghe hợp lý đấy. Tôi bay hơi mất một ít, nhẹ người hơn nên nguội nhanh hơn.",
+   "react": {}
+  },
+  {
+   "who": "lanh",
+   "emo": "angry",
+   "scene": 1,
+   "text": "Nhưng mất nước thì lượng nước còn lại ít hơn, có lấy làm nhanh hơn đâu? Rồi còn gì nữa?",
+   "react": {}
+  },
+  {
+   "who": "tu",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Một giả thuyết khác là dòng đối lưu. Nước nóng đảo trộn mạnh hơn, nên nhiệt đi ra ngoài nhanh hơn.",
+   "react": {}
+  },
+  {
+   "who": "nhiet",
+   "emo": "sweat",
+   "scene": 1,
+   "text": "Còn một giả thuyết nữa là chuyện nước bị siêu lạnh, tức là nước xuống dưới không độ mà vẫn chưa đóng băng, đến lúc đóng thì mỗi cốc đóng ở một nhiệt độ khác nhau.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Nước có thể bị siêu lạnh, tức xuống dưới 0 độ C mà vẫn chưa đóng băng."
+   }
+  },
+  {
+   "who": "lanh",
+   "emo": "shock",
+   "scene": 1,
+   "text": "Siêu lạnh á? Vậy là tôi lạnh dưới không độ mà vẫn là nước ư? Nghe như phép màu.",
+   "react": {}
+  },
+  {
+   "who": "nhiet",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Đúng thế. Nước sạch, nằm yên, có thể đạt tới mức đó mà chưa kịp đóng băng cho đến khi có chút rung động hay hạt bụi.",
+   "react": {}
+  },
+  {
+   "who": "nong",
+   "emo": "sad",
+   "scene": 1,
+   "text": "Vậy là tôi đúng hay sai? Các bạn tranh luận mãi mà chẳng ai kết luận.",
+   "react": {}
+  },
+  {
+   "who": "nhiet",
+   "emo": "smug",
+   "scene": 1,
+   "text": "Câu trả lời trung thực nhất là: chưa có lời giải thích thống nhất. Có thể xảy ra trong một số điều kiện, nhưng không phải lúc nào cũng vậy.",
+   "react": {}
+  },
+  {
+   "who": "tu",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Nên đừng tự thử bằng cách đổ nước sôi vào ngăn đá nhé. Làm vậy tủ nóng lên, hại đồ ăn bên trong và nguy hiểm khi nước bắn.",
+   "react": {}
+  },
+  {
+   "who": "lanh",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Ờ, vậy tôi cứ lạnh như vậy mà an tâm. Cuộc đua này chưa ngã ngũ, mình hòa nhé ông nước nóng.",
+   "react": {}
+  },
+  {
+   "who": "nong",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Hòa thì hòa. Miễn là các bạn nhỏ đừng nghe tôi mà làm bậy.",
+   "react": {}
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Vậy có phải nước nóng đóng băng nhanh hơn nước lạnh thật không? Đôi khi người ta thấy như vậy và gọi là hiệu ứng Mpemba, nhưng nhiều thí nghiệm không lặp lại được, nên khoa học vẫn chưa có kết luận chắc chắn.",
+   "react": {}
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Một. Hiệu ứng Mpemba là hiện tượng nước nóng đôi khi đóng băng nhanh hơn nước lạnh.",
+   "react": {},
+   "card": {
+    "t": "NHỚ NHANH 1",
+    "s": "Nước nóng đôi khi đóng băng nhanh hơn nước lạnh.",
+    "k": 1
+   }
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Hai. Các thí nghiệm không phải lúc nào cũng cho cùng kết quả, nên vẫn còn tranh cãi.",
+   "react": {},
+   "card": {
+    "t": "NHỚ NHANH 2",
+    "s": "Khoa học còn tranh cãi về hiệu ứng này.",
+    "k": 1
+   }
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Ba. Có nhiều giả thuyết như bay hơi, đối lưu và nước siêu lạnh, nhưng chưa có đáp án cuối cùng.",
+   "react": {},
+   "card": {
+    "t": "NHỚ NHANH 3",
+    "s": "Bay hơi, đối lưu, siêu lạnh là các giả thuyết.",
+    "k": 1
+   }
+  },
+  {
+   "who": "dan",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Câu hỏi cho bạn. Vì sao chai nước đầy để quên trong ngăn đá có thể bị nứt? Để lại đáp án ở bình luận, mấy tập sau mình trả lời nhé.",
+   "react": {}
+  },
+  {
+   "who": "nong",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Nhớ theo dõi kênh nhé, hẹn gặp lại các bạn!",
+   "react": {}
+  },
+  {
+   "who": "lanh",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Tạm biệt nhé. Giữ bình tĩnh và giữ lạnh nhé!",
+   "react": {}
+  }
+ ],
+ "thumb": {
+  "emo": [
+   "smug",
+   "angry"
+  ],
+  "ids": [
+   "nong",
+   "lanh"
+  ],
+  "text": "Nóng đóng băng trước?"
+ },
+ "question": "Vì sao chai nước đầy để quên trong ngăn đá có thể bị nứt?",
+ "answer": "Vì nước nở ra khoảng chín phần trăm khi đóng thành đá, nên đá chiếm nhiều chỗ hơn nước và đẩy làm nứt chai."
+}
