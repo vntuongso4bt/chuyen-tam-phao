@@ -1,0 +1,359 @@
+{
+ "no": 0,
+ "title": "Nếu tất cả mọi người cùng nhảy lên một lúc thì chuyện gì xảy ra?",
+ "characters": [
+  {
+   "id": "dat",
+   "name": "Trái Đất",
+   "emoji": "🌍",
+   "color": "#00b4ff",
+   "voice": "namminh_tram",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  },
+  {
+   "id": "loxo",
+   "name": "Chiếc Lò Xo",
+   "emoji": "🌀",
+   "color": "#ff2d6f",
+   "voice": "hoaimy_cao",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  },
+  {
+   "id": "bong",
+   "name": "Quả Bóng Nảy",
+   "emoji": "🏀",
+   "color": "#ffb100",
+   "voice": "namminh_nhanh",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  },
+  {
+   "id": "can",
+   "name": "Chiếc Cân Sức Khỏe",
+   "emoji": "⚖️",
+   "color": "#2fd600",
+   "voice": "hoaimy_tram",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  }
+ ],
+ "narrator_voice": "hoaimy",
+ "scenes": [
+  "san_truong",
+  "vuon"
+ ],
+ "lines": [
+  {
+   "who": "dat",
+   "text": "Khoan đã! Tôi vừa nghe tin sắp có một ngày tám tỉ người đứng trên đầu tôi cùng nhảy lên một lúc. Tôi là Trái Đất đây, tôi sợ lắm đấy!",
+   "emo": "shock",
+   "scene": 0,
+   "react": {}
+  },
+  {
+   "who": "loxo",
+   "text": "Ha ha, tôi là chiếc lò xo, tôi mê nhảy nhất trên đời. Tám tỉ người nhảy cùng nhau, nghe thôi là thấy vui rồi!",
+   "emo": "happy",
+   "scene": 0,
+   "react": {}
+  },
+  {
+   "who": "bong",
+   "text": "Tôi là quả bóng nảy, nhảy là nghề của tôi. Để tôi nhảy mẫu cho cả thế giới xem nhé. Một, hai, ba, bật!",
+   "emo": "happy",
+   "scene": 0,
+   "react": {}
+  },
+  {
+   "who": "can",
+   "text": "Còn tôi, chiếc cân sức khỏe, tôi chỉ lo một chuyện thôi. Tám tỉ người cộng lại nặng cỡ nào mà bắt tôi cân nổi?",
+   "emo": "sweat",
+   "scene": 0,
+   "react": {}
+  },
+  {
+   "who": "dan",
+   "text": "Ai cũng từng tưởng tượng cảnh này: cả thế giới cùng nhảy lên vào đúng một giây, rồi Trái Đất sẽ bị lệch đi hay nứt ra? Bốn nhân vật hôm nay: Trái Đất, Chiếc Lò Xo, Quả Bóng Nảy và Chiếc Cân Sức Khỏe. Nếu tất cả mọi người cùng nhảy lên một lúc thì chuyện gì xảy ra?",
+   "emo": "neutral",
+   "scene": 0,
+   "react": {},
+   "card": {
+    "t": "CÂU HỎI CỦA TẬP",
+    "s": "Nếu tất cả mọi người cùng nhảy lên một lúc thì chuyện gì xảy ra?"
+   }
+  },
+  {
+   "who": "dat",
+   "text": "Tôi nói thẳng nhé, tôi không hề sợ đâu. Nhưng tôi vẫn muốn biết, tám tỉ người nhảy một lượt thì tôi có bị đẩy đi đâu không?",
+   "emo": "angry",
+   "scene": 0,
+   "react": {}
+  },
+  {
+   "who": "can",
+   "text": "Để tôi tính cho. Một người trung bình nặng chừng năm chục, sáu chục ký. Nhân với tám tỉ người, cả loài người cộng lại nặng khoảng bốn trăm tỉ ký.",
+   "emo": "smug",
+   "scene": 0,
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Tám tỉ người cộng lại nặng khoảng 400 tỉ ki-lô-gam."
+   }
+  },
+  {
+   "who": "dat",
+   "text": "Bốn trăm tỉ ký nghe to thật đấy. Nhưng tôi nặng khoảng sáu, rồi theo sau là hai mươi bốn chữ số không, tính bằng ký. Tôi nặng hơn cả loài người cộng lại hơn mười nghìn tỉ lần.",
+   "emo": "smug",
+   "scene": 0,
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Trái Đất nặng hơn cả loài người cộng lại hơn mười nghìn tỉ lần."
+   }
+  },
+  {
+   "who": "loxo",
+   "text": "Vậy khi mọi người đạp xuống đất để bật lên, ai đẩy ai? Tôi thấy lò xo nào bị nén xuống cũng đẩy ngược lại một cái.",
+   "emo": "happy",
+   "scene": 0,
+   "react": {}
+  },
+  {
+   "who": "dat",
+   "text": "Ông nói trúng rồi đấy. Đó là định luật của ông Niu-tơn: bạn đẩy tôi xuống bao nhiêu, tôi đẩy bạn lên bấy nhiêu, hai lực bằng nhau.",
+   "emo": "happy",
+   "scene": 0,
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Khi bạn đẩy mặt đất, mặt đất đẩy lại bạn với lực bằng nhau, đó là định luật ba Niu-tơn."
+   }
+  },
+  {
+   "who": "bong",
+   "text": "Ủa, vậy là mỗi lần tôi nảy lên là tôi đẩy cả Trái Đất xuống một chút à? Tôi cứ tưởng chỉ có mình tôi bay thôi chứ!",
+   "emo": "shock",
+   "scene": 0,
+   "react": {}
+  },
+  {
+   "who": "dat",
+   "text": "Đúng thế, nhưng tôi nặng quá nên chỉ nhích đi một chút xíu. Người ta ước tính, nếu cả loài người nhảy cùng lúc thì tôi bị đẩy xuống chưa tới một phần nghìn kích thước của một nguyên tử.",
+   "emo": "smug",
+   "scene": 0,
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Ước tính Trái Đất bị đẩy xuống chưa tới một phần nghìn kích thước một nguyên tử."
+   }
+  },
+  {
+   "who": "can",
+   "text": "Một phần nghìn của một nguyên tử! Nhỏ đến mức chẳng dụng cụ nào đo nổi luôn đúng không?",
+   "emo": "shock",
+   "scene": 0,
+   "react": {}
+  },
+  {
+   "who": "dat",
+   "text": "Không ai thấy, không ai cảm nhận được. Rồi lúc mọi người rơi xuống thì tôi nhích trở về chỗ cũ. Cuối cùng tôi chẳng đi đâu cả.",
+   "emo": "happy",
+   "scene": 1,
+   "react": {}
+  },
+  {
+   "who": "loxo",
+   "text": "Nhưng khoan đã. Chỗ này đang ban ngày, chỗ kia đang ban đêm. Làm sao tám tỉ người nhảy cùng một giây được?",
+   "emo": "sweat",
+   "scene": 1,
+   "react": {}
+  },
+  {
+   "who": "bong",
+   "text": "Chuẩn luôn. Có người đang ngủ, có người ngồi trên máy bay, có người đang ở giữa biển trên tàu. Bắt cả thế giới nhảy cùng một giây còn khó hơn bắt cả trường hát đúng một nốt.",
+   "emo": "smug",
+   "scene": 1,
+   "react": {}
+  },
+  {
+   "who": "dat",
+   "text": "Mà nếu mọi người sống rải khắp nơi như thế thì lực đẩy cũng rải đều trên người tôi, không dồn vào một chỗ nào hết. Nên động đất cũng chẳng xảy ra.",
+   "emo": "happy",
+   "scene": 1,
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Mọi người sống rải khắp nơi nên lực đẩy cũng rải đều, không đủ gây động đất."
+   }
+  },
+  {
+   "who": "can",
+   "text": "Còn nếu cả tám tỉ người đứng chen nhau một chỗ rồi mới nhảy thì sao? Tôi cược là phải có chuyện chứ!",
+   "emo": "angry",
+   "scene": 1,
+   "react": {}
+  },
+  {
+   "who": "dat",
+   "text": "Cái này thì hay đấy. Tám tỉ người đứng sát nhau chỉ chiếm một vùng nhỏ xíu so với đất liền, và ở chỗ đó mặt đất sẽ rung nhiều hơn hẳn. Cả sân vận động đông người nhảy cùng lúc cũng từng được máy đo địa chấn ghi lại.",
+   "emo": "sweat",
+   "scene": 1,
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Cả sân vận động đông người nhảy cùng lúc đã từng được máy đo địa chấn ghi lại."
+   }
+  },
+  {
+   "who": "loxo",
+   "text": "Vậy là nhảy mà được ghi vào máy đo địa chấn thật ư? Ngầu quá, tôi muốn có tên trong đó!",
+   "emo": "happy",
+   "scene": 1,
+   "react": {}
+  },
+  {
+   "who": "dat",
+   "text": "Ghi được, nhưng chỉ là một rung nhẹ rồi tắt hẳn. Tôi vẫn bình yên như chưa có chuyện gì.",
+   "emo": "happy",
+   "scene": 1,
+   "react": {}
+  },
+  {
+   "who": "bong",
+   "text": "Vậy mà người ta cứ đồn nhảy đồng loạt sẽ làm Trái Đất lệch quỹ đạo, văng ra khỏi Mặt Trời. Tin đồn từ đâu ra vậy?",
+   "emo": "angry",
+   "scene": 1,
+   "react": {}
+  },
+  {
+   "who": "can",
+   "text": "Từ chuyện người ta nghĩ sức mình lớn lắm. Nhưng quỹ đạo của Trái Đất do lực hấp dẫn của Mặt Trời giữ lại, và lực đó mạnh hơn lực nhảy của cả loài người hàng tỉ lần.",
+   "emo": "smug",
+   "scene": 1,
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Quỹ đạo Trái Đất do lực hấp dẫn của Mặt Trời giữ, mạnh hơn lực nhảy của cả loài người hàng tỉ lần."
+   }
+  },
+  {
+   "who": "dat",
+   "text": "Mặt Trời giữ tôi chặt như vậy cơ à? Nghe xong tôi yên tâm hẳn!",
+   "emo": "shock",
+   "scene": 1,
+   "react": {}
+  },
+  {
+   "who": "loxo",
+   "text": "Mà nhảy vẫn có ích lắm nhé. Nhảy đều đặn giúp xương chắc hơn và tim khỏe hơn, nên bạn cứ nhảy thoải mái.",
+   "emo": "smug",
+   "scene": 1,
+   "react": {}
+  },
+  {
+   "who": "bong",
+   "text": "Tôi bật cao nhất khi bị ném thật mạnh xuống đất. Người cũng thế, muốn nhảy cao thì phải đạp mạnh xuống đất trước.",
+   "emo": "happy",
+   "scene": 1,
+   "react": {}
+  },
+  {
+   "who": "can",
+   "text": "Vậy nên đừng lo cho Trái Đất. Chỉ nhớ khởi động trước khi nhảy, kẻo bong gân là tôi cân không nổi đâu.",
+   "emo": "happy",
+   "scene": 1,
+   "react": {}
+  },
+  {
+   "who": "dan",
+   "text": "Vậy nếu tất cả mọi người cùng nhảy lên một lúc thì chuyện gì xảy ra? Gần như không có gì cả. Trái Đất chỉ nhích đi một đoạn nhỏ hơn cả một nguyên tử rồi trở về chỗ cũ.",
+   "emo": "neutral",
+   "scene": 1,
+   "react": {}
+  },
+  {
+   "who": "dan",
+   "text": "Một. Loài người rất nhẹ so với Trái Đất, nhẹ hơn hàng chục nghìn tỉ lần.",
+   "emo": "neutral",
+   "scene": 1,
+   "react": {},
+   "card": {
+    "t": "NHỚ NHANH 1",
+    "s": "Người nhẹ hơn Trái Đất hàng chục nghìn tỉ lần.",
+    "k": 1
+   }
+  },
+  {
+   "who": "dan",
+   "text": "Hai. Khi ta đẩy mặt đất, mặt đất đẩy lại bằng lực bằng nhau, nhưng Trái Đất gần như không nhúc nhích.",
+   "emo": "neutral",
+   "scene": 1,
+   "react": {},
+   "card": {
+    "t": "NHỚ NHANH 2",
+    "s": "Đẩy đất, đất đẩy lại, Trái Đất vẫn đứng yên.",
+    "k": 1
+   }
+  },
+  {
+   "who": "dan",
+   "text": "Ba. Quỹ đạo Trái Đất do Mặt Trời giữ, nên nhảy đồng loạt cũng không làm lệch được.",
+   "emo": "neutral",
+   "scene": 1,
+   "react": {},
+   "card": {
+    "t": "NHỚ NHANH 3",
+    "s": "Nhảy đồng loạt không làm lệch quỹ đạo.",
+    "k": 1
+   }
+  },
+  {
+   "who": "dan",
+   "text": "Câu hỏi cho bạn. Nếu bạn nhảy lên trên Mặt Trăng thì sẽ cao hơn hay thấp hơn trên Trái Đất, và vì sao? Để lại đáp án ở bình luận, mấy tập sau mình trả lời nhé.",
+   "emo": "happy",
+   "scene": 1,
+   "react": {}
+  },
+  {
+   "who": "bong",
+   "text": "Nhớ theo dõi kênh nhé, hẹn gặp lại các bạn!",
+   "emo": "happy",
+   "scene": 1,
+   "react": {}
+  },
+  {
+   "who": "dat",
+   "text": "Tạm biệt nhé. Nhớ là Trái Đất vẫn đứng yên dù bạn nhảy thế nào!",
+   "emo": "happy",
+   "scene": 1,
+   "react": {}
+  }
+ ],
+ "thumb": {
+  "emo": [
+   "shock",
+   "happy"
+  ],
+  "ids": [
+   "dat",
+   "bong"
+  ],
+  "text": "Cả thế giới cùng nhảy?"
+ },
+ "question": "Nếu bạn nhảy lên trên Mặt Trăng thì sẽ cao hơn hay thấp hơn trên Trái Đất, và vì sao?",
+ "answer": "Cao hơn, vì lực hấp dẫn trên Mặt Trăng chỉ bằng khoảng một phần sáu lực hấp dẫn trên Trái Đất nên cùng một cú đạp, bạn bay lên cao hơn nhiều."
+}
