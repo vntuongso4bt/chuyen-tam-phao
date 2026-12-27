@@ -1,0 +1,340 @@
+{
+ "no": 0,
+ "title": "Ai đã làm cho lát bánh mì phết bơ luôn rơi úp mặt bơ xuống đất?",
+ "characters": [
+  {
+   "id": "banh",
+   "name": "Lát Bánh Mì",
+   "emoji": "🍞",
+   "color": "#00b4ff",
+   "voice": "namminh_tram",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  },
+  {
+   "id": "ban",
+   "name": "Cái Bàn",
+   "emoji": "🪑",
+   "color": "#ff2d6f",
+   "voice": "hoaimy_cao",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  },
+  {
+   "id": "bo",
+   "name": "Lớp Bơ",
+   "emoji": "🧈",
+   "color": "#ffb100",
+   "voice": "namminh_nhanh",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  },
+  {
+   "id": "luc",
+   "name": "Trọng Lực",
+   "emoji": "🍎",
+   "color": "#2fd600",
+   "voice": "hoaimy_tram",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  }
+ ],
+ "narrator_voice": "hoaimy",
+ "scenes": [
+  "bep",
+  "phong_khach"
+ ],
+ "lines": [
+  {
+   "who": "banh",
+   "emo": "shock",
+   "scene": 0,
+   "text": "Tôi, lát bánh mì phết bơ, xin tuyên bố: tôi chưa bao giờ rơi mà mặt bơ hướng lên trời. Lần nào cũng úp xuống sàn, lần nào cũng bẩn!",
+   "react": {}
+  },
+  {
+   "who": "ban",
+   "emo": "angry",
+   "scene": 0,
+   "text": "Đừng đổ lỗi cho tôi! Tôi, cái bàn, chỉ đứng yên đây thôi. Chính ông tự trượt khỏi mép tôi đấy chứ.",
+   "react": {}
+  },
+  {
+   "who": "bo",
+   "emo": "sad",
+   "scene": 0,
+   "text": "Còn tôi, lớp bơ, bao giờ cũng bị chọn làm kẻ xấu số. Sao lúc nào tôi cũng phải nằm dưới sàn bụi bặm vậy?",
+   "react": {}
+  },
+  {
+   "who": "luc",
+   "emo": "smug",
+   "scene": 0,
+   "text": "Cả ba đừng cãi nữa. Tôi, trọng lực, mới là người kéo mọi thứ xuống. Nhưng tôi thề, tôi không hề có ý định cho mặt bơ rơi úp!",
+   "react": {}
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 0,
+   "text": "Ai cũng từng gặp cảnh này: bánh mì phết bơ rơi xuống thì lúc nào cũng úp mặt bơ xuống đất. Có phải do số xui không? Bốn nhân vật hôm nay: Lát Bánh Mì, Cái Bàn, Lớp Bơ và Trọng Lực. Ai đã làm cho lát bánh mì phết bơ luôn rơi úp mặt bơ xuống đất?",
+   "react": {},
+   "card": {
+    "t": "CÂU HỎI CỦA TẬP",
+    "s": "Ai đã làm cho lát bánh mì phết bơ luôn rơi úp mặt bơ xuống đất?"
+   }
+  },
+  {
+   "who": "banh",
+   "emo": "sweat",
+   "scene": 0,
+   "text": "Tôi thề là tôi không chọn mặt nào cả. Chỉ tại tôi bị trượt khỏi mép bàn rồi cứ thế rơi, mọi chuyện diễn ra nhanh quá.",
+   "react": {}
+  },
+  {
+   "who": "luc",
+   "emo": "happy",
+   "scene": 0,
+   "text": "Để tôi giải thích. Khi ông trượt ra khỏi mép bàn, một phần của ông đã rời khỏi bàn trước, còn phần kia vẫn nằm trên bàn.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Khi trượt khỏi mép bàn, lát bánh bị mép bàn làm cho quay tròn."
+   }
+  },
+  {
+   "who": "ban",
+   "emo": "shock",
+   "scene": 0,
+   "text": "Cái gì? Vậy là tôi làm ông quay à? Tôi đâu có đẩy ông!",
+   "react": {}
+  },
+  {
+   "who": "luc",
+   "emo": "smug",
+   "scene": 0,
+   "text": "Không cần đẩy. Mép bàn đỡ một đầu, còn đầu kia bị tôi kéo xuống, nên ông vừa rơi vừa quay, như một chiếc cánh cửa bị bật khỏi bản lề.",
+   "react": {}
+  },
+  {
+   "who": "banh",
+   "emo": "shock",
+   "scene": 0,
+   "text": "Ôi, thảo nào tôi thấy mình lộn vòng giữa không trung! Tôi quay mấy vòng vậy?",
+   "react": {}
+  },
+  {
+   "who": "luc",
+   "emo": "happy",
+   "scene": 0,
+   "text": "Vấn đề nằm ở thời gian. Bàn cao khoảng bảy mươi lăm xăng-ti-mét, ông rơi chỉ mất khoảng bốn phần mười giây, nên chỉ kịp quay chừng nửa vòng.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Rơi từ bàn cao khoảng 75 cm chỉ mất khoảng 0,4 giây."
+   }
+  },
+  {
+   "who": "bo",
+   "emo": "shock",
+   "scene": 0,
+   "text": "Nửa vòng thôi sao? Mà tôi lúc đầu nằm trên mặt trên, quay nửa vòng thì tôi úp xuống đất rồi còn gì!",
+   "react": {}
+  },
+  {
+   "who": "luc",
+   "emo": "smug",
+   "scene": 1,
+   "text": "Chính xác. Mặt bơ lúc đầu hướng lên, quay nửa vòng là hướng xuống. Vì vậy chiều cao của cái bàn chính là thủ phạm.",
+   "react": {}
+  },
+  {
+   "who": "ban",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Ha ha, vậy là lỗi của tôi thật à? Nhưng tôi vẫn không biết mình có thể cao hơn hay thấp hơn.",
+   "react": {}
+  },
+  {
+   "who": "luc",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Nếu bàn cao hơn nhiều, lát bánh có thêm thời gian để quay thêm. Quay đủ một vòng thì mặt bơ lại hướng lên trên khi chạm đất.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Nếu rơi từ độ cao lớn hơn nhiều, lát bánh quay thêm nên có thể rơi ngửa mặt bơ lên."
+   }
+  },
+  {
+   "who": "banh",
+   "emo": "shock",
+   "scene": 1,
+   "text": "Một vòng đầy đủ? Vậy là chỉ cần ngồi trên bàn thật cao là tôi sẽ không bị bẩn mặt bơ hả?",
+   "react": {}
+  },
+  {
+   "who": "luc",
+   "emo": "sweat",
+   "scene": 1,
+   "text": "Có thể thế, nhưng ngã từ cao thì lát bánh có thể gãy, vỡ vụn. Tôi không khuyến khích đâu nhé.",
+   "react": {}
+  },
+  {
+   "who": "bo",
+   "emo": "angry",
+   "scene": 1,
+   "text": "Thế còn lúc rơi từ tay xuống thì sao? Lúc đó tôi cũng úp xuống mà!",
+   "react": {}
+  },
+  {
+   "who": "luc",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Rơi từ tay thì thấp hơn bàn, nên lát bánh chưa quay hết nửa vòng, nó có thể rơi nghiêng hoặc lật khác. Nhưng thường người ta chỉ nhớ những lần rơi úp bơ.",
+   "react": {}
+  },
+  {
+   "who": "banh",
+   "emo": "sweat",
+   "scene": 1,
+   "text": "Nhớ những lần xui nhiều hơn những lần may, đúng không? Tôi thấy mình hơi oan.",
+   "react": {}
+  },
+  {
+   "who": "luc",
+   "emo": "smug",
+   "scene": 1,
+   "text": "Đúng vậy. Người ta chú ý đến lúc bánh rơi mặt bơ úp xuống vì nó gây rắc rối, còn khi nó rơi ngửa thì ai cũng quên ngay.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Ta thường nhớ những lần xui hơn những lần may, nên tưởng chuyện xui xảy ra nhiều hơn."
+   }
+  },
+  {
+   "who": "bo",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Ra là vậy. Lỗi một phần ở vật lý, một phần ở trí nhớ của con người.",
+   "react": {}
+  },
+  {
+   "who": "ban",
+   "emo": "sad",
+   "scene": 1,
+   "text": "Thôi được, tôi nhận phần lỗi của mình vì cao có bảy mươi lăm xăng-ti-mét. Nhưng tôi đâu cố ý chứ.",
+   "react": {}
+  },
+  {
+   "who": "luc",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Đừng buồn, ông bàn. Nếu không có ông thì lát bánh chẳng có chỗ để phết bơ đâu.",
+   "react": {}
+  },
+  {
+   "who": "banh",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Ờ nhỉ. Cảm ơn bàn đã giữ tôi mỗi sáng, còn chuyện rơi thì lần sau tôi sẽ cẩn thận hơn.",
+   "react": {}
+  },
+  {
+   "who": "bo",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Tôi cũng vậy. Lần sau nhớ đặt tôi vào giữa đĩa nhé!",
+   "react": {}
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Vậy ai đã làm cho lát bánh mì phết bơ luôn rơi úp mặt bơ xuống đất? Là chiều cao của cái bàn. Bánh trượt khỏi mép bàn thì quay nửa vòng trong lúc rơi, nên mặt bơ úp xuống.",
+   "react": {}
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Một. Rơi từ mép bàn, lát bánh bị quay tròn vì mép bàn chỉ đỡ một đầu.",
+   "react": {},
+   "card": {
+    "t": "NHỚ NHANH 1",
+    "s": "Rơi khỏi mép bàn, lát bánh bị quay.",
+    "k": 1
+   }
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Hai. Bàn cao khoảng bảy mươi lăm xăng-ti-mét nên bánh chỉ kịp quay nửa vòng.",
+   "react": {},
+   "card": {
+    "t": "NHỚ NHANH 2",
+    "s": "Bàn cao 75 cm, bánh quay nửa vòng.",
+    "k": 1
+   }
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Ba. Ta nhớ lần xui nhiều hơn lần may nên thấy bánh luôn rơi úp.",
+   "react": {},
+   "card": {
+    "t": "NHỚ NHANH 3",
+    "s": "Ta nhớ lần xui nhiều hơn lần may.",
+    "k": 1
+   }
+  },
+  {
+   "who": "dan",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Câu hỏi cho bạn. Nếu cái bàn cao hơn rất nhiều thì lát bánh mì sẽ rơi úp hay ngửa mặt bơ, và vì sao? Để lại đáp án ở bình luận, mấy tập sau mình trả lời nhé.",
+   "react": {}
+  },
+  {
+   "who": "banh",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Nhớ theo dõi kênh nhé, hẹn gặp lại các bạn!",
+   "react": {}
+  },
+  {
+   "who": "luc",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Tạm biệt nhé. Ăn sáng xong nhớ ăn hết lát bánh, đừng để rơi!",
+   "react": {}
+  }
+ ],
+ "thumb": {
+  "emo": [
+   "shock",
+   "sad"
+  ],
+  "ids": [
+   "banh",
+   "bo"
+  ],
+  "text": "Sao luôn úp bơ?"
+ },
+ "question": "Nếu cái bàn cao hơn rất nhiều thì lát bánh mì phết bơ sẽ rơi úp hay ngửa mặt bơ, và vì sao?",
+ "answer": "Có thể rơi ngửa mặt bơ lên, vì rơi từ độ cao lớn hơn thì lát bánh có thêm thời gian quay thêm nửa vòng nữa, tức khoảng một vòng đầy đủ."
+}
