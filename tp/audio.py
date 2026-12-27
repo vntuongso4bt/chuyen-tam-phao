@@ -68,7 +68,14 @@ def tts_line(text, voice_id, wav, tmp_dir, fake=False):
         fake_tts(text, wav); return
     v, rate, pitch = VOICES.get(voice_id, VOICES["hoaimy"])
     mp3 = os.path.join(tmp_dir, os.path.basename(wav) + ".mp3")
-    asyncio.run(_edge(text, v, rate, pitch, mp3))
+    ok = False
+    for vv, rr, pp in ((v, rate, pitch), (v, "+0%", "+0Hz"), ("vi-VN-HoaiMyNeural", "+0%", "+0Hz"), ("vi-VN-NamMinhNeural", "+0%", "+0Hz")):
+        try:
+            asyncio.run(_edge(text, vv, rr, pp, mp3)); ok = True; break
+        except Exception as e:
+            print("edge-tts lỗi, thử cấu hình khác:", vv, rr, pp, str(e)[:80])
+    if not ok:
+        raise RuntimeError("edge-tts lỗi ở mọi cấu hình")
     _run(["ffmpeg", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", wav])
 
 
