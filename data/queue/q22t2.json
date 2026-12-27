@@ -1,0 +1,344 @@
+{
+ "no": 0,
+ "title": "Nếu thế giới đột nhiên không còn ma sát thì chuyện gì xảy ra?",
+ "characters": [
+  {
+   "id": "ms",
+   "name": "Ma Sát",
+   "emoji": "✋",
+   "color": "#00b4ff",
+   "voice": "namminh_tram",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  },
+  {
+   "id": "giay",
+   "name": "Đôi Giày",
+   "emoji": "👟",
+   "color": "#ff2d6f",
+   "voice": "hoaimy_cao",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  },
+  {
+   "id": "day",
+   "name": "Sợi Dây",
+   "emoji": "🪢",
+   "color": "#ffb100",
+   "voice": "namminh_nhanh",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  },
+  {
+   "id": "diem",
+   "name": "Que Diêm",
+   "emoji": "🔥",
+   "color": "#2fd600",
+   "voice": "hoaimy_tram",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  }
+ ],
+ "narrator_voice": "hoaimy",
+ "scenes": [
+  "bep",
+  "phong_khach"
+ ],
+ "lines": [
+  {
+   "who": "ms",
+   "emo": "smug",
+   "scene": 0,
+   "text": "Các người nghĩ tôi là kẻ phá bĩnh ư? Thử một giây không có tôi xem, từ đứng, đi, đến cầm cái cốc, cái gì các người làm nổi nào!",
+   "react": {}
+  },
+  {
+   "who": "giay",
+   "emo": "shock",
+   "scene": 0,
+   "text": "Khoan đã, ông ma sát nói gì mà nghe rợn người vậy? Tôi, đôi giày, chỉ muốn được bước đi bình thường thôi mà!",
+   "react": {}
+  },
+  {
+   "who": "day",
+   "emo": "sweat",
+   "scene": 0,
+   "text": "Còn tôi, sợi dây, nghe tới đây thôi đã thấy nút thắt của mình lỏng ra rồi. Cứu tôi với!",
+   "react": {}
+  },
+  {
+   "who": "diem",
+   "emo": "angry",
+   "scene": 0,
+   "text": "Tôi, que diêm, thì khỏi nói. Không có ma sát thì tôi quẹt cả đời cũng chẳng cháy nổi một đốm lửa.",
+   "react": {}
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 0,
+   "text": "Ma sát nghe thì khó chịu, vì nó làm đồ vật mòn và nóng lên. Nhưng nếu một ngày nó biến mất hoàn toàn thì sao? Bốn nhân vật hôm nay: Ma Sát, Đôi Giày, Sợi Dây và Que Diêm. Nếu thế giới đột nhiên không còn ma sát thì chuyện gì xảy ra?",
+   "react": {},
+   "card": {
+    "t": "CÂU HỎI CỦA TẬP",
+    "s": "Nếu thế giới đột nhiên không còn ma sát thì chuyện gì xảy ra?"
+   }
+  },
+  {
+   "who": "giay",
+   "emo": "sweat",
+   "scene": 0,
+   "text": "Để tôi nói trước: mỗi bước đi của tôi đều là một cuộc hợp tác với ông ma sát. Tôi đẩy chân về phía sau, ông đẩy tôi tiến lên phía trước.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Khi đi bộ, ma sát giữa đế giày và mặt đất đẩy ta về phía trước."
+   }
+  },
+  {
+   "who": "ms",
+   "emo": "happy",
+   "scene": 0,
+   "text": "Đúng thế. Đế giày đẩy mặt đất ra sau, và nhờ tôi bám lấy, mặt đất đẩy người đi tới. Không có tôi, chân chỉ trượt tại chỗ như đang đứng trên mặt băng bóng loáng.",
+   "react": {}
+  },
+  {
+   "who": "giay",
+   "emo": "shock",
+   "scene": 0,
+   "text": "Vậy là nếu không có ma sát thì tôi chỉ biết trượt chân tại chỗ, đi mãi chẳng tới đâu à?",
+   "react": {}
+  },
+  {
+   "who": "ms",
+   "emo": "smug",
+   "scene": 0,
+   "text": "Không những vậy, mà đứng yên cũng không xong. Chỉ cần sàn nhà hơi nghiêng một chút là mọi người trượt dài, bàn ghế, tủ giường đều trôi theo.",
+   "react": {}
+  },
+  {
+   "who": "day",
+   "emo": "shock",
+   "scene": 0,
+   "text": "Thế còn chuyện cầm nắm? Cái cốc trên tay tôi sẽ tuột ra như xà phòng ướt, đúng không?",
+   "react": {}
+  },
+  {
+   "who": "ms",
+   "emo": "happy",
+   "scene": 0,
+   "text": "Chính xác. Bàn tay giữ được vật là nhờ ma sát giữa da và vật. Không có tôi thì không ai cầm nổi cái gì, kể cả cây bút hay chiếc thìa.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Ta cầm được đồ vật là nhờ ma sát giữa bàn tay và vật."
+   }
+  },
+  {
+   "who": "day",
+   "emo": "sad",
+   "scene": 0,
+   "text": "Còn nút thắt của tôi thì sao? Dây giày, dây buộc hàng, dây diều của các bạn nhỏ ấy?",
+   "react": {}
+  },
+  {
+   "who": "ms",
+   "emo": "smug",
+   "scene": 1,
+   "text": "Nút thắt giữ chặt là nhờ các vòng dây cọ vào nhau. Không có ma sát, bất kỳ nút nào cũng tuột ra ngay, kể cả nút thắt chặt nhất.",
+   "react": {}
+  },
+  {
+   "who": "giay",
+   "emo": "sweat",
+   "scene": 1,
+   "text": "Vậy ốc vít trên chiếc ghế mình ngồi thì sao? Chúng cũng nhờ ông giữ lại chứ?",
+   "react": {}
+  },
+  {
+   "who": "ms",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Chắc chắn rồi. Ốc vít bám vào gỗ và kim loại nhờ ma sát. Không có tôi, ghế sẽ rời ra, tủ sập, cầu thang tuột vít, nhà cửa chẳng còn chắc chắn.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Đinh vít, ốc vít và nút thắt đều giữ chặt nhờ ma sát."
+   }
+  },
+  {
+   "who": "diem",
+   "emo": "angry",
+   "scene": 1,
+   "text": "Còn tôi thì sao? Tôi nghe nói cái ngọn lửa trên đầu tôi cũng là nhờ ông nốt!",
+   "react": {}
+  },
+  {
+   "who": "ms",
+   "emo": "smug",
+   "scene": 1,
+   "text": "Đúng đấy. Khi quẹt, đầu que cọ mạnh vào hộp diêm, ma sát sinh nhiệt, nhiệt làm hóa chất đầu que bắt lửa. Không có tôi thì không có lửa.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Ma sát biến một phần năng lượng chuyển động thành nhiệt, nên cọ hai vật vào nhau thì nóng lên."
+   }
+  },
+  {
+   "who": "diem",
+   "emo": "shock",
+   "scene": 1,
+   "text": "Thế ra ngọn lửa của tôi là quà của ông. Vậy mà tôi cứ tưởng ông chỉ biết làm tôi mòn.",
+   "react": {}
+  },
+  {
+   "who": "giay",
+   "emo": "angry",
+   "scene": 1,
+   "text": "Ừ thì ông làm đế giày của tôi mòn thật. Chắc cũng làm động cơ ô tô, bánh răng, vòng bi nóng và hỏng nữa.",
+   "react": {}
+  },
+  {
+   "who": "ms",
+   "emo": "sad",
+   "scene": 1,
+   "text": "Ừ, tôi biết mình có lúc bị ghét. Trong máy móc người ta phải bôi dầu mỡ để giảm tôi bớt đi, kẻo các bộ phận cọ mòn nhanh.",
+   "react": {}
+  },
+  {
+   "who": "day",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Nhưng chỉ giảm bớt thôi chứ không bỏ hẳn. Hóa ra ma sát vừa là bạn vừa là kẻ gây phiền, tùy chỗ.",
+   "react": {}
+  },
+  {
+   "who": "diem",
+   "emo": "sweat",
+   "scene": 1,
+   "text": "Còn một điều tôi muốn hỏi. Nếu một chiếc xe đang chạy, ông biến mất thì nó có dừng lại được không?",
+   "react": {}
+  },
+  {
+   "who": "ms",
+   "emo": "smug",
+   "scene": 1,
+   "text": "Không bao giờ. Xe không phanh được, vì phanh cũng nhờ ma sát. Và dù có tắt máy, nó cứ trượt mãi mãi cho đến khi đụng vào thứ gì đó.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Không có ma sát, vật đang chuyển động sẽ chuyển động mãi cho đến khi có lực khác tác động."
+   }
+  },
+  {
+   "who": "giay",
+   "emo": "shock",
+   "scene": 1,
+   "text": "Trượt mãi mãi! Nghe giống phim khoa học viễn tưởng quá!",
+   "react": {}
+  },
+  {
+   "who": "ms",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Đó là định luật quán tính của ông Niu-tơn, chỉ là trong đời thường nhờ tôi mà mọi vật dừng lại. Tôi vô hình, nhưng tôi ở khắp nơi.",
+   "react": {}
+  },
+  {
+   "who": "day",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Giờ thì tôi biết ơn ông ma sát rồi. Cảm ơn ông vì đã giữ nút thắt của tôi chặt như thế!",
+   "react": {}
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Vậy nếu thế giới đột nhiên không còn ma sát thì chuyện gì xảy ra? Không ai đi nổi, không ai cầm nổi đồ vật, nút thắt và ốc vít đều tuột, que diêm không bắt lửa, và xe cộ trượt mãi không phanh được.",
+   "react": {}
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Một. Ma sát giúp ta đi, đứng và cầm nắm vật.",
+   "react": {},
+   "card": {
+    "t": "NHỚ NHANH 1",
+    "s": "Ma sát giúp ta đi, đứng và cầm nắm.",
+    "k": 1
+   }
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Hai. Nút thắt, ốc vít và phanh xe đều hoạt động nhờ ma sát.",
+   "react": {},
+   "card": {
+    "t": "NHỚ NHANH 2",
+    "s": "Nút thắt, ốc vít và phanh xe cần ma sát.",
+    "k": 1
+   }
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Ba. Ma sát sinh nhiệt, nên cọ hai vật vào nhau sẽ nóng lên và có thể tạo lửa.",
+   "react": {},
+   "card": {
+    "t": "NHỚ NHANH 3",
+    "s": "Ma sát sinh nhiệt, cọ nhau thì nóng lên.",
+    "k": 1
+   }
+  },
+  {
+   "who": "dan",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Câu hỏi cho bạn. Vì sao khi xoa hai bàn tay vào nhau thật nhanh thì tay thấy ấm lên? Để lại đáp án ở bình luận, mấy tập sau mình trả lời nhé.",
+   "react": {}
+  },
+  {
+   "who": "ms",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Nhớ theo dõi kênh nhé, hẹn gặp lại các bạn!",
+   "react": {}
+  },
+  {
+   "who": "giay",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Tạm biệt nhé. Nhớ cảm ơn ma sát mỗi lần bước ra khỏi nhà!",
+   "react": {}
+  }
+ ],
+ "thumb": {
+  "emo": [
+   "smug",
+   "shock"
+  ],
+  "ids": [
+   "ms",
+   "giay"
+  ],
+  "text": "Không còn ma sát?"
+ },
+ "question": "Vì sao khi xoa hai bàn tay vào nhau thật nhanh thì tay thấy ấm lên?",
+ "answer": "Vì ma sát giữa hai bàn tay biến năng lượng chuyển động thành nhiệt nên da nóng lên."
+}
