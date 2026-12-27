@@ -204,15 +204,23 @@
    "sec": 210,
    "yt": "ovnBvRlkFyg",
    "fb": "1170612972617994"
+  },
+  {
+   "no": 27,
+   "title": "Chuyện gì xảy ra với năng lượng khi quả bóng nảy lên rồi thấp dần?",
+   "t": "2026-12-27 14:26",
+   "sec": 223,
+   "yt": "KndFae0uJ1Y",
+   "fb": "3444948049036297"
   }
  ],
- "count": 26,
+ "count": 27,
  "pending": [
   {
-   "fb": "1170612972617994",
-   "ans": "💡 Đáp án câu hỏi tập 26: Vì phần lớn vị của món ăn đến từ mùi. Mũi nghẹt thì phân tử mùi không tới được thụ thể khứu giác, nên lưỡi chỉ cảm nhận được vị cơ bản và món ăn trở nên nhạt.",
-   "after": 27,
-   "yt": "ovnBvRlkFyg"
+   "fb": "3444948049036297",
+   "ans": "💡 Đáp án câu hỏi tập 27: Vì không khí cản quả bóng bàn nhiều hơn so với trọng lượng của nó, còn hòn bi nặng và gọn nên lực cản tương đối nhỏ, rơi gần như tự do.",
+   "after": 28,
+   "yt": "KndFae0uJ1Y"
   }
  ],
  "queue_done": [
@@ -238,6 +246,7 @@
   "q20.json",
   "q21.json",
   "q22.json",
-  "q23.json"
+  "q23.json",
+  "q24.json"
  ]
 }
