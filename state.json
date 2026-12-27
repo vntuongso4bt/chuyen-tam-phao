@@ -196,15 +196,23 @@
    "sec": 211,
    "yt": "pNyDPmSevC0",
    "fb": "1500083308117457"
+  },
+  {
+   "no": 26,
+   "title": "Ai đã mang mùi cơm thơm bay đi xa như vậy?",
+   "t": "2026-12-27 11:49",
+   "sec": 210,
+   "yt": "ovnBvRlkFyg",
+   "fb": "1170612972617994"
   }
  ],
- "count": 25,
+ "count": 26,
  "pending": [
   {
-   "fb": "1500083308117457",
-   "ans": "💡 Đáp án câu hỏi tập 25: Vì không khí ẩm làm mồ hôi khó bay hơi, cơ thể không tản được nhiệt nên ta thấy nóng và oi hơn.",
-   "after": 26,
-   "yt": "pNyDPmSevC0"
+   "fb": "1170612972617994",
+   "ans": "💡 Đáp án câu hỏi tập 26: Vì phần lớn vị của món ăn đến từ mùi. Mũi nghẹt thì phân tử mùi không tới được thụ thể khứu giác, nên lưỡi chỉ cảm nhận được vị cơ bản và món ăn trở nên nhạt.",
+   "after": 27,
+   "yt": "ovnBvRlkFyg"
   }
  ],
  "queue_done": [
@@ -229,6 +237,7 @@
   "q19.json",
   "q20.json",
   "q21.json",
-  "q22.json"
+  "q22.json",
+  "q23.json"
  ]
 }
