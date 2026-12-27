@@ -19,7 +19,8 @@ def build(ep, out, fake=False, limit=None):
         tl.append(item); speech.append((t, w)); prev = item["scene"]
         if l["who"] != "dan" and item["emo"] in audio.EMO_SFX: events.append((t + 0.02, audio.EMO_SFX[item["emo"]]))
         if l.get("card"): events.append((t + 0.15, "whoosh"))
-        t += dur + 0.16 + (0.45 if l.get("card") else 0)
+        elif item["cut"]: events.append((t - 0.05, "whoosh"))
+        t += dur + 0.10 + (0.30 if l.get("card") else 0)
     total = t + 1.4
     mix = audio.mix(total, speech, events)
     wav_out = os.path.join(tmp, "mix.wav"); audio.write_wav(wav_out, mix)
