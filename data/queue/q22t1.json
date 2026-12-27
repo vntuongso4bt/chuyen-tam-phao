@@ -1,0 +1,337 @@
+{
+ "no": 0,
+ "title": "Nếu mưa rơi mà không có không khí cản thì chuyện gì xảy ra?",
+ "characters": [
+  {
+   "id": "giot",
+   "name": "Giọt Mưa",
+   "emoji": "💧",
+   "color": "#00b4ff",
+   "voice": "namminh_tram",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  },
+  {
+   "id": "kk",
+   "name": "Không Khí",
+   "emoji": "💨",
+   "color": "#ff2d6f",
+   "voice": "hoaimy_cao",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  },
+  {
+   "id": "may",
+   "name": "Đám Mây",
+   "emoji": "☁️",
+   "color": "#ffb100",
+   "voice": "namminh_nhanh",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  },
+  {
+   "id": "o",
+   "name": "Chiếc Ô",
+   "emoji": "☂️",
+   "color": "#2fd600",
+   "voice": "hoaimy_tram",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  }
+ ],
+ "narrator_voice": "hoaimy",
+ "scenes": [
+  "san_truong",
+  "vuon"
+ ],
+ "lines": [
+  {
+   "who": "giot",
+   "emo": "shock",
+   "scene": 0,
+   "text": "Aaa! Tôi, giọt mưa, vừa nghe một tin kinh hoàng: nếu mất đi cái thứ vô hình xung quanh tôi, tôi sẽ lao xuống nhanh như máy bay phản lực!",
+   "react": {}
+  },
+  {
+   "who": "kk",
+   "emo": "angry",
+   "scene": 0,
+   "text": "Cái thứ vô hình đó là tôi, không khí đây! Bao năm nay tôi giữ cho ông rơi chậm rãi mà chẳng được một lời cảm ơn nào.",
+   "react": {}
+  },
+  {
+   "who": "may",
+   "emo": "smug",
+   "scene": 0,
+   "text": "Còn tôi, đám mây, thả ông từ độ cao hai ki-lô-mét mà ông còn than phiền. Ông phải biết ơn mới đúng.",
+   "react": {}
+  },
+  {
+   "who": "o",
+   "emo": "sweat",
+   "scene": 0,
+   "text": "Còn tôi, chiếc ô, chỉ biết một điều: nếu mưa rơi như đạn thì cây ô mỏng manh của tôi không đủ sức che đâu.",
+   "react": {}
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 0,
+   "text": "Mỗi lần trời mưa, hàng tỉ giọt nước rơi nhẹ nhàng xuống đầu bạn. Nhưng nếu một ngày không khí biến mất thì sao? Bốn nhân vật hôm nay: Giọt Mưa, Không Khí, Đám Mây và Chiếc Ô. Nếu mưa rơi mà không có không khí cản thì chuyện gì xảy ra?",
+   "react": {},
+   "card": {
+    "t": "CÂU HỎI CỦA TẬP",
+    "s": "Nếu mưa rơi mà không có không khí cản thì chuyện gì xảy ra?"
+   }
+  },
+  {
+   "who": "giot",
+   "emo": "sweat",
+   "scene": 0,
+   "text": "Trước hết cho tôi hỏi thật: bình thường tôi rơi nhanh cỡ nào? Tôi thấy mình lao xuống cũng khá vội vàng đấy chứ.",
+   "react": {}
+  },
+  {
+   "who": "kk",
+   "emo": "smug",
+   "scene": 0,
+   "text": "Một giọt mưa lớn rơi chừng chín mét mỗi giây, tức là khoảng ba chục ki-lô-mét một giờ. Chỉ nhanh bằng một chiếc xe đạp đạp hết ga thôi.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Giọt mưa lớn thường rơi khoảng 9 m/s, tức khoảng 30 km/h."
+   }
+  },
+  {
+   "who": "giot",
+   "emo": "shock",
+   "scene": 0,
+   "text": "Chỉ bằng xe đạp thôi sao? Từ trên cao hai ki-lô-mét mà tôi rơi chậm thế à? Vậy ai đã kìm tôi lại?",
+   "react": {}
+  },
+  {
+   "who": "kk",
+   "emo": "happy",
+   "scene": 0,
+   "text": "Chính là tôi. Ông rơi càng nhanh thì tôi va vào ông càng nhiều và đẩy ngược lại càng mạnh. Đến lúc lực cản của tôi cân bằng với sức kéo xuống của Trái Đất, ông không thể nhanh thêm được nữa.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Khi lực cản của không khí cân bằng với trọng lực, giọt mưa rơi với tốc độ không đổi."
+   }
+  },
+  {
+   "who": "may",
+   "emo": "smug",
+   "scene": 0,
+   "text": "Hiểu chưa? Ông có một tốc độ tối đa, và là nhờ người bạn không khí đây.",
+   "react": {}
+  },
+  {
+   "who": "giot",
+   "emo": "angry",
+   "scene": 0,
+   "text": "Vậy nếu bạn ấy đi nghỉ phép, không còn một chút không khí nào thì sao? Tôi muốn biết ngay bây giờ!",
+   "react": {}
+  },
+  {
+   "who": "kk",
+   "emo": "sweat",
+   "scene": 0,
+   "text": "Thế thì ông rơi tự do. Cứ mỗi giây ông nhanh thêm chừng mười mét mỗi giây, mà không có gì cản lại cả.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Khi rơi tự do, vận tốc tăng khoảng 10 m/s sau mỗi giây."
+   }
+  },
+  {
+   "who": "o",
+   "emo": "shock",
+   "scene": 1,
+   "text": "Mỗi giây thêm mười mét mỗi giây! Vậy rơi từ hai ki-lô-mét xuống thì mất bao lâu và nhanh đến mức nào?",
+   "react": {}
+  },
+  {
+   "who": "kk",
+   "emo": "smug",
+   "scene": 1,
+   "text": "Chừng hai mươi giây là ông chạm đất. Lúc đó tốc độ khoảng hai trăm mét mỗi giây, tức khoảng bảy trăm ki-lô-mét một giờ.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Rơi tự do từ 2 km mất khoảng 20 giây, vận tốc cuối khoảng 200 m/s, tức khoảng 700 km/h."
+   }
+  },
+  {
+   "who": "giot",
+   "emo": "shock",
+   "scene": 1,
+   "text": "Bảy trăm ki-lô-mét một giờ! Nhanh gần bằng chiếc máy bay chở khách đang bay trên trời luôn đó!",
+   "react": {}
+  },
+  {
+   "who": "may",
+   "emo": "sweat",
+   "scene": 1,
+   "text": "Nhanh hơn tàu cao tốc nhiều lần, và gấp hơn hai mươi lần tốc độ ông rơi bây giờ.",
+   "react": {}
+  },
+  {
+   "who": "o",
+   "emo": "angry",
+   "scene": 1,
+   "text": "Vậy tôi cầm ô che làm sao nổi! Một giọt nước nhỏ xíu mà nhanh như thế thì thủng ô là cái chắc, mà người bên dưới còn đau nữa.",
+   "react": {}
+  },
+  {
+   "who": "kk",
+   "emo": "angry",
+   "scene": 1,
+   "text": "Và đừng quên một điều: nếu không có tôi thì mọi thứ trên bầu trời đều rơi như đá. Hạt bụi, giọt sương, cả những chiếc lá, ai cũng được tôi nâng niu giữ lại cho chậm đi.",
+   "react": {}
+  },
+  {
+   "who": "giot",
+   "emo": "sad",
+   "scene": 1,
+   "text": "Nghe vậy tôi thấy mình thật có lỗi khi đã cãi bạn không khí. Tôi xin lỗi nhé, bạn là người hùng thầm lặng.",
+   "react": {}
+  },
+  {
+   "who": "kk",
+   "emo": "smug",
+   "scene": 1,
+   "text": "Ngoài ra còn một chuyện thú vị nữa. Ông không hề có hình giọt nước mắt nhọn đuôi như người ta vẫn vẽ đâu.",
+   "react": {}
+  },
+  {
+   "who": "giot",
+   "emo": "shock",
+   "scene": 1,
+   "text": "Gì cơ? Tôi lúc nào cũng thấy hình vẽ của mình có cái đuôi nhọn trên đầu mà?",
+   "react": {}
+  },
+  {
+   "who": "kk",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Giọt mưa nhỏ gần như hình cầu. Giọt to thì bị tôi ép từ phía dưới nên dẹt như chiếc bánh bao, còn giọt quá to thì bị xé ra thành nhiều giọt nhỏ.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Giọt mưa nhỏ gần hình cầu, giọt lớn bị dẹt như bánh bao và có thể vỡ thành giọt nhỏ."
+   }
+  },
+  {
+   "who": "may",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Vì vậy mưa lúc nào cũng gồm những giọt cỡ vừa phải, bởi giọt quá to không sống nổi trên đường rơi.",
+   "react": {}
+  },
+  {
+   "who": "o",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Thế mà mình cứ tưởng mưa chỉ là nước rơi xuống. Hóa ra bên trong đó là cả một cuộc giằng co với không khí.",
+   "react": {}
+  },
+  {
+   "who": "giot",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Đúng thế, và nhờ cuộc giằng co đó mà tôi chạm đất êm ái, cây cối được tưới mát, các bạn che ô vẫn có thể mỉm cười.",
+   "react": {}
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Vậy nếu mưa rơi mà không có không khí cản thì chuyện gì xảy ra? Giọt mưa sẽ lao xuống với tốc độ khoảng bảy trăm ki-lô-mét một giờ, nhanh gần như máy bay, và cơn mưa sẽ trở nên nguy hiểm.",
+   "react": {}
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Một. Có không khí, giọt mưa chỉ rơi chừng ba chục ki-lô-mét một giờ nhờ lực cản.",
+   "react": {},
+   "card": {
+    "t": "NHỚ NHANH 1",
+    "s": "Không khí cản giọt mưa rơi chậm lại.",
+    "k": 1
+   }
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Hai. Không có không khí, rơi từ hai ki-lô-mét sẽ đạt khoảng bảy trăm ki-lô-mét một giờ.",
+   "react": {},
+   "card": {
+    "t": "NHỚ NHANH 2",
+    "s": "Không có không khí, mưa nhanh như máy bay.",
+    "k": 1
+   }
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Ba. Giọt mưa không có đuôi nhọn, giọt nhỏ thì tròn, giọt to thì dẹt như bánh bao.",
+   "react": {},
+   "card": {
+    "t": "NHỚ NHANH 3",
+    "s": "Giọt mưa tròn hoặc dẹt, không có đuôi nhọn.",
+    "k": 1
+   }
+  },
+  {
+   "who": "dan",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Câu hỏi cho bạn. Trên Mặt Trăng không có không khí, nếu thả cùng lúc một cái búa và một chiếc lông chim thì cái nào chạm đất trước? Để lại đáp án ở bình luận, mấy tập sau mình trả lời nhé.",
+   "react": {}
+  },
+  {
+   "who": "giot",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Nhớ theo dõi kênh nhé, hẹn gặp lại các bạn!",
+   "react": {}
+  },
+  {
+   "who": "kk",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Tạm biệt nhé. Nhớ cảm ơn không khí mỗi khi trời mưa!",
+   "react": {}
+  }
+ ],
+ "thumb": {
+  "emo": [
+   "shock",
+   "angry"
+  ],
+  "ids": [
+   "giot",
+   "kk"
+  ],
+  "text": "Mưa nhanh như máy bay?"
+ },
+ "question": "Trên Mặt Trăng không có không khí, nếu thả cùng lúc một cái búa và một chiếc lông chim thì cái nào chạm đất trước?",
+ "answer": "Cả hai chạm đất cùng lúc, vì không có không khí cản thì mọi vật rơi với cùng gia tốc, điều này đã được các phi hành gia Apollo 15 làm thử."
+}
