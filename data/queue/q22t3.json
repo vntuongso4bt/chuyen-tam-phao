@@ -1,0 +1,337 @@
+{
+ "no": 0,
+ "title": "Có phải nuốt hạt dưa hấu vào bụng thì sẽ mọc thành cây dưa không?",
+ "characters": [
+  {
+   "id": "hat",
+   "name": "Hạt Dưa Hấu",
+   "emoji": "🌱",
+   "color": "#00b4ff",
+   "voice": "namminh_tram",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  },
+  {
+   "id": "daday",
+   "name": "Dạ Dày",
+   "emoji": "🍽️",
+   "color": "#ff2d6f",
+   "voice": "hoaimy_cao",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  },
+  {
+   "id": "axit",
+   "name": "Axit Dạ Dày",
+   "emoji": "🧪",
+   "color": "#ffb100",
+   "voice": "namminh_nhanh",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  },
+  {
+   "id": "nang",
+   "name": "Ánh Nắng",
+   "emoji": "☀️",
+   "color": "#2fd600",
+   "voice": "hoaimy_tram",
+   "face": [
+    0,
+    0.05,
+    1
+   ]
+  }
+ ],
+ "narrator_voice": "hoaimy",
+ "scenes": [
+  "vuon",
+  "phong_khach"
+ ],
+ "lines": [
+  {
+   "who": "hat",
+   "emo": "shock",
+   "scene": 0,
+   "text": "Cứu tôi với! Tôi, hạt dưa hấu, vừa bị nuốt chửng. Người ta bảo tôi sẽ mọc rễ trong bụng rồi dưa hấu chui ra cả đằng miệng!",
+   "react": {}
+  },
+  {
+   "who": "daday",
+   "emo": "angry",
+   "scene": 0,
+   "text": "Cái gì? Tôi, cái dạ dày, mà phải làm vườn trồng dưa à? Tôi không cho phép bất kỳ cây nào mọc trong người này!",
+   "react": {}
+  },
+  {
+   "who": "axit",
+   "emo": "smug",
+   "scene": 0,
+   "text": "Cứ để tôi lo, axit dạ dày đây. Ai bước vào địa bàn của tôi đều phải biết điều.",
+   "react": {}
+  },
+  {
+   "who": "nang",
+   "emo": "sweat",
+   "scene": 0,
+   "text": "Còn tôi, ánh nắng, tôi chẳng bao giờ vào được tận bên trong. Vậy hạt dưa lấy gì mà lớn lên đây?",
+   "react": {}
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 0,
+   "text": "Từ nhỏ, nhiều bạn đã được người lớn dọa rằng nuốt hạt dưa hấu thì cây dưa sẽ mọc trong bụng. Bốn nhân vật hôm nay: Hạt Dưa Hấu, Dạ Dày, Axit Dạ Dày và Ánh Nắng. Có phải nuốt hạt dưa hấu vào bụng thì sẽ mọc thành cây dưa không?",
+   "react": {},
+   "card": {
+    "t": "CÂU HỎI CỦA TẬP",
+    "s": "Có phải nuốt hạt dưa hấu vào bụng thì sẽ mọc thành cây dưa không?"
+   }
+  },
+  {
+   "who": "hat",
+   "emo": "sad",
+   "scene": 0,
+   "text": "Tôi nói thật lòng nhé, tôi cũng muốn mọc thành cây lắm. Tôi vốn sinh ra để làm điều đó mà.",
+   "react": {}
+  },
+  {
+   "who": "nang",
+   "emo": "happy",
+   "scene": 0,
+   "text": "Hạt muốn nảy mầm thì cần ba thứ: nước, không khí và nhiệt độ thích hợp. Rồi còn phải có đất để rễ bám vào và hút chất dinh dưỡng.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Hạt muốn nảy mầm cần nước, không khí, nhiệt độ thích hợp và đất để rễ bám."
+   }
+  },
+  {
+   "who": "hat",
+   "emo": "happy",
+   "scene": 0,
+   "text": "Nước thì trong bụng có, nhiệt độ cũng ấm áp ba mươi bảy độ. Vậy là gần đủ rồi chứ?",
+   "react": {}
+  },
+  {
+   "who": "axit",
+   "emo": "smug",
+   "scene": 0,
+   "text": "Đủ gì mà đủ! Chỗ này không có đất, ít không khí, và nhất là có tôi. Tôi chua đến mức pH chỉ khoảng hai hay ba, đủ làm hỏng nhiều thứ.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Axit trong dạ dày rất mạnh, độ pH chỉ khoảng 1,5 đến 3,5."
+   }
+  },
+  {
+   "who": "daday",
+   "emo": "shock",
+   "scene": 0,
+   "text": "Khoan, ông axit nói tới mức đó hả? Ông có làm hạt dưa tan ra luôn không?",
+   "react": {}
+  },
+  {
+   "who": "axit",
+   "emo": "sweat",
+   "scene": 0,
+   "text": "Cũng không hẳn. Vỏ hạt dưa cứng lắm, tôi chỉ làm nó xỉn đi chứ không tiêu hóa hết được.",
+   "react": {}
+  },
+  {
+   "who": "hat",
+   "emo": "happy",
+   "scene": 0,
+   "text": "Đấy, tôi chịu đựng giỏi lắm. Vỏ cứng chính là áo giáp của tôi.",
+   "react": {}
+  },
+  {
+   "who": "daday",
+   "emo": "sweat",
+   "scene": 1,
+   "text": "Nhưng ông cũng chẳng mọc được. Vì ông chỉ ở lại bụng một thời gian ngắn rồi sẽ đi tiếp xuống ruột.",
+   "react": {}
+  },
+  {
+   "who": "hat",
+   "emo": "shock",
+   "scene": 1,
+   "text": "Đi tiếp á? Đi đâu? Tôi tưởng mình ở đây mãi mãi.",
+   "react": {}
+  },
+  {
+   "who": "daday",
+   "emo": "smug",
+   "scene": 1,
+   "text": "Thức ăn đi qua cơ thể mất chừng một đến ba ngày. Hạt dưa của ông sẽ theo đó đi xuống ruột rồi ra ngoài, không kịp làm gì cả.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Thức ăn thường đi qua cơ thể trong khoảng một đến ba ngày, hạt dưa nuốt vào sẽ được thải ra ngoài."
+   }
+  },
+  {
+   "who": "nang",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Nghe giống cuộc hành trình ghê. Rồi sao nữa, hạt dưa có bị lạc đường không?",
+   "react": {}
+  },
+  {
+   "who": "axit",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Không đâu, nó theo đường ruột ra ngoài, y như những hạt khác. Nuốt vài hạt thì chẳng sao cả, chỉ cần nhớ đừng cho em bé nuốt vì dễ bị nghẹn.",
+   "react": {}
+  },
+  {
+   "who": "hat",
+   "emo": "angry",
+   "scene": 1,
+   "text": "Nhưng khoan, nếu tôi ra ngoài rồi rơi xuống đất thì sao? Chỗ đó có đất, có nước, có nắng đó!",
+   "react": {}
+  },
+  {
+   "who": "daday",
+   "emo": "smug",
+   "scene": 1,
+   "text": "Chuyện đó thì có thể đấy. Nhiều loài chim và thú ăn quả rồi thải hạt ra khắp nơi, và có những hạt nảy mầm thật.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Nhiều loài cây nhờ chim và thú ăn quả rồi thải hạt ra mà phát tán đi xa."
+   }
+  },
+  {
+   "who": "nang",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Đó là cách cây lan rộng đấy. Nhưng cây mọc ngoài đất, chứ không mọc trong bụng ai cả.",
+   "react": {}
+  },
+  {
+   "who": "hat",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Ra thế. Vậy là tôi chỉ có thể lớn lên nếu được gieo xuống đất, dưới ánh nắng của bạn ánh nắng.",
+   "react": {}
+  },
+  {
+   "who": "axit",
+   "emo": "sweat",
+   "scene": 1,
+   "text": "Còn chuyện quả dưa hấu chui ra đằng miệng thì chỉ là lời dọa trẻ con thôi nhé.",
+   "react": {}
+  },
+  {
+   "who": "daday",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Đúng vậy. Nhưng mà tôi thấy cũng vui vui. Mỗi lần có hạt dưa đi qua, tôi lại có chuyện để kể.",
+   "react": {}
+  },
+  {
+   "who": "hat",
+   "emo": "smug",
+   "scene": 1,
+   "text": "Mà này, quả dưa hấu của tôi toàn là nước. Khoảng chín mươi phần trăm quả dưa là nước, nên mới mát và ngọt thế.",
+   "react": {},
+   "card": {
+    "t": "KIẾN THỨC",
+    "s": "Quả dưa hấu có khoảng 90% là nước."
+   }
+  },
+  {
+   "who": "nang",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Ăn dưa hấu đúng là cách giải nhiệt tuyệt vời giữa ngày hè.",
+   "react": {}
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Vậy có phải nuốt hạt dưa hấu vào bụng thì sẽ mọc thành cây dưa không? Không. Trong bụng không có đất, ít không khí, lại có axit mạnh, và hạt sẽ theo đường tiêu hóa ra ngoài sau vài ngày.",
+   "react": {}
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Một. Hạt nảy mầm cần nước, không khí, nhiệt độ và đất, trong bụng không đủ những thứ đó.",
+   "react": {},
+   "card": {
+    "t": "NHỚ NHANH 1",
+    "s": "Trong bụng không đủ điều kiện để hạt nảy mầm.",
+    "k": 1
+   }
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Hai. Axit dạ dày rất mạnh và hạt sẽ được thải ra ngoài sau một đến ba ngày.",
+   "react": {},
+   "card": {
+    "t": "NHỚ NHANH 2",
+    "s": "Hạt đi qua cơ thể rồi ra ngoài sau vài ngày.",
+    "k": 1
+   }
+  },
+  {
+   "who": "dan",
+   "emo": "neutral",
+   "scene": 1,
+   "text": "Ba. Cây dưa chỉ mọc khi hạt được gieo xuống đất, có nước và ánh nắng.",
+   "react": {},
+   "card": {
+    "t": "NHỚ NHANH 3",
+    "s": "Cây dưa chỉ mọc khi hạt nằm trong đất.",
+    "k": 1
+   }
+  },
+  {
+   "who": "dan",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Câu hỏi cho bạn. Dưa hấu không hạt được làm ra bằng cách nào? Để lại đáp án ở bình luận, mấy tập sau mình trả lời nhé.",
+   "react": {}
+  },
+  {
+   "who": "hat",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Nhớ theo dõi kênh nhé, hẹn gặp lại các bạn!",
+   "react": {}
+  },
+  {
+   "who": "nang",
+   "emo": "happy",
+   "scene": 1,
+   "text": "Tạm biệt nhé. Chúc các bạn một mùa hè ăn dưa hấu thật mát!",
+   "react": {}
+  }
+ ],
+ "thumb": {
+  "emo": [
+   "shock",
+   "angry"
+  ],
+  "ids": [
+   "hat",
+   "daday"
+  ],
+  "text": "Dưa mọc trong bụng?"
+ },
+ "question": "Dưa hấu không hạt được làm ra bằng cách nào?",
+ "answer": "Bằng cách lai tạo ra cây tam bội có ba bộ nhiễm sắc thể, loại cây này không tạo được hạt hoàn chỉnh nên quả chỉ có hạt lép mềm màu trắng."
+}
