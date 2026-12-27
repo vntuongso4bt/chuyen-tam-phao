@@ -185,8 +185,8 @@ def wrap(d, text, f, maxw):
 
 
 def draw_subtitle(img, text, prog, who_name, color, narr):
-    d = ImageDraw.Draw(img, "RGBA"); f = font(32); lines = wrap(d, text, f, 1130)[:4]
-    lh = 40; bh = lh * len(lines) + 20; y0 = H - bh - 14
+    d = ImageDraw.Draw(img, "RGBA"); f = font(38); lines = wrap(d, text, f, 1120)[:4]
+    lh = 46; bh = lh * len(lines) + 20; y0 = H - bh - 14
     d.rounded_rectangle([60, y0, W - 60, y0 + bh], 22, fill=(15, 15, 30, 205))
     if who_name:
         tw = d.textlength(who_name, font=font(26)) + 36; d.rounded_rectangle([60, y0 - 38, 60 + tw, y0 + 2], 16, fill=hexrgb(color) + (255,)); d.text((78, y0 - 36), who_name, font=font(26), fill=(255, 255, 255, 255))
@@ -195,7 +195,7 @@ def draw_subtitle(img, text, prog, who_name, color, narr):
         x = (W - d.textlength(ln, font=f)) / 2
         for wd in ln.split():
             col = (255, 224, 90, 255) if k < done else ((200, 215, 230, 255) if narr else (255, 255, 255, 255))
-            d.text((x, y0 + 10 + i * lh), wd, font=f, fill=col); x += d.textlength(wd + " ", font=f); k += 1
+            d.text((x, y0 + 10 + i * lh), wd, font=f, fill=col, stroke_width=2, stroke_fill=(10, 10, 25, 255)); x += d.textlength(wd + " ", font=f); k += 1
 
 
 def draw_card(img, card, p):
@@ -303,6 +303,7 @@ def build_frames(ep, timeline, out_video, total, progress=True):
             tz = 1.02 + 0.03 * e + (0.05 if L["emo"] in ("shock", "angry") else 0); tx, ty = spk.x * .6 + W / 2 * .4, 400
         else: tz, tx, ty = 1.0, W / 2, H / 2
         if feat is not None: tz, tx, ty = 1.0 + 0.6 * hl, feat.x, 410
+        else: tz += 0.08 * max(0.0, 1 - lt / 0.35) + 0.02 * math.sin(t * 0.9)
         cam += (np.array([tx, ty, tz]) - cam) * (0.22 if feat is not None else 0.08); z = cam[2]
         cx = min(max(cam[0], W / (2 * z)), W - W / (2 * z)); cy = min(max(cam[1], H / (2 * z)), H - H / (2 * z))
         M = np.float32([[z, 0, W / 2 - z * cx], [0, z, H / 2 - z * cy]])
