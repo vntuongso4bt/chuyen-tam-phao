@@ -241,15 +241,23 @@
    "t": "2026-12-28 12:17",
    "sec": 241,
    "fb": "4603877426593826"
+  },
+  {
+   "no": 32,
+   "title": "Có phải nuốt hạt dưa hấu vào bụng thì sẽ mọc thành cây dưa không?",
+   "t": "2026-12-28 14:45",
+   "sec": 216,
+   "yt": "7DkSJhXYi2E",
+   "fb": "1161300393195633"
   }
  ],
- "count": 31,
+ "count": 32,
  "pending": [
   {
-   "fb": "4603877426593826",
-   "ans": "💡 Đáp án câu hỏi tập 31: Vì ma sát giữa hai bàn tay biến năng lượng chuyển động thành nhiệt nên da nóng lên.",
-   "after": 32,
-   "yt": null
+   "fb": "1161300393195633",
+   "ans": "💡 Đáp án câu hỏi tập 32: Bằng cách lai tạo ra cây tam bội có ba bộ nhiễm sắc thể, loại cây này không tạo được hạt hoàn chỉnh nên quả chỉ có hạt lép mềm màu trắng.",
+   "after": 33,
+   "yt": "7DkSJhXYi2E"
   }
  ],
  "queue_done": [
@@ -278,6 +286,7 @@
   "q23.json",
   "q24.json",
   "q22t1.json",
-  "q22t2.json"
+  "q22t2.json",
+  "q22t3.json"
  ]
 }
