@@ -226,15 +226,23 @@
    "title": "Nếu tất cả mọi người cùng nhảy lên một lúc thì chuyện gì xảy ra?",
    "t": "2026-12-27 21:07",
    "sec": 266
+  },
+  {
+   "no": 30,
+   "title": "Nếu mưa rơi mà không có không khí cản thì chuyện gì xảy ra?",
+   "t": "2026-12-28 05:34",
+   "sec": 230,
+   "yt": "F7QYxuwiHK8",
+   "fb": "953714427736657"
   }
  ],
- "count": 29,
+ "count": 30,
  "pending": [
   {
-   "fb": "1780795046898378",
-   "ans": "💡 Đáp án câu hỏi tập 28: Cao hơn, vì lực hấp dẫn trên Mặt Trăng chỉ bằng khoảng một phần sáu lực hấp dẫn trên Trái Đất nên cùng một cú đạp, bạn bay lên cao hơn nhiều.",
-   "after": 29,
-   "yt": "BNw8APTXabQ"
+   "fb": "953714427736657",
+   "ans": "💡 Đáp án câu hỏi tập 30: Cả hai chạm đất cùng lúc, vì không có không khí cản thì mọi vật rơi với cùng gia tốc, điều này đã được các phi hành gia Apollo 15 làm thử.",
+   "after": 31,
+   "yt": "F7QYxuwiHK8"
   }
  ],
  "queue_done": [
@@ -261,6 +269,7 @@
   "q21.json",
   "q22.json",
   "q23.json",
-  "q24.json"
+  "q24.json",
+  "q22t1.json"
  ]
 }
