@@ -234,15 +234,22 @@
    "sec": 230,
    "yt": "F7QYxuwiHK8",
    "fb": "953714427736657"
+  },
+  {
+   "no": 31,
+   "title": "Nếu thế giới đột nhiên không còn ma sát thì chuyện gì xảy ra?",
+   "t": "2026-12-28 12:17",
+   "sec": 241,
+   "fb": "4603877426593826"
   }
  ],
- "count": 30,
+ "count": 31,
  "pending": [
   {
-   "fb": "953714427736657",
-   "ans": "💡 Đáp án câu hỏi tập 30: Cả hai chạm đất cùng lúc, vì không có không khí cản thì mọi vật rơi với cùng gia tốc, điều này đã được các phi hành gia Apollo 15 làm thử.",
-   "after": 31,
-   "yt": "F7QYxuwiHK8"
+   "fb": "4603877426593826",
+   "ans": "💡 Đáp án câu hỏi tập 31: Vì ma sát giữa hai bàn tay biến năng lượng chuyển động thành nhiệt nên da nóng lên.",
+   "after": 32,
+   "yt": null
   }
  ],
  "queue_done": [
@@ -270,6 +277,7 @@
   "q22.json",
   "q23.json",
   "q24.json",
-  "q22t1.json"
+  "q22t1.json",
+  "q22t2.json"
  ]
 }
