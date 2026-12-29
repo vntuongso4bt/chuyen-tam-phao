@@ -265,15 +265,23 @@
    "sec": 232,
    "yt": "m2pr0e2w94c",
    "fb": "1190146943393425"
+  },
+  {
+   "no": 35,
+   "title": "Có phải gương làm ngược trái phải thật không?",
+   "t": "2026-12-29 14:39",
+   "sec": 227,
+   "yt": "7VhRsnJUw9k",
+   "fb": "1049411924217749"
   }
  ],
- "count": 34,
+ "count": 35,
  "pending": [
   {
-   "fb": "1190146943393425",
-   "ans": "💡 Đáp án câu hỏi tập 34: Vì nước nở ra khoảng chín phần trăm khi đóng thành đá, nên đá chiếm nhiều chỗ hơn nước và đẩy làm nứt chai.",
-   "after": 35,
-   "yt": "m2pr0e2w94c"
+   "fb": "1049411924217749",
+   "ans": "💡 Đáp án câu hỏi tập 35: Thật ra ảnh trông nhỏ đi theo góc nhìn như mọi vật khác khi ta lùi xa, và nó vẫn có kích thước bằng ta. Điều ta thấy là kích thước biểu kiến trong mắt, không đổi kích thước thực của ảnh.",
+   "after": 36,
+   "yt": "7VhRsnJUw9k"
   }
  ],
  "queue_done": [
@@ -305,6 +313,7 @@
   "q22t2.json",
   "q22t3.json",
   "q22t4.json",
-  "q22t5.json"
+  "q22t5.json",
+  "q25.json"
  ]
 }
