@@ -257,15 +257,23 @@
    "sec": 236,
    "yt": "kWb_OUMDFOE",
    "fb": "2120965455204162"
+  },
+  {
+   "no": 34,
+   "title": "Có phải nước nóng đóng băng nhanh hơn nước lạnh thật không?",
+   "t": "2026-12-29 12:15",
+   "sec": 232,
+   "yt": "m2pr0e2w94c",
+   "fb": "1190146943393425"
   }
  ],
- "count": 33,
+ "count": 34,
  "pending": [
   {
-   "fb": "2120965455204162",
-   "ans": "💡 Đáp án câu hỏi tập 33: Có thể rơi ngửa mặt bơ lên, vì rơi từ độ cao lớn hơn thì lát bánh có thêm thời gian quay thêm nửa vòng nữa, tức khoảng một vòng đầy đủ.",
-   "after": 34,
-   "yt": "kWb_OUMDFOE"
+   "fb": "1190146943393425",
+   "ans": "💡 Đáp án câu hỏi tập 34: Vì nước nở ra khoảng chín phần trăm khi đóng thành đá, nên đá chiếm nhiều chỗ hơn nước và đẩy làm nứt chai.",
+   "after": 35,
+   "yt": "m2pr0e2w94c"
   }
  ],
  "queue_done": [
@@ -296,6 +304,7 @@
   "q22t1.json",
   "q22t2.json",
   "q22t3.json",
-  "q22t4.json"
+  "q22t4.json",
+  "q22t5.json"
  ]
 }
