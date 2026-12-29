@@ -249,15 +249,23 @@
    "sec": 216,
    "yt": "7DkSJhXYi2E",
    "fb": "1161300393195633"
+  },
+  {
+   "no": 33,
+   "title": "Ai đã làm cho lát bánh mì phết bơ luôn rơi úp mặt bơ xuống đất?",
+   "t": "2026-12-29 06:05",
+   "sec": 236,
+   "yt": "kWb_OUMDFOE",
+   "fb": "2120965455204162"
   }
  ],
- "count": 32,
+ "count": 33,
  "pending": [
   {
-   "fb": "1161300393195633",
-   "ans": "💡 Đáp án câu hỏi tập 32: Bằng cách lai tạo ra cây tam bội có ba bộ nhiễm sắc thể, loại cây này không tạo được hạt hoàn chỉnh nên quả chỉ có hạt lép mềm màu trắng.",
-   "after": 33,
-   "yt": "7DkSJhXYi2E"
+   "fb": "2120965455204162",
+   "ans": "💡 Đáp án câu hỏi tập 33: Có thể rơi ngửa mặt bơ lên, vì rơi từ độ cao lớn hơn thì lát bánh có thêm thời gian quay thêm nửa vòng nữa, tức khoảng một vòng đầy đủ.",
+   "after": 34,
+   "yt": "kWb_OUMDFOE"
   }
  ],
  "queue_done": [
@@ -287,6 +295,7 @@
   "q24.json",
   "q22t1.json",
   "q22t2.json",
-  "q22t3.json"
+  "q22t3.json",
+  "q22t4.json"
  ]
 }
