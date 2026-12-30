@@ -29,7 +29,7 @@ def build(ep, out, fake=False, limit=None):
     subprocess.run(["ffmpeg", "-y", "-i", silent, "-i", wav_out, "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", final], check=True, stderr=subprocess.DEVNULL)
     render.thumbnail(ep, os.path.join(out, "thumb.jpg"))
     take = [l["card"]["s"] for l in ep["lines"] if l.get("card", {}) and l["card"].get("k")]
-    tags = "#ChuyenTamPhao #KienThucVui #HocMoiNgay"
+    tags = "#khoahocvui #kienthuc #chuyentamphao"
     cap = f"{ep['title']}\n\n" + "\n".join(f"• {x}" for x in take) + f"\n\n❓ {ep.get('question','')}\n\n{tags}"
     open(os.path.join(out, "caption.txt"), "w").write(cap)
     json.dump({"title": ep["title"], "seconds": round(total, 1), "words": sum(len(l['text'].split()) for l in lines)}, open(os.path.join(out, "meta.json"), "w"), ensure_ascii=False)
