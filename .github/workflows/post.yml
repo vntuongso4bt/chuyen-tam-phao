@@ -4,10 +4,13 @@ on:
     - cron: "30 4 * * *"
     - cron: "30 11 * * *"
     - cron: "0 14 * * *"
+    - cron: "10 0 * * *"     # video dọc ngắn, khoảng 7-8 giờ sáng VN
+    - cron: "10 9 * * *"     # video dọc ngắn, khoảng 16-17 giờ VN
   workflow_dispatch:
     inputs:
       publish: {description: "Đăng thật (true) hay chỉ dựng xem thử (false)", default: "false"}
       episode: {description: "Đường dẫn tập có sẵn để dựng thử, vd data/ep_mau_01.json (bỏ trống = AI viết)", default: ""}
+      mode: {description: "tap = tập dài, short = video ngắn, thumbs = đặt lại ảnh bìa, ytonly = bù YouTube cho tập ở ô episode", default: "tap"}
 concurrency: {group: dang-tap, cancel-in-progress: false}
 permissions: {contents: write}
 jobs:
@@ -32,12 +35,20 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           EP: ${{ github.event.inputs.episode }}
+          SCHED: ${{ github.event.schedule }}
+          MODE: ${{ github.event.inputs.mode }}
           PUB: ${{ github.event.inputs.publish }}
         run: |
           H=$(date -u +%H)
           SLOT=0; [ "$H" = "11" ] && SLOT=1; [ "$H" = "14" ] && SLOT=2
           EXTRA=""; [ "$PUB" = "false" ] && EXTRA="--no-publish --force"
           [ -n "$EP" ] && EXTRA="$EXTRA --episode $EP"
+          case "$SCHED" in "10 0 * * *"|"10 9 * * *") MODE=short;; esac
+          case "$MODE" in
+            short) NP=""; [ "$PUB" = "false" ] && NP="--no-publish"; python -m tp.run --short $NP; exit $?;;
+            thumbs) python -m tp.run --fix-thumbs; exit $?;;
+            ytonly) python -m tp.run --yt-only --episode "$EP"; exit $?;;
+          esac
           python -m tp.run --slot $SLOT $EXTRA
       - uses: actions/upload-artifact@v4
         if: always()
