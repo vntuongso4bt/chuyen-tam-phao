@@ -273,15 +273,23 @@
    "sec": 227,
    "yt": "7VhRsnJUw9k",
    "fb": "1049411924217749"
+  },
+  {
+   "no": 36,
+   "title": "Ai đã làm cho ta chóng mặt sau khi quay tròn?",
+   "t": "2026-12-30 05:25",
+   "sec": 222,
+   "yt": "JWeseJ1jBr4",
+   "fb": "1890525905603069"
   }
  ],
- "count": 35,
+ "count": 36,
  "pending": [
   {
-   "fb": "1049411924217749",
-   "ans": "💡 Đáp án câu hỏi tập 35: Thật ra ảnh trông nhỏ đi theo góc nhìn như mọi vật khác khi ta lùi xa, và nó vẫn có kích thước bằng ta. Điều ta thấy là kích thước biểu kiến trong mắt, không đổi kích thước thực của ảnh.",
-   "after": 36,
-   "yt": "7VhRsnJUw9k"
+   "fb": "1890525905603069",
+   "ans": "💡 Đáp án câu hỏi tập 36: Vì họ giữ mắt nhìn vào một điểm cố định rồi quay đầu thật nhanh về điểm đó sau mỗi vòng, nên mắt luôn có điểm tựa, đồng thời luyện tập lâu giúp não quen với tín hiệu từ tai trong.",
+   "after": 37,
+   "yt": "JWeseJ1jBr4"
   }
  ],
  "queue_done": [
@@ -314,6 +322,7 @@
   "q22t3.json",
   "q22t4.json",
   "q22t5.json",
-  "q25.json"
+  "q25.json",
+  "q26.json"
  ]
 }
