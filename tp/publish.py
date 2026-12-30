@@ -1,4 +1,4 @@
-import json, os, requests
+import json, os, time, requests
 
 GRAPH = "v23.0"
 
@@ -22,17 +22,28 @@ def _yt_token():
     r.raise_for_status(); return r.json()["access_token"]
 
 
+def set_thumb(vid, thumb, h=None):
+    """Đặt ảnh bìa YouTube. 403 = kênh chưa xác minh số điện thoại (youtube.com/verify)."""
+    h = h or {"Authorization": "Bearer " + _yt_token()}
+    try:
+        with open(thumb, "rb") as t: r = requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}", headers={**h, "Content-Type": "image/jpeg"}, data=t, timeout=120)
+        print("Ảnh bìa YouTube", vid, r.status_code, "" if r.ok else r.text[:300].replace("\n", " ")); return r.ok
+    except Exception as e: print("Ảnh bìa lỗi", str(e)[:150]); return False
+
+
 def post_youtube(video, thumb, title, desc, tags):
-    tok = _yt_token(); h = {"Authorization": "Bearer " + tok}
-    meta = {"snippet": {"title": title[:100], "description": desc[:4900], "tags": tags, "categoryId": "27", "defaultLanguage": "vi"}, "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
-    r = requests.post("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", headers={**h, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4"}, data=json.dumps(meta), timeout=60)
+    h = {"Authorization": "Bearer " + _yt_token()}
+    meta = {"snippet": {"title": title[:100], "description": desc[:4900], "tags": tags, "categoryId": "27", "defaultLanguage": "vi", "defaultAudioLanguage": "vi"}, "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+    for k in range(4):      # chỉ thử lại bước xin phiên tải (chưa tạo video nên không sợ đăng trùng)
+        r = requests.post("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", headers={**h, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4"}, data=json.dumps(meta), timeout=60)
+        if r.ok or r.status_code not in (409, 429, 500, 502, 503, 504): break
+        print("YouTube bận, thử lại:", r.status_code); time.sleep(20 * (k + 1))
     r.raise_for_status(); url = r.headers["Location"]
     with open(video, "rb") as f: up = requests.put(url, headers={"Content-Type": "video/mp4"}, data=f, timeout=3600)
     up.raise_for_status(); vid = up.json()["id"]; st = up.json().get("status", {}).get("privacyStatus")
-    try:
-        with open(thumb, "rb") as t: requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}", headers={**h, "Content-Type": "image/jpeg"}, data=t, timeout=120)
-    except Exception as e: print("thumb lỗi", e)
-    print(f"YouTube {vid}: yêu cầu public → thực tế {st}"); return vid
+    print(f"YouTube {vid}: yêu cầu public → thực tế {st}")
+    if thumb: set_thumb(vid, thumb, h)
+    return vid
 
 
 def comment_youtube(video_id, text):
