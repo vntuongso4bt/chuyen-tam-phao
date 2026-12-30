@@ -9,10 +9,60 @@ def load():
     return json.load(open(STATE)) if os.path.exists(STATE) else {"used": [], "history": [], "count": 0}
 
 
+def tags_of(title, names=()):
+    """Thẻ theo đúng chủ đề tập, thay cho 3 thẻ chung chung giống nhau ở mọi tập."""
+    return [title.rstrip("?").strip()[:90]] + [n.lower() for n in names] + ["khoa học vui", "giải thích khoa học", "kiến thức thú vị", "chuyện tầm phào"]
+
+
+def save(st): json.dump(st, open(STATE, "w"), ensure_ascii=False, indent=1)
+
+
+def run_short(st, now, pub, sid=None):
+    """Đăng một video dọc ngắn; YouTube kèm link tập đầy đủ."""
+    from . import short
+    if pub and st.get("shorts") and (now - datetime.datetime.strptime(st["shorts"][-1]["t"], "%Y-%m-%d %H:%M")).total_seconds() < 3 * 3600: print("Vừa đăng video ngắn trong 3 giờ, bỏ qua."); return
+    sp = next((x for x in json.load(open(short.FN)) if x["id"] == sid), None) if sid else short.pick(st)
+    if not sp: print("Hết kịch bản video ngắn, cần bổ sung", short.FN); return
+    final, total = short.build(sp, f"out/tap_s_{sp['id']}"); print("Video ngắn", sp["id"], round(total, 1), "giây")
+    if not pub: return
+    full = next((x.get("yt") for x in reversed(st["history"]) if x["title"] == sp["full"] and x.get("yt")), None)
+    names = [c["name"] for c in sp["characters"]]; ht = "#khoahocvui #kienthuc #chuyentamphao"
+    rec = {"id": sp["id"], "title": sp["title"], "t": now.strftime("%Y-%m-%d %H:%M"), "sec": round(total)}
+    try: rec["yt"] = publish.post_youtube(final, None, sp["title"], f"{sp['title']}\n\n" + (f"Xem tập đầy đủ: https://youtu.be/{full}\n\n" if full else "") + ht, tags_of(sp["title"], names))
+    except Exception as e: print("YouTube lỗi:", str(e)[:200])
+    try: rec["fb"] = publish.post_facebook(final, f"out/tap_s_{sp['id']}/thumb.jpg", sp["title"], f"{sp['title']}\n\n{ht}")
+    except Exception as e: print("Facebook lỗi:", str(e)[:200])
+    if rec.get("yt") or rec.get("fb"): st.setdefault("shorts_done", []).append(sp["id"]); st.setdefault("shorts", []).append(rec); save(st)
+    print(rec)
+    if not (rec.get("yt") and rec.get("fb")): sys.exit(1)
+
+
+def fix_thumbs(st):
+    """Vẽ lại và đặt ảnh bìa cho các tập đã đăng (chạy sau khi kênh được xác minh)."""
+    from . import render
+    eps = {}
+    for f in os.listdir("data/queue"): e = json.load(open("data/queue/" + f)); eps[e["title"]] = e
+    for f in ("ep_trend_01", "ep_mau_01"): e = json.load(open(f"data/{f}.json")); eps[e["title"]] = e
+    os.makedirs("out", exist_ok=True); n = 0
+    for x in reversed(st["history"]):
+        if x.get("yt") and x["title"] in eps and not x.get("thumb"):
+            render.thumbnail(eps[x["title"]], "out/t.jpg")
+            if not publish.set_thumb(x["yt"], "out/t.jpg"): break
+            x["thumb"] = 1; n += 1; time.sleep(2)
+    save(st); print("Đã đặt ảnh bìa:", n)
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--slot", type=int, default=0); ap.add_argument("--no-publish", action="store_true"); ap.add_argument("--force", action="store_true")
-    ap.add_argument("--episode"); a = ap.parse_args(); st = load()
-    now = datetime.datetime.utcnow()
+    ap.add_argument("--episode"); ap.add_argument("--short", action="store_true"); ap.add_argument("--short-id"); ap.add_argument("--fix-thumbs", action="store_true"); ap.add_argument("--yt-only", action="store_true")
+    a = ap.parse_args(); st = load(); now = datetime.datetime.utcnow()
+    if a.fix_thumbs: return fix_thumbs(st)
+    if a.short or a.short_id: return run_short(st, now, not a.no_publish, a.short_id)
+    if a.yt_only:       # bù tập bị lỗi YouTube, không đăng lại Facebook
+        ep = json.load(open(a.episode)); old = next(x for x in reversed(st["history"]) if x["title"] == ep["title"] and x.get("fb"))
+        if old.get("yt"): print("Tập này đã có trên YouTube."); return
+        ep["no"] = old["no"]; [l.setdefault("react", {}) for l in ep["lines"]]; out = f"out/tap{old['no']}"; final, _ = make.build(ep, out)
+        old["yt"] = publish.post_youtube(final, f"{out}/thumb.jpg", ep["title"], open(f"{out}/caption.txt").read(), tags_of(ep["title"], [c["name"] for c in ep["characters"]])); save(st); return
     if not a.force and st["history"]:
         last = datetime.datetime.strptime(st["history"][-1]["t"], "%Y-%m-%d %H:%M")
         if (now - last).total_seconds() < 40 * 60: print("Vừa đăng trong 40 phút, bỏ qua."); return
@@ -36,10 +86,10 @@ def main():
         if not ep: print("Không có kịch bản nào qua kiểm chứng"); json.dump(st, open(STATE, "w"), ensure_ascii=False, indent=1); sys.exit(1)
     out = f"out/tap{no}"; final, total = make.build(ep, out)
     json.dump(ep, open(os.path.join(out, "episode.json"), "w"), ensure_ascii=False, indent=1)
-    cap = open(f"{out}/caption.txt").read(); title = f"{ep['title']} | Chuyện tầm phào #{no}"
+    cap = open(f"{out}/caption.txt").read(); title = ep["title"]
     rec = {"no": no, "title": ep["title"], "t": now.strftime("%Y-%m-%d %H:%M"), "sec": round(total)}
     if not a.no_publish:
-        try: rec["yt"] = publish.post_youtube(final, f"{out}/thumb.jpg", title, cap, ["chuyện tầm phào", "kiến thức vui", "khoa học vui"])
+        try: rec["yt"] = publish.post_youtube(final, f"{out}/thumb.jpg", title, cap, tags_of(title, [c["name"] for c in ep["characters"]]))
         except Exception as e: print("YouTube lỗi:", str(e)[:200])
         try:
             rec["fb"] = publish.post_facebook(final, f"{out}/thumb.jpg", title, cap)
