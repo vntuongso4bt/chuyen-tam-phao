@@ -289,15 +289,23 @@
    "sec": 215,
    "yt": "s_NDiCPKToQ",
    "fb": "1505918748333261"
+  },
+  {
+   "no": 38,
+   "title": "Ai đã làm cho ta chảy nước mắt khi cắt hành?",
+   "t": "2026-12-30 14:42",
+   "sec": 218,
+   "yt": "d9BXKrwN1HQ",
+   "fb": "2242899839947224"
   }
  ],
- "count": 37,
+ "count": 38,
  "pending": [
   {
-   "fb": "1505918748333261",
-   "ans": "💡 Đáp án câu hỏi tập 37: Vì hơi nước bị giữ kín làm áp suất tăng, nước sôi ở nhiệt độ cao hơn một trăm độ, thức ăn chín nhanh hơn.",
-   "after": 38,
-   "yt": "s_NDiCPKToQ"
+   "fb": "2242899839947224",
+   "ans": "💡 Đáp án câu hỏi tập 38: Vì ớt chứa chất capsaicin kích thích thụ thể đau và nóng trên da, còn hành sinh ra khí bay lên mắt. Ớt cay vì dính trên da, hành cay vì khí bay tới mắt.",
+   "after": 39,
+   "yt": "d9BXKrwN1HQ"
   }
  ],
  "queue_done": [
@@ -332,6 +340,7 @@
   "q22t5.json",
   "q25.json",
   "q26.json",
-  "q27.json"
+  "q27.json",
+  "q28.json"
  ]
 }
