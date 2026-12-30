@@ -99,9 +99,28 @@ def make_bg(theme, seed=1):
 _emo = {}
 
 
+HD = "https://raw.githubusercontent.com/googlefonts/noto-emoji/v2.047/png/512/emoji_u%s.png"
+_hd = {}
+
+
+def emoji_hd(ch):
+    """Bản 512px của emoji cho hình to, nét; lỗi mạng thì trả None để dùng phông."""
+    if ch not in _hd:
+        im = None
+        try:
+            import io, requests
+            r = requests.get(HD % "_".join("%04x" % ord(c) for c in ch if ord(c) != 0xFE0F), timeout=20); r.raise_for_status()
+            im = Image.open(io.BytesIO(r.content)).convert("RGBA"); im = im.crop(im.getbbox())
+        except Exception as e: print("Emoji nét lỗi, dùng phông:", ch, str(e)[:60])
+        _hd[ch] = im
+    return _hd[ch]
+
+
 def emoji_img(ch, size):
     key = (ch, size)
     if key in _emo: return _emo[key]
+    if size >= 180 and emoji_hd(ch) is not None:
+        c = emoji_hd(ch); r = size / max(c.size); _emo[key] = c.resize((max(1, int(c.width * r)), max(1, int(c.height * r))), Image.LANCZOS); return _emo[key]
     f = ImageFont.truetype(EMOJI_FONT, 109); c = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
     ImageDraw.Draw(c).text((10, 5), ch, font=f, embedded_color=True)
     c = c.crop(c.getbbox()); r = size / max(c.size)
@@ -331,19 +350,19 @@ def build_frames(ep, timeline, out_video, total, progress=True):
 
 
 def thumbnail(ep, path):
-    chars = {c["id"]: c for c in ep["characters"]}; t = ep.get("thumb", {}); ids = t.get("ids", [c["id"] for c in ep["characters"][:2]])
-    bg = make_bg(ep["scenes"][0], 3).crop((50, 20, 50 + W, 20 + H)).convert("RGBA")
-    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(ov).rectangle([0, 0, W, H], fill=(10, 10, 30, 70)); bg.alpha_composite(ov)
-    xs = [330, 950] if len(ids) == 2 else [640]
-    for i, cid in enumerate(ids[:2]):
-        c = Char({**chars[cid], "size": 400}, 0, 1); emo = t.get("emo", ["angry", "shock"])[i % 2]
-        spr = c.render(emo, 0.8, 0, True, (1 if i == 0 else -1, 0), False)
-        bg.alpha_composite(spr, (xs[i] - spr.width // 2, 270))
-    d = ImageDraw.Draw(bg); title = t.get("text", ep["title"]); f = font(78); lines = wrap(d, title, f, 1150)[:3]
-    for i, ln in enumerate(lines):
-        x = (W - d.textlength(ln, font=f)) / 2; y = 78 + i * 88
-        for dx in range(-5, 6, 2):
-            for dy in range(-5, 6, 2): d.text((x + dx, y + dy), ln, font=f, fill=(20, 20, 40))
-        d.text((x, y), ln, font=f, fill=(255, 226, 70))
-    d.rounded_rectangle([40, 16, 330, 62], 16, fill=(255, 90, 60)); d.text((58, 22), "CHUYỆN TẦM PHÀO", font=font(26), fill="white")
+    """Ảnh bìa: 2 mặt to đối nhau + tối đa 2 dòng chữ rất to, đọc được trên điện thoại."""
+    chars = {c["id"]: c for c in ep["characters"]}; t = ep.get("thumb", {}); ids = t.get("ids", [c["id"] for c in ep["characters"][:2]])[:2]
+    bg = make_bg(ep["scenes"][0], 3).crop((50, 20, 50 + W, 20 + H)).filter(ImageFilter.GaussianBlur(5)).convert("RGBA")
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(ov).rectangle([0, 0, W, 300], fill=(15, 8, 45, 150)); bg.alpha_composite(ov.filter(ImageFilter.GaussianBlur(50)))
+    xs = [300, 980] if len(ids) == 2 else [640]
+    for i, cid in enumerate(ids):
+        c = Char({**chars[cid], "size": 440}, i, 2); emo = t.get("emo", ["angry", "shock"])[i % 2]
+        spr = c.render(emo, 0.9, 0, True, (1 if i == 0 else -1, 0), False).rotate(7 if i == 0 else -7, expand=True, resample=Image.BICUBIC)
+        a = fx.aura(c.color, spr.width, spr.height, 200); bg.paste(a, (int(xs[i] - a.width / 2), int(480 - a.height / 2)), a); bg.paste(spr, (int(xs[i] - spr.width / 2), int(480 - spr.height / 2)), spr)
+    d = ImageDraw.Draw(bg); title = t.get("text", ep["title"])
+    for sz in (128, 116, 104, 92, 80, 70):
+        f = font(sz); lines = wrap(d, title, f, 1200)
+        if len(lines) <= 2 and all(d.textlength(x, font=f) <= 1200 for x in lines): break
+    for i, ln in enumerate(lines[:3]):
+        d.text(((W - d.textlength(ln, font=f)) / 2, 22 + i * (sz + 14)), ln, font=f, fill=[(255, 230, 60), (255, 255, 255)][i % 2], stroke_width=11, stroke_fill=(20, 10, 45))
     bg.convert("RGB").save(path, quality=92)
