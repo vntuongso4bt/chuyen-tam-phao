@@ -1,0 +1,1221 @@
+[
+ {
+  "id": "ot",
+  "title": "Ăn ớt cháy miệng mà miệng có bỏng đâu?",
+  "hook": "Ớt đốt miệng bạn thật không?",
+  "scene": "bep",
+  "full": "Ăn ớt sao lại thấy cháy miệng?",
+  "characters": [
+   {
+    "id": "ot",
+    "name": "Trái Ớt",
+    "emoji": "🌶️",
+    "voice": "namminh_nhanh",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "luoi",
+    "name": "Cái Lưỡi",
+    "emoji": "👅",
+    "voice": "hoaimy_cao",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "sua",
+    "name": "Ly Sữa",
+    "emoji": "🥛",
+    "voice": "namminh_tram",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "who": "luoi",
+    "emo": "shock",
+    "text": "Cháy! Cháy rồi! Gọi cứu hỏa mau!"
+   },
+   {
+    "who": "ot",
+    "emo": "smug",
+    "text": "Bình tĩnh. Nhiệt độ miệng bạn vẫn y nguyên. Tôi có đốt gì đâu."
+   },
+   {
+    "who": "luoi",
+    "emo": "angry",
+    "text": "Nói dối! Tôi nóng rát đây này!"
+   },
+   {
+    "who": "ot",
+    "emo": "smug",
+    "text": "Chất cay của tôi bấm đúng cái chuông báo nóng trên lưỡi. Chuông reo, não tưởng cháy thật."
+   },
+   {
+    "who": "luoi",
+    "emo": "sweat",
+    "text": "Báo động giả hả? Nước đâu, dập ngay!"
+   },
+   {
+    "who": "sua",
+    "emo": "angry",
+    "text": "Khoan! Chất cay không tan trong nước. Uống nước chỉ làm nó lan khắp miệng."
+   },
+   {
+    "who": "luoi",
+    "emo": "sad",
+    "text": "Thế ai cứu tôi?"
+   },
+   {
+    "who": "sua",
+    "emo": "happy",
+    "text": "Tôi! Đạm trong sữa ôm lấy chất cay rồi cuốn đi."
+   },
+   {
+    "who": "ot",
+    "emo": "smug",
+    "text": "Mà lũ chim ăn tôi chẳng thấy cay tí nào. Chuông của chúng nó không nhận ra tôi."
+   },
+   {
+    "who": "luoi",
+    "emo": "shock",
+    "text": "Còn tôi thì cứ mỗi lần gặp ớt lại hét lên..."
+   }
+  ]
+ },
+ {
+  "id": "nhay",
+  "title": "8 tỉ người cùng nhảy một lúc, Trái Đất có rung không?",
+  "hook": "8 tỉ người cùng nhảy?",
+  "scene": "san_truong",
+  "full": "Nếu tất cả mọi người cùng nhảy lên một lúc thì chuyện gì xảy ra?",
+  "characters": [
+   {
+    "id": "dat",
+    "name": "Trái Đất",
+    "emoji": "🌍",
+    "voice": "namminh_nhanh",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "giay",
+    "name": "Đôi Giày",
+    "emoji": "👟",
+    "voice": "hoaimy_cao",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "can",
+    "name": "Cái Cân",
+    "emoji": "⚖️",
+    "voice": "namminh_tram",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "who": "giay",
+    "emo": "happy",
+    "text": "Tám tỉ người, đứng chung một chỗ, đếm đến ba rồi nhảy! Trái Đất tới số!"
+   },
+   {
+    "who": "dat",
+    "emo": "smug",
+    "text": "Nhảy đi. Tôi chờ."
+   },
+   {
+    "who": "giay",
+    "emo": "angry",
+    "text": "Không sợ hả? Năm trăm triệu tấn người đấy!"
+   },
+   {
+    "who": "can",
+    "emo": "shock",
+    "text": "Để tôi cân. Trái Đất nặng hơn cả loài người khoảng mười nghìn tỉ lần!"
+   },
+   {
+    "who": "dat",
+    "emo": "happy",
+    "text": "Mọi người nhảy lên, tôi lùi xuống một đoạn nhỏ hơn cả một nguyên tử."
+   },
+   {
+    "who": "giay",
+    "emo": "sad",
+    "text": "Rồi khi họ rơi xuống?"
+   },
+   {
+    "who": "dat",
+    "emo": "smug",
+    "text": "Tôi trở về đúng chỗ cũ. Coi như chưa có gì."
+   },
+   {
+    "who": "can",
+    "emo": "sweat",
+    "text": "Đáng sợ là lúc về. Tám tỉ người chen nhau ở một chỗ, kẹt đường mấy tuần!"
+   },
+   {
+    "who": "giay",
+    "emo": "shock",
+    "text": "Thôi đừng tụ tập nữa. À mà, nếu nhảy hai lần thì sao nhỉ?"
+   }
+  ]
+ },
+ {
+  "id": "hanh",
+  "title": "Củ hành làm bạn khóc bằng cách nào?",
+  "hook": "Củ hành có tội không?",
+  "scene": "bep",
+  "full": "Ai đã làm cho ta chảy nước mắt khi cắt hành?",
+  "characters": [
+   {
+    "id": "hanh",
+    "name": "Củ Hành",
+    "emoji": "🧅",
+    "voice": "namminh_nhanh",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "mat",
+    "name": "Đôi Mắt",
+    "emoji": "👀",
+    "voice": "hoaimy_cao",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "dao",
+    "name": "Con Dao",
+    "emoji": "🔪",
+    "voice": "namminh_tram",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "who": "mat",
+    "emo": "sad",
+    "text": "Hu hu! Tôi có buồn đâu mà nước mắt cứ chảy!"
+   },
+   {
+    "who": "hanh",
+    "emo": "angry",
+    "text": "Đừng nhìn tôi! Người ta cắt tôi trước mà!"
+   },
+   {
+    "who": "dao",
+    "emo": "sweat",
+    "text": "Ừ thì tôi cắt. Nhưng ai thả khí cay ra?"
+   },
+   {
+    "who": "hanh",
+    "emo": "smug",
+    "text": "Tự vệ thôi. Tế bào vỡ ra, hai chất đang ở riêng gặp nhau, thành khí bay thẳng lên mắt."
+   },
+   {
+    "who": "mat",
+    "emo": "shock",
+    "text": "Khí đó gặp nước mắt là hóa thành một chút axit! Tôi phải khóc để rửa nó đi!"
+   },
+   {
+    "who": "dao",
+    "emo": "happy",
+    "text": "Muốn khỏi khóc thì mài tôi thật bén. Dao bén làm vỡ ít tế bào hơn."
+   },
+   {
+    "who": "hanh",
+    "emo": "smug",
+    "text": "Hoặc bỏ tôi vào tủ lạnh trước. Lạnh thì khí bay ra ít hơn."
+   },
+   {
+    "who": "mat",
+    "emo": "angry",
+    "text": "Biết cách rồi mà sao tối nào tôi cũng..."
+   }
+  ]
+ },
+ {
+  "id": "chongmat",
+  "title": "Quay 10 vòng rồi dừng, sao cả nhà vẫn quay?",
+  "hook": "Đứng yên mà vẫn quay?",
+  "scene": "san_truong",
+  "full": "Ai đã làm cho ta chóng mặt sau khi quay tròn?",
+  "characters": [
+   {
+    "id": "nao",
+    "name": "Bộ Não",
+    "emoji": "🧠",
+    "voice": "namminh_nhanh",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "tai",
+    "name": "Tai Trong",
+    "emoji": "👂",
+    "voice": "hoaimy_cao",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "mat",
+    "name": "Đôi Mắt",
+    "emoji": "👀",
+    "voice": "namminh_tram",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "who": "nao",
+    "emo": "shock",
+    "text": "Dừng lại! Sao cái nhà cứ quay thế này?"
+   },
+   {
+    "who": "mat",
+    "emo": "angry",
+    "text": "Quay đâu mà quay! Tôi thấy mọi thứ đứng yên!"
+   },
+   {
+    "who": "tai",
+    "emo": "sweat",
+    "text": "Nhưng tôi báo là đang quay mà!"
+   },
+   {
+    "who": "nao",
+    "emo": "angry",
+    "text": "Hai đứa, đứa nào nói dối?"
+   },
+   {
+    "who": "tai",
+    "emo": "sad",
+    "text": "Trong tôi có mấy cái ống chứa nước. Người dừng rồi mà nước vẫn còn trôi theo đà."
+   },
+   {
+    "who": "mat",
+    "emo": "smug",
+    "text": "Giống khuấy ly trà xong, rút thìa ra mà nước vẫn xoáy."
+   },
+   {
+    "who": "nao",
+    "emo": "sweat",
+    "text": "Đứa bảo quay, đứa bảo đứng. Tôi biết tin ai? Nên tôi mới buồn nôn!"
+   },
+   {
+    "who": "tai",
+    "emo": "happy",
+    "text": "Chờ vài chục giây, nước đứng lại là hết."
+   },
+   {
+    "who": "nao",
+    "emo": "happy",
+    "text": "Hết chóng mặt rồi! Quay tiếp mười vòng nữa nào!"
+   }
+  ]
+ },
+ {
+  "id": "hatdua",
+  "title": "Nuốt hạt dưa, cây có mọc trong bụng không?",
+  "hook": "Nuốt hạt dưa có mọc cây?",
+  "scene": "vuon",
+  "full": "Có phải nuốt hạt dưa hấu vào bụng thì sẽ mọc thành cây dưa không?",
+  "characters": [
+   {
+    "id": "hat",
+    "name": "Hạt Dưa",
+    "emoji": "🍉",
+    "voice": "namminh_nhanh",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "axit",
+    "name": "Axit Dạ Dày",
+    "emoji": "🧪",
+    "voice": "hoaimy_cao",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "who": "hat",
+    "emo": "smug",
+    "text": "Vào bụng rồi! Mai tôi sẽ mọc thành cây, chui ra từ lỗ tai!"
+   },
+   {
+    "who": "axit",
+    "emo": "smug",
+    "text": "Chào em. Em có biết chỗ này là đâu không?"
+   },
+   {
+    "who": "hat",
+    "emo": "happy",
+    "text": "Đất mới của tôi chứ đâu! Ấm này, ẩm này!"
+   },
+   {
+    "who": "axit",
+    "emo": "angry",
+    "text": "Ấm, ẩm, nhưng chua cỡ nước cốt chanh. Lại gần như không có không khí."
+   },
+   {
+    "who": "hat",
+    "emo": "shock",
+    "text": "Không có không khí thì hạt nảy mầm sao được?"
+   },
+   {
+    "who": "axit",
+    "emo": "smug",
+    "text": "Thì không nảy mầm. Em chỉ đi ngang qua đây thôi."
+   },
+   {
+    "who": "hat",
+    "emo": "sad",
+    "text": "Đi ngang qua? Rồi tôi ra bằng đường nào?"
+   },
+   {
+    "who": "axit",
+    "emo": "happy",
+    "text": "Vỏ em cứng, thường ra nguyên vẹn. Một hai ngày nữa em sẽ biết."
+   },
+   {
+    "who": "hat",
+    "emo": "shock",
+    "text": "Khoan! Cho tôi quay lại! Tôi không muốn vào bụng nữa!"
+   }
+  ]
+ },
+ {
+  "id": "banhmi",
+  "title": "Vì sao bánh mì toàn rơi úp mặt bơ?",
+  "hook": "Bánh rơi úp: tại xui à?",
+  "scene": "bep",
+  "full": "Ai đã làm cho lát bánh mì phết bơ luôn rơi úp mặt bơ xuống đất?",
+  "characters": [
+   {
+    "id": "banh",
+    "name": "Lát Bánh Mì",
+    "emoji": "🍞",
+    "voice": "namminh_nhanh",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "bo",
+    "name": "Miếng Bơ",
+    "emoji": "🧈",
+    "voice": "hoaimy_cao",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "ban",
+    "name": "Cái Bàn",
+    "emoji": "🪑",
+    "voice": "namminh_tram",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "who": "banh",
+    "emo": "shock",
+    "text": "Bộp! Lại úp mặt bơ! Lần nào cũng thế!"
+   },
+   {
+    "who": "bo",
+    "emo": "angry",
+    "text": "Đổ tại tôi nặng chứ gì? Tôi nhẹ hều, chẳng ảnh hưởng mấy!"
+   },
+   {
+    "who": "banh",
+    "emo": "sad",
+    "text": "Thế thì do tôi xui?"
+   },
+   {
+    "who": "ban",
+    "emo": "smug",
+    "text": "Không xui. Do tôi cao bảy mươi lăm phân."
+   },
+   {
+    "who": "banh",
+    "emo": "shock",
+    "text": "Bàn cao thì liên quan gì?"
+   },
+   {
+    "who": "ban",
+    "emo": "smug",
+    "text": "Trượt khỏi mép, bạn bắt đầu lộn. Rơi từ độ cao này, bạn chỉ kịp lộn khoảng nửa vòng."
+   },
+   {
+    "who": "bo",
+    "emo": "shock",
+    "text": "Nửa vòng là đang ngửa thành úp!"
+   },
+   {
+    "who": "banh",
+    "emo": "happy",
+    "text": "Vậy bàn cao gấp mấy lần thì tôi lộn đủ vòng, đáp đất đẹp như mèo!"
+   },
+   {
+    "who": "ban",
+    "emo": "sweat",
+    "text": "Lúc đó phải bắc thang mà ăn sáng. Ơ, coi chừng mép bàn..."
+   }
+  ]
+ },
+ {
+  "id": "mua",
+  "title": "Không có không khí, mưa sẽ rơi nhanh cỡ nào?",
+  "hook": "Giọt mưa: 700 km/h?",
+  "scene": "pho",
+  "full": "Nếu mưa rơi mà không có không khí cản thì chuyện gì xảy ra?",
+  "characters": [
+   {
+    "id": "mua",
+    "name": "Giọt Mưa",
+    "emoji": "💧",
+    "voice": "namminh_nhanh",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "khi",
+    "name": "Không Khí",
+    "emoji": "💨",
+    "voice": "hoaimy_cao",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "o",
+    "name": "Chiếc Ô",
+    "emoji": "☂️",
+    "voice": "namminh_tram",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "who": "mua",
+    "emo": "angry",
+    "text": "Tránh ra! Không có ông cản, tôi rơi bảy trăm cây số một giờ!"
+   },
+   {
+    "who": "o",
+    "emo": "shock",
+    "text": "Bảy trăm? Nhanh gần bằng máy bay chở khách!"
+   },
+   {
+    "who": "khi",
+    "emo": "smug",
+    "text": "Thấy chưa? Nhờ tôi đỡ mà nó chỉ còn khoảng ba mươi cây số một giờ."
+   },
+   {
+    "who": "mua",
+    "emo": "sweat",
+    "text": "Tôi rơi từ hai cây số xuống, càng rơi càng nhanh chứ!"
+   },
+   {
+    "who": "khi",
+    "emo": "happy",
+    "text": "Càng nhanh thì tôi đẩy ngược càng mạnh. Đến lúc hai bên hòa nhau, tốc độ đứng yên."
+   },
+   {
+    "who": "o",
+    "emo": "sad",
+    "text": "May quá. Không có anh thì tôi thủng như cái rổ."
+   },
+   {
+    "who": "mua",
+    "emo": "smug",
+    "text": "Mà tôi cũng đâu có hình giọt nước. Lúc rơi tôi dẹt như cái bánh bao."
+   },
+   {
+    "who": "o",
+    "emo": "shock",
+    "text": "Vậy lâu nay người ta vẽ sai hết à?"
+   },
+   {
+    "who": "mua",
+    "emo": "angry",
+    "text": "Sai hết! Vẽ lại mau, rồi tránh ra cho tôi rơi!"
+   }
+  ]
+ },
+ {
+  "id": "giong",
+  "title": "Vì sao nghe giọng mình ghi âm lại thấy ghê?",
+  "hook": "Giọng ai mà ghê thế?",
+  "scene": "phong_khach",
+  "full": "Vì sao nghe giọng mình ghi âm lại thấy lạ?",
+  "characters": [
+   {
+    "id": "dt",
+    "name": "Điện Thoại",
+    "emoji": "📱",
+    "voice": "namminh_nhanh",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "tai",
+    "name": "Cái Tai",
+    "emoji": "👂",
+    "voice": "hoaimy_cao",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "xuong",
+    "name": "Xương Sọ",
+    "emoji": "💀",
+    "voice": "namminh_tram",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "who": "tai",
+    "emo": "shock",
+    "text": "Giọng ai nghe chua lè thế này?"
+   },
+   {
+    "who": "dt",
+    "emo": "smug",
+    "text": "Giọng của bạn đấy. Tôi ghi đúng y nguyên."
+   },
+   {
+    "who": "tai",
+    "emo": "angry",
+    "text": "Nói bậy! Giọng tôi trầm ấm lắm!"
+   },
+   {
+    "who": "xuong",
+    "emo": "smug",
+    "text": "Khụ khụ. Trầm ấm là nhờ tôi đấy."
+   },
+   {
+    "who": "tai",
+    "emo": "shock",
+    "text": "Hộp sọ? Liên quan gì đến ông?"
+   },
+   {
+    "who": "xuong",
+    "emo": "happy",
+    "text": "Khi bạn nói, tiếng vừa bay qua không khí, vừa rung qua xương vào thẳng tai. Đường xương làm tiếng trầm dày hơn."
+   },
+   {
+    "who": "dt",
+    "emo": "smug",
+    "text": "Còn tôi chỉ nghe được đường không khí. Giống như mọi người xung quanh bạn."
+   },
+   {
+    "who": "tai",
+    "emo": "sad",
+    "text": "Tức là cả đời này, ai cũng nghe giọng tôi như vậy?"
+   },
+   {
+    "who": "dt",
+    "emo": "happy",
+    "text": "Ừ. Nghe lại lần nữa nhé?"
+   }
+  ]
+ },
+ {
+  "id": "masat",
+  "title": "Ma sát biến mất 1 phút, bạn có đi nổi không?",
+  "hook": "Không ma sát 1 phút?",
+  "scene": "phong_khach",
+  "full": "Nếu thế giới đột nhiên không còn ma sát thì chuyện gì xảy ra?",
+  "characters": [
+   {
+    "id": "ms",
+    "name": "Ma Sát",
+    "emoji": "🧤",
+    "voice": "namminh_nhanh",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "giay",
+    "name": "Đôi Giày",
+    "emoji": "👟",
+    "voice": "hoaimy_cao",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "dinh",
+    "name": "Đinh Vít",
+    "emoji": "🔩",
+    "voice": "namminh_tram",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "who": "ms",
+    "emo": "angry",
+    "text": "Ai cũng chê tôi làm mòn đồ. Được! Tôi nghỉ một phút!"
+   },
+   {
+    "who": "giay",
+    "emo": "shock",
+    "text": "Á! Tôi trượt! Bước không nổi, dừng cũng không xong!"
+   },
+   {
+    "who": "dinh",
+    "emo": "shock",
+    "text": "Tôi tuột khỏi tường rồi! Tủ, kệ, tranh rơi hết!"
+   },
+   {
+    "who": "giay",
+    "emo": "sad",
+    "text": "Dây giày cũng tự tuột. Nút thắt giữ được là nhờ anh ấy à?"
+   },
+   {
+    "who": "ms",
+    "emo": "smug",
+    "text": "Chứ sao. Quần áo cũng là sợi vải níu nhau nhờ tôi đấy."
+   },
+   {
+    "who": "dinh",
+    "emo": "sweat",
+    "text": "Khoan. Vậy một phút nữa quần áo sẽ..."
+   },
+   {
+    "who": "giay",
+    "emo": "shock",
+    "text": "Anh Ma Sát ơi, về đi! Về ngay!"
+   },
+   {
+    "who": "ms",
+    "emo": "happy",
+    "text": "Biết quý tôi chưa? Lần sau còn chê không?"
+   }
+  ]
+ },
+ {
+  "id": "com",
+  "title": "Nồi cơm không có mắt, sao biết cơm chín?",
+  "hook": "Nồi cơm biết cơm chín?",
+  "scene": "bep",
+  "full": "Ai đã bảo nồi cơm điện là cơm đã chín để tự nhảy nút?",
+  "characters": [
+   {
+    "id": "noi",
+    "name": "Nồi Cơm",
+    "emoji": "🍚",
+    "voice": "namminh_nhanh",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "nc",
+    "name": "Nam Châm",
+    "emoji": "🧲",
+    "voice": "hoaimy_cao",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "nuoc",
+    "name": "Nước",
+    "emoji": "💧",
+    "voice": "namminh_tram",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "who": "noi",
+    "emo": "smug",
+    "text": "Tách! Cơm chín! Tôi thông minh chưa?"
+   },
+   {
+    "who": "nc",
+    "emo": "angry",
+    "text": "Thông minh cái gì! Tôi làm hết đấy!"
+   },
+   {
+    "who": "nuoc",
+    "emo": "smug",
+    "text": "Hai anh quên tôi à? Còn tôi trong nồi thì nóng mấy cũng chỉ một trăm độ."
+   },
+   {
+    "who": "noi",
+    "emo": "shock",
+    "text": "Rồi khi gạo hút hết nước?"
+   },
+   {
+    "who": "nuoc",
+    "emo": "sad",
+    "text": "Thì tôi hết đời, và nhiệt độ vọt lên."
+   },
+   {
+    "who": "nc",
+    "emo": "happy",
+    "text": "Vừa quá một trăm độ một chút là miếng nam châm dưới đáy mất sức hút. Lò xo bật ra. Tách!"
+   },
+   {
+    "who": "noi",
+    "emo": "sweat",
+    "text": "Không chip, không cảm biến, chỉ có một cục nam châm?"
+   },
+   {
+    "who": "nc",
+    "emo": "smug",
+    "text": "Loại nồi nút gạt là vậy đó. Chạy tốt mấy chục năm nay."
+   },
+   {
+    "who": "noi",
+    "emo": "happy",
+    "text": "Thôi, nấu nồi nữa. Lần này để tôi khoe trước!"
+   }
+  ]
+ },
+ {
+  "id": "guong",
+  "title": "Gương đảo trái phải? Bạn bị lừa rồi!",
+  "hook": "Gương lừa bạn cả đời?",
+  "scene": "phong_khach",
+  "full": "Có phải gương làm ngược trái phải thật không?",
+  "characters": [
+   {
+    "id": "g",
+    "name": "Tấm Gương",
+    "emoji": "🪞",
+    "voice": "namminh_nhanh",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "tay",
+    "name": "Bàn Tay",
+    "emoji": "✋",
+    "voice": "hoaimy_cao",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "who": "tay",
+    "emo": "angry",
+    "text": "Đồ lừa đảo! Tôi giơ tay phải, ông lại giơ tay trái!"
+   },
+   {
+    "who": "g",
+    "emo": "smug",
+    "text": "Tôi oan! Tôi chưa bao giờ đổi trái với phải."
+   },
+   {
+    "who": "tay",
+    "emo": "shock",
+    "text": "Rõ ràng bên trong là tay trái mà!"
+   },
+   {
+    "who": "g",
+    "emo": "smug",
+    "text": "Thử nhé. Chỉ tay sang cửa sổ đi. Tôi chỉ hướng nào?"
+   },
+   {
+    "who": "tay",
+    "emo": "sweat",
+    "text": "Cũng về phía cửa sổ. Ơ, cùng bên!"
+   },
+   {
+    "who": "g",
+    "emo": "happy",
+    "text": "Giờ chỉ thẳng vào tôi."
+   },
+   {
+    "who": "tay",
+    "emo": "shock",
+    "text": "Ông chỉ ngược lại vào tôi!"
+   },
+   {
+    "who": "g",
+    "emo": "smug",
+    "text": "Đó. Tôi chỉ đảo trước với sau. Còn trái phải là do bạn tự tưởng tượng mình quay người lại."
+   },
+   {
+    "who": "tay",
+    "emo": "sad",
+    "text": "Vậy người lừa tôi bao năm nay là chính tôi?"
+   }
+  ]
+ },
+ {
+  "id": "phaohoa",
+  "title": "Pháo hoa màu gì khó làm nhất?",
+  "hook": "Màu nào khó nhất?",
+  "scene": "pho",
+  "full": "Vì sao pháo hoa lại nhiều màu thế?",
+  "characters": [
+   {
+    "id": "phao",
+    "name": "Pháo Hoa",
+    "emoji": "🎆",
+    "voice": "namminh_nhanh",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "lua",
+    "name": "Ngọn Lửa",
+    "emoji": "🔥",
+    "voice": "hoaimy_cao",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "dong",
+    "name": "Kim Loại Đồng",
+    "emoji": "🥉",
+    "voice": "namminh_tram",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "who": "phao",
+    "emo": "smug",
+    "text": "Đoàng! Đỏ, vàng, xanh lá! Đố bạn màu nào khó làm nhất?"
+   },
+   {
+    "who": "lua",
+    "emo": "happy",
+    "text": "Đỏ chứ gì! Nhìn là thấy nóng!"
+   },
+   {
+    "who": "phao",
+    "emo": "smug",
+    "text": "Sai. Đỏ dễ lắm, có kim loại stronti lo. Vàng thì có natri, như trong muối ăn."
+   },
+   {
+    "who": "lua",
+    "emo": "sweat",
+    "text": "Xanh lá?"
+   },
+   {
+    "who": "phao",
+    "emo": "happy",
+    "text": "Có bari. Cũng ổn."
+   },
+   {
+    "who": "dong",
+    "emo": "sad",
+    "text": "Khó nhất là xanh dương. Là tôi, kim loại đồng, làm mà khổ lắm."
+   },
+   {
+    "who": "lua",
+    "emo": "shock",
+    "text": "Sao khổ?"
+   },
+   {
+    "who": "dong",
+    "emo": "angry",
+    "text": "Tại anh! Nóng quá thì chất phát màu của tôi vỡ hết. Nguội quá thì tối om."
+   },
+   {
+    "who": "phao",
+    "emo": "happy",
+    "text": "Nên giao thừa này, thấy màu xanh dương đẹp thì vỗ tay cho người làm pháo nhé. Đoàng!"
+   }
+  ]
+ },
+ {
+  "id": "toc",
+  "title": "Cởi áo len, tóc dựng đứng. Có điện à?",
+  "hook": "Trên đầu bạn có điện?",
+  "scene": "phong_khach",
+  "full": "Vì sao tóc dựng lên khi cởi áo len?",
+  "characters": [
+   {
+    "id": "toc",
+    "name": "Mái Tóc",
+    "emoji": "💇",
+    "voice": "namminh_nhanh",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "ao",
+    "name": "Áo Len",
+    "emoji": "🧥",
+    "voice": "hoaimy_cao",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "tay",
+    "name": "Nắm Cửa",
+    "emoji": "🚪",
+    "voice": "namminh_tram",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "who": "toc",
+    "emo": "shock",
+    "text": "Á! Sao tôi dựng đứng hết lên thế này?"
+   },
+   {
+    "who": "ao",
+    "emo": "smug",
+    "text": "Tôi vừa cọ qua, tiện tay lấy của bạn ít hạt điện."
+   },
+   {
+    "who": "toc",
+    "emo": "angry",
+    "text": "Trả đây! Giờ sợi nào của tôi cũng cùng loại điện!"
+   },
+   {
+    "who": "ao",
+    "emo": "happy",
+    "text": "Cùng loại thì đẩy nhau. Mỗi sợi muốn tránh xa sợi bên cạnh, nên xòe ra hết."
+   },
+   {
+    "who": "tay",
+    "emo": "smug",
+    "text": "Lại đây, chạm vào tôi một cái là hết."
+   },
+   {
+    "who": "toc",
+    "emo": "happy",
+    "text": "Thật à? Để tôi thử..."
+   },
+   {
+    "who": "tay",
+    "emo": "happy",
+    "text": "Tạch! Mấy nghìn vôn đấy!"
+   },
+   {
+    "who": "toc",
+    "emo": "shock",
+    "text": "Mấy nghìn vôn? Sao tôi còn sống?"
+   },
+   {
+    "who": "ao",
+    "emo": "smug",
+    "text": "Vì lượng điện bé xíu, chớp mắt là hết. Trời hanh khô thì mai ta gặp lại nhé!"
+   }
+  ]
+ },
+ {
+  "id": "bien",
+  "title": "Sông ngọt chảy ra biển, sao biển lại mặn?",
+  "hook": "Ai bỏ muối vào biển?",
+  "scene": "bien",
+  "full": "Nước sông ngọt, vì sao nước biển lại mặn?",
+  "characters": [
+   {
+    "id": "bien",
+    "name": "Biển",
+    "emoji": "🌊",
+    "voice": "namminh_nhanh",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "song",
+    "name": "Dòng Sông",
+    "emoji": "🏞️",
+    "voice": "hoaimy_cao",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   },
+   {
+    "id": "nang",
+    "name": "Mặt Trời",
+    "emoji": "☀️",
+    "voice": "namminh_tram",
+    "face": [
+     0,
+     0.05,
+     1
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "who": "bien",
+    "emo": "angry",
+    "text": "Ai bỏ muối vào tôi? Khai mau!"
+   },
+   {
+    "who": "song",
+    "emo": "sweat",
+    "text": "Dạ... là em."
+   },
+   {
+    "who": "bien",
+    "emo": "shock",
+    "text": "Em ngọt lịm mà!"
+   },
+   {
+    "who": "song",
+    "emo": "sad",
+    "text": "Em có một xíu muối cuốn từ đá núi. Ít quá nên không ai nếm ra."
+   },
+   {
+    "who": "nang",
+    "emo": "smug",
+    "text": "Rồi tôi hút nước lên trời làm mây. Mà tôi chỉ lấy nước, muối để lại hết."
+   },
+   {
+    "who": "bien",
+    "emo": "shock",
+    "text": "Hàng tỉ năm, chỉ có vào mà không có ra?"
+   },
+   {
+    "who": "nang",
+    "emo": "smug",
+    "text": "Giờ mỗi lít nước của anh có khoảng ba mươi lăm gam muối."
+   },
+   {
+    "who": "song",
+    "emo": "happy",
+    "text": "Đem hết muối của anh rải lên đất liền thì dày hơn một trăm năm mươi mét!"
+   },
+   {
+    "who": "bien",
+    "emo": "sad",
+    "text": "Cao bằng tòa nhà bốn mươi tầng! Vậy mà em vẫn chảy ra tiếp à?"
+   }
+  ]
+ }
+]
