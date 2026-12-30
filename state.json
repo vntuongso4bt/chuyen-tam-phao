@@ -281,15 +281,23 @@
    "sec": 222,
    "yt": "JWeseJ1jBr4",
    "fb": "1890525905603069"
+  },
+  {
+   "no": 37,
+   "title": "Ai đã bảo nồi cơm điện là cơm đã chín để tự nhảy nút?",
+   "t": "2026-12-30 12:11",
+   "sec": 215,
+   "yt": "s_NDiCPKToQ",
+   "fb": "1505918748333261"
   }
  ],
- "count": 36,
+ "count": 37,
  "pending": [
   {
-   "fb": "1890525905603069",
-   "ans": "💡 Đáp án câu hỏi tập 36: Vì họ giữ mắt nhìn vào một điểm cố định rồi quay đầu thật nhanh về điểm đó sau mỗi vòng, nên mắt luôn có điểm tựa, đồng thời luyện tập lâu giúp não quen với tín hiệu từ tai trong.",
-   "after": 37,
-   "yt": "JWeseJ1jBr4"
+   "fb": "1505918748333261",
+   "ans": "💡 Đáp án câu hỏi tập 37: Vì hơi nước bị giữ kín làm áp suất tăng, nước sôi ở nhiệt độ cao hơn một trăm độ, thức ăn chín nhanh hơn.",
+   "after": 38,
+   "yt": "s_NDiCPKToQ"
   }
  ],
  "queue_done": [
@@ -323,6 +331,7 @@
   "q22t4.json",
   "q22t5.json",
   "q25.json",
-  "q26.json"
+  "q26.json",
+  "q27.json"
  ]
 }
