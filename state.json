@@ -343,5 +343,18 @@
   "q26.json",
   "q27.json",
   "q28.json"
+ ],
+ "shorts_done": [
+  "ot"
+ ],
+ "shorts": [
+  {
+   "id": "ot",
+   "title": "Ăn ớt cháy miệng mà miệng có bỏng đâu?",
+   "t": "2026-12-31 01:02",
+   "sec": 32,
+   "yt": "eXAOBrUs9iE",
+   "fb": "1491211333202921"
+  }
  ]
 }
