@@ -21,11 +21,11 @@ def run_short(st, now, pub, sid=None):
     """Đăng một video dọc ngắn; YouTube kèm link tập đầy đủ."""
     from . import short
     if pub and st.get("shorts") and (now - datetime.datetime.strptime(st["shorts"][-1]["t"], "%Y-%m-%d %H:%M")).total_seconds() < 3 * 3600: print("Vừa đăng video ngắn trong 3 giờ, bỏ qua."); return
-    sp = next((x for x in json.load(open(short.FN)) if x["id"] == sid), None) if sid else short.pick(st)
+    sp = next((x for x in short.kho() if x["id"] == sid), None) if sid else short.pick(st)
     if not sp: print("Hết kịch bản video ngắn, cần bổ sung", short.FN); return
     final, total = short.build(sp, f"out/tap_s_{sp['id']}"); print("Video ngắn", sp["id"], round(total, 1), "giây")
     if not pub: return
-    full = next((x.get("yt") for x in reversed(st["history"]) if x["title"] == sp["full"] and x.get("yt")), None)
+    full = next((x.get("yt") for x in reversed(st["history"]) if x["title"] == sp.get("full") and x.get("yt")), None)
     names = [c["name"] for c in sp["characters"]]; ht = "#khoahocvui #kienthuc #chuyentamphao"
     rec = {"id": sp["id"], "title": sp["title"], "t": now.strftime("%Y-%m-%d %H:%M"), "sec": round(total)}
     try: rec["yt"] = publish.post_youtube(final, None, sp["title"], f"{sp['title']}\n\n" + (f"Xem tập đầy đủ: https://youtu.be/{full}\n\n" if full else "") + ht, tags_of(sp["title"], names))
@@ -42,6 +42,8 @@ def fix_thumbs(st):
     from . import render
     eps = {}
     for f in os.listdir("data/queue"): e = json.load(open("data/queue/" + f)); eps[e["title"]] = e
+    from . import hieuung
+    for e in hieuung.load(hieuung.TAP): eps[e["title"]] = e
     for f in ("ep_trend_01", "ep_mau_01"): e = json.load(open(f"data/{f}.json")); eps[e["title"]] = e
     os.makedirs("out", exist_ok=True); n = 0
     for x in reversed(st["history"]):
@@ -69,11 +71,14 @@ def main():
     day = (now.date() - datetime.date(2026, 12, 21)).days
     no = st["count"] + 1
     qdir = "data/queue"; qfiles = sorted(f for f in os.listdir(qdir) if f.endswith(".json")) if os.path.isdir(qdir) else []
-    qnext = next((f for f in qfiles if f not in st.get("queue_done", [])), None)
+    from . import hieuung
+    BO = {"q29.json", "q33.json", "q35.json", "q41.json", "q42.json", "q44.json"}      # trùng chủ đề hoặc đã có bản viết lại
+    qnext = next((f for f in qfiles if f not in st.get("queue_done", []) and f not in BO), None); moi = next((x for x in hieuung.load(hieuung.TAP) if x["id"] not in st.get("queue_done", [])), None)
     if a.episode:
-        ep = json.load(open(a.episode)); ep["no"] = no; [l.setdefault("react", {}) for l in ep["lines"]]
+        ep = next(x for x in hieuung.load(hieuung.TAP) if x["id"] == a.episode) if not a.episode.endswith(".json") else json.load(open(a.episode)); ep["no"] = no; [l.setdefault("react", {}) for l in ep["lines"]]
         bn = os.path.basename(a.episode)
         if a.episode.replace("\\","/").startswith("data/queue/") and bn not in st.get("queue_done", []): st.setdefault("queue_done", []).append(bn)
+    elif moi: ep = moi; ep["no"] = no; st.setdefault("queue_done", []).append(ep["id"]); print("Dùng tập mới:", ep["id"])
     elif qnext:
         ep = json.load(open(os.path.join(qdir, qnext))); ep["no"] = no; [l.setdefault("react", {}) for l in ep["lines"]]; st.setdefault("queue_done", []).append(qnext); print("Dùng tập có sẵn:", qnext)
     else:
