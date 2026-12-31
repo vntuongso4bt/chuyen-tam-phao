@@ -309,7 +309,7 @@ def build_frames(ep, timeline, out_video, total, progress=True):
             bob = math.sin(t * 3 + c.idx) * (6 if c is spk else 3)
             if c is spk: bob -= abs(math.sin(lt * 7)) * (10 + 22 * e) * (1.6 if emo == "happy" else 1)
             if emo == "sad" and c is spk: bob += 8
-            bob += fx.enter(t - 1.0, c.idx)
+            if not moi: bob += fx.enter(t - 1.0, c.idx)      # tập kiểu mới: nhân vật có mặt từ khung đầu
             if emo == "angry" and c is spk: bob += math.sin(t * 40) * 4
             if emo == "shock" and c is not spk: bob -= 8
             w2, h2 = int(spr.width * sc_), int(spr.height * sc_)
