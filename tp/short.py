@@ -152,8 +152,11 @@ def kho():
     return hieuung.load(hieuung.NGAN) + (json.load(open(FN)) if os.path.exists(FN) else [])
 
 
+GIU = {"v1"}      # tạm giữ lại, không tự đăng (thầy yêu cầu 31/12)
+
+
 def pick(st):
-    return next((s for s in kho() if s["id"] not in st.get("shorts_done", [])), None)
+    return next((s for s in kho() if s["id"] not in st.get("shorts_done", []) and s["id"] not in GIU), None)
 
 
 if __name__ == "__main__":
