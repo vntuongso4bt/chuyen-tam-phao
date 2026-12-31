@@ -127,6 +127,13 @@ def emoji_img(ch, size):
     im = c.resize((max(1, int(c.width * r)), max(1, int(c.height * r))), Image.LANCZOS); _emo[key] = im; return im
 
 
+def emoji_big(ch, size):
+    """Emoji nét ở mọi cỡ (dùng cho hình bật lên)."""
+    im = emoji_hd(ch)
+    if im is None: return emoji_img(ch, size)
+    r = size / max(im.size); return im.resize((max(1, int(im.width * r)), max(1, int(im.height * r))), Image.LANCZOS)
+
+
 def sticker(ch, size, color):
     """emoji + viền trắng như miếng dán + bóng đổ"""
     e = emoji_img(ch, size); pad = 22
@@ -268,13 +275,15 @@ def build_frames(ep, timeline, out_video, total, progress=True):
     cmd = ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p", out_video]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
     cam = np.array([W / 2, H / 2, 1.0]); li = 0; rot = 0.0; tw0 = {}; rnd = random.Random(5); blink_at = {c.id: rnd.uniform(1, 3) for c in chars}
-    ev = fx.season(); parts = fx.Parts(ev); lastli = -1
+    ev = fx.season()
+    if ep.get("moi"): ev = {**ev, "rate": 0.0, "badge": None}      # bỏ hạt rơi, nhãn lễ để không che mặt nhân vật
+    parts = fx.Parts(ev); lastli = -1
     for f in range(nf):
         t = f / FPS
         while li + 1 < len(timeline) and t >= timeline[li + 1]["t0"]: li += 1
         L = timeline[li]; lt = t - L["t0"]; speaking = lt <= L["dur"]; newl = li != lastli; lastli = li
         sc = L["scene"]; ox = int(40 + 30 * math.sin(t / 7)); oy = int(15 + 8 * math.sin(t / 5))
-        base = bgs[sc].crop((ox, oy, ox + W, oy + H)).convert("RGBA")
+        base = bgs[sc].crop((ox, oy, ox + W, oy + H)).convert("RGBA"); moi = ep.get("moi")
         e = float(L["env"][min(len(L["env"]) - 1, max(0, int(lt * FPS)))]) if speaking and len(L["env"]) else 0.0
         spk = byid.get(L["who"]); feat, hl, fp = cast_focus(L, chars, lt); parts.step(spk, e, L["emo"], newl); parts.draw(parts.amb, base, emoji_img); fx.decor(base, ev, t, emoji_img)
         foc = feat or spk
@@ -323,10 +332,16 @@ def build_frames(ep, timeline, out_video, total, progress=True):
         else: tz, tx, ty = 1.0, W / 2, H / 2
         if feat is not None: tz, tx, ty = 1.0 + 0.6 * hl, feat.x, 410
         else: tz += 0.08 * max(0.0, 1 - lt / 0.35) + 0.02 * math.sin(t * 0.9)
+        if moi and spk is not None and feat is None:      # đổi cỡ cảnh theo câu: rộng, vừa, cận
+            tz += 0.42 if L.get("stop") else 0.26 if L["emo"] in ("shock", "angry") else (0.0, 0.15, 0.06)[L["i"] % 3]; tx, ty = spk.x, 395
+            if newl: cam = np.array([cam[0] * .35 + tx * .65, cam[1] * .35 + ty * .65, tz + 0.05])
         cam += (np.array([tx, ty, tz]) - cam) * (0.22 if feat is not None else 0.08); z = cam[2]
         cx = min(max(cam[0], W / (2 * z)), W - W / (2 * z)); cy = min(max(cam[1], H / (2 * z)), H - H / (2 * z))
-        M = np.float32([[z, 0, W / 2 - z * cx], [0, z, H / 2 - z * cy]])
-        frame = cv2.warpAffine(frame, M, (W, H), flags=cv2.INTER_LINEAR)
+        from . import hieuung
+        qx, qy, fl = hieuung.shake(L, lt) if moi else (0, 0, 0)
+        M = np.float32([[z, 0, W / 2 - z * cx + qx], [0, z, H / 2 - z * cy + qy]])
+        frame = cv2.warpAffine(frame, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        if fl: frame = (frame * (1 - fl) + 255 * fl).astype(np.uint8)
         # chuyển cảnh: tối nhanh quanh điểm cắt
         fade = 1.0
         if L.get("cut"):
@@ -335,7 +350,7 @@ def build_frames(ep, timeline, out_video, total, progress=True):
         if t < 0.3: fade = min(fade, 0.3 + t / 0.3 * .7)
         if fade < 0.999: frame = (frame * fade).astype(np.uint8)
         frame = fx.vig(frame); img = Image.fromarray(frame); ui = ImageDraw.Draw(img, "RGBA"); fx.badge(img, ev, font, emoji_img)
-        intro = t < fx.INTRO
+        intro = t < ep.get("intro_len", fx.INTRO)
         if False:
             ui.rounded_rectangle([30, 26, 30 + ui.textlength(ep["title"], font=font(30)) + 120, 82], 20, fill=(15, 15, 30, 215)); ui.text((48, 34), f"TẬP {ep.get('no', 1)}", font=font(24), fill=(255, 200, 80, 255)); ui.text((148, 36), ep["title"], font=font(30), fill=(255, 255, 255, 255))
         if L.get("card") and lt > 0.15:
@@ -343,7 +358,13 @@ def build_frames(ep, timeline, out_video, total, progress=True):
             p = min(lt - 0.15, 0.5) / 0.5 if lt - 0.15 < span - 0.5 else max(0, (span - (lt - 0.15)) / 0.5)
             if lt - 0.15 < span: draw_card(img, L["card"], p)
         prog = min(1.0, lt / max(0.1, L["dur"])) if speaking else 1.0
-        if intro: fx.intro(img, t, ep, font, emoji_img, wrap)
+        if moi and t < timeline[0]["t0"]:      # câu hỏi đập vào mắt ngay khung đầu, không màn chào
+            dd = ImageDraw.Draw(img); f0, ls0 = font(112), wrap(dd, ep["big"], font(112), 1180); k0 = 1 + 0.25 * max(0, 1 - t / 0.2)
+            f0 = font(int(112 * k0)); y0 = 110 - 40 * (len(ls0) > 1)
+            for q, ln in enumerate(ls0): dd.text(((W - dd.textlength(ln, font=f0)) / 2, y0 + q * 128), ln, font=f0, fill=[(255, 230, 60), (255, 255, 255)][q % 2], stroke_width=12, stroke_fill=(20, 10, 45))
+        elif moi:
+            draw_subtitle(img, L["text"], prog, None if L["narr"] else spk.name, spk.color if spk else "#555", L["narr"]); hieuung.draw(img, L, lt, [(1010, 175), (270, 175)], 190, 560)
+        elif intro: fx.intro(img, t, ep, font, emoji_img, wrap)
         else: draw_subtitle(img, L["text"], prog, None if L["narr"] else spk.name, spk.color if spk else "#555", L["narr"])
         pr.stdin.write(np.asarray(img).tobytes())
     pr.stdin.close(); pr.wait()
