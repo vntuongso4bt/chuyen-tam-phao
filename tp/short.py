@@ -3,7 +3,7 @@ Không màn chào: nhân vật nói ngay giây đầu. python -m tp.short --id o
 import argparse, json, math, os, random, shutil, subprocess, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-from . import audio, render, fx
+from . import audio, render, fx, hieuung
 from .render import font, wrap, hexrgb, ease
 
 W, H, FPS = 1080, 1920, 24
@@ -65,9 +65,11 @@ def fit(d, text, maxw, sizes, maxl):
 
 def frames(sp, tl, total, path):
     cs = [Ch(c, i) for i, c in enumerate(sp["characters"])]; by = {c.id: c for c in cs}
-    b = render.make_bg(sp["scene"], 7); k = H / b.height; b = b.resize((int(b.width * k), H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(3))
-    sh = Image.new("RGBA", b.size, (10, 5, 40, 0)); sd = ImageDraw.Draw(sh)
-    sd.rectangle([0, 0, b.width, 470], fill=(10, 5, 40, 90)); sd.rectangle([0, 1330, b.width, H], fill=(10, 5, 40, 110)); b = b.convert("RGBA"); b.alpha_composite(sh.filter(ImageFilter.GaussianBlur(60)))
+    def scene(nm):
+        b = render.make_bg(nm, 7); k = H / b.height; b = b.resize((int(b.width * k), H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(3))
+        sh = Image.new("RGBA", b.size, (10, 5, 40, 0)); sd = ImageDraw.Draw(sh)
+        sd.rectangle([0, 0, b.width, 470], fill=(10, 5, 40, 90)); sd.rectangle([0, 1330, b.width, H], fill=(10, 5, 40, 110)); b = b.convert("RGBA"); b.alpha_composite(sh.filter(ImageFilter.GaussianBlur(60))); return b
+    bgs = [scene(x) for x in sp.get("scenes") or [sp["scene"]]]; z = 1.0
     cmd = ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", path]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
     li = 0; pan = None; n = len(cs)
@@ -76,7 +78,7 @@ def frames(sp, tl, total, path):
         while li + 1 < len(tl) and t >= tl[li + 1]["t0"]: li += 1
         L = tl[li]; lt = t - L["t0"]; talk = 0 <= lt <= L["dur"]; spk = by[L["who"]]
         e = float(L["env"][min(len(L["env"]) - 1, int(lt * FPS))]) if talk else 0.0
-        tp = (b.width - W) * (0.2 + 0.6 * spk.idx / max(1, n - 1)); pan = tp if pan is None else pan + (tp - pan) * 0.12
+        b = bgs[L.get("scene", 0) % len(bgs)]; tp = (b.width - W) * (0.2 + 0.6 * spk.idx / max(1, n - 1)); pan = tp if pan is None else pan + (tp - pan) * 0.12
         fr = b.crop((int(pan), 0, int(pan) + W, H)).convert("RGB")
         others = [c for c in cs if c is not spk]; pos = {spk.id: (W / 2, 1.0)}
         for j, c in enumerate(others): pos[c.id] = ((155 if j == 0 else W - 155), 0.0)
@@ -100,17 +102,22 @@ def frames(sp, tl, total, path):
             if me and emo in render.FX: q = big_emoji(render.FX[emo], int(120 * (1 + 0.12 * math.sin(t * 10)))); fr.paste(q, (int(c.x + im.width * .30), y - 10), q)
             f = font(38 if me else 28); tw = d.textlength(c.name, font=f); hh = 58 if me else 44; ny = by_ + 14
             d.rounded_rectangle([c.x - tw / 2 - 22, ny, c.x + tw / 2 + 22, ny + hh], hh // 2, fill=hexrgb(c.color) + (245,)); d.text((c.x - tw / 2, ny + (5 if me else 5)), c.name, font=f, fill="white")
+        if sp.get("moi"):      # cận cảnh, rung, chớp
+            tz = 1.30 if L["stop"] else 1.14 if L["emo"] in ("shock", "angry") else 1.0; z += (tz - z) * (0.5 if lt < 0.2 else 0.12); qx, qy, fl = hieuung.shake(L, max(0, lt)); cw, chh = W / z, H / z; x0, y0_ = (W - cw) / 2 - qx * 1.5, 860 - chh * 0.45 - qy * 1.5
+            fr = fr.transform((W, H), Image.AFFINE, (1 / z, 0, x0, 0, 1 / z, y0_), Image.BILINEAR)
+            if fl: fr = Image.blend(fr, Image.new("RGB", (W, H), "white"), fl)
         d = ImageDraw.Draw(fr, "RGBA")
         f, sz, ls = fit(d, sp["hook"], 940, (92, 84, 76, 68), 2)     # câu hỏi giữ trên màn hình suốt video
         y0 = 190
         for i, ln in enumerate(ls): outlined(d, ((W - d.textlength(ln, font=f)) / 2, y0 + i * (sz + 18)), ln, f, (255, 226, 70, 255) if i % 2 == 0 else (120, 230, 255, 255), 9)
+        if sp.get("moi"): hieuung.draw(fr, L, lt, [(800, 515), (280, 515)], 250, 640); d = ImageDraw.Draw(fr, "RGBA")
         if talk:      # phụ đề từng cụm, từ đang đọc nổi màu
             cc = L["ch"]; tot = sum(len(w) + 1 for c_ in cc for w in c_); at = lt / L["dur"] * tot; acc = 0
             for c_ in cc:
                 ln_ = sum(len(w) + 1 for w in c_)
                 if at < acc + ln_ or c_ is cc[-1]: break
                 acc += ln_
-            f, sz, ls = fit(d, " ".join(c_), 940, (80, 74, 68, 62), 1); y = 1370; a = acc
+            f, sz, ls = fit(d, " ".join(c_), 940, (80, 74, 68, 62), 1); y = 1425 if sp.get("moi") else 1370; a = acc
             for ln in ls:
                 x = (W - d.textlength(ln, font=f)) / 2
                 for w in ln.split():
@@ -127,24 +134,28 @@ def build(sp, out, fake=False):
     t = 0.05; tl = []; speech = []; ev = []
     for i, l in enumerate(sp["lines"]):
         wav = f"{tmp}/l{i}.wav"; audio.tts_line(l["text"], vo[l["who"]], wav, tmp, fake); w = audio.read_wav(wav)
-        nz = np.where(np.abs(w) > 0.012)[0]        # cắt khoảng lặng đầu/cuối của giọng đọc để nhịp nhanh
-        if len(nz): w = w[max(0, nz[0] - 600):min(len(w), nz[-1] + 1400)]
+        w = audio.trim(w)
         dur = len(w) / audio.SR
-        tl.append(dict(t0=t, dur=dur, who=l["who"], emo=l["emo"], ch=chunks(l["text"]), env=render.envelope(w, int(dur * FPS) + 3))); speech.append((t, w))
-        if l["emo"] in audio.EMO_SFX: ev.append((t + .02, audio.EMO_SFX[l["emo"]]))
-        t += dur + 0.08
+        tl.append(dict(i=i, text=l["text"], show=l.get("show"), sfx=l.get("sfx"), stop=l.get("stop"), scene=l.get("scene", 0), t0=t, dur=dur, who=l["who"], emo=l["emo"], ch=chunks(l["text"]), env=render.envelope(w, int(dur * FPS) + 3))); speech.append((t, w))
+        if sp.get("moi"): ev += hieuung.sounds(tl[-1], t)
+        elif l["emo"] in audio.EMO_SFX: ev.append((t + .02, audio.EMO_SFX[l["emo"]]))
+        t += dur + 0.08 + (0.22 if l.get("stop") else 0)
     total = t + 0.15
-    mix = audio.mix(total, speech, ev); audio.write_wav(f"{tmp}/m.wav", mix); frames(sp, tl, total, f"{tmp}/v.mp4")
+    mix = audio.mix(total, speech, ev, mood=sp.get("mood"), stops=[(x["t0"], x["t0"] + x["dur"]) for x in tl if x.get("stop")]); audio.write_wav(f"{tmp}/m.wav", mix); frames(sp, tl, total, f"{tmp}/v.mp4")
     final = f"{out}/final.mp4"
     subprocess.run(["ffmpeg", "-y", "-i", f"{tmp}/v.mp4", "-i", f"{tmp}/m.wav", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", final], check=True, stderr=subprocess.DEVNULL)
     shutil.copy(f"{tmp}/cover.jpg", f"{out}/thumb.jpg"); shutil.rmtree(tmp, ignore_errors=True); return final, total
 
 
+def kho():
+    """Kịch bản viral mới đứng trước, rồi tới kho cũ."""
+    return hieuung.load(hieuung.NGAN) + (json.load(open(FN)) if os.path.exists(FN) else [])
+
+
 def pick(st):
-    if not os.path.exists(FN): return None
-    return next((s for s in json.load(open(FN)) if s["id"] not in st.get("shorts_done", [])), None)
+    return next((s for s in kho() if s["id"] not in st.get("shorts_done", [])), None)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--id"); ap.add_argument("--out", default="out/s"); ap.add_argument("--fake-tts", action="store_true"); a = ap.parse_args()
-    allv = json.load(open(FN)); print(build(next(s for s in allv if not a.id or s["id"] == a.id), a.out, a.fake_tts))
+    print(build(next(s for s in kho() if not a.id or s["id"] == a.id), a.out, a.fake_tts))
