@@ -26,6 +26,12 @@ def read_wav(path):
     return a
 
 
+def trim(w):
+    """Cắt khoảng lặng đầu/cuối của giọng đọc để nhịp nhanh."""
+    nz = np.where(np.abs(w) > 0.012)[0]
+    return w[max(0, nz[0] - 600):min(len(w), nz[-1] + 1400)] if len(nz) else w
+
+
 def write_wav(path, a):
     a = np.clip(a, -1, 1)
     with wave.open(path, "wb") as w:
@@ -106,6 +112,28 @@ def sfx(name):
         x = t(0.35); return (np.sign(np.sin(2 * np.pi * 95 * x)) * 0.5 + np.sin(2 * np.pi * 190 * x) * 0.3) * _env(len(x), .003, .2) * 0.3
     if name == "gasp":
         x = t(0.3); n = np.random.RandomState(2).randn(len(x)); return n * np.hanning(len(x)) * 0.12
+    if name == "bup":
+        x = t(0.12); f = 420 + 2600 * x; return np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(len(x), .002, .05) * 0.28
+    if name == "tick":
+        out = np.zeros(int(1.25 * SR))
+        for i in range(4): x = t(0.05); s = int(i * 0.3 * SR); out[s:s + len(x)] += np.sin(2 * np.pi * (1900 if i % 2 else 1500) * x) * _env(len(x), .001, .012) * 0.4
+        return out
+    if name == "drum":      # ba-đùm-tss
+        out = np.zeros(int(0.95 * SR))
+        for at, f0 in ((0, 170), (0.16, 120)): x = t(0.25); s = int(at * SR); out[s:s + len(x)] += np.sin(2 * np.pi * np.cumsum(f0 * np.exp(-x * 6) + 40) / SR) * _env(len(x), .001, .09) * 0.8
+        x = t(0.5); n = np.random.RandomState(4).randn(len(x)); n = np.diff(n, prepend=0); s = int(0.36 * SR); out[s:s + len(x)] += n * _env(len(x), .001, .12) * 0.16; return out
+    if name == "gavel":
+        out = np.zeros(int(0.8 * SR))
+        for at in (0, 0.2, 0.4): x = t(0.18); s = int(at * SR); out[s:s + len(x)] += (np.sin(2 * np.pi * 330 * x) + 0.6 * np.sin(2 * np.pi * 610 * x)) * _env(len(x), .001, .035) * 0.6
+        return out
+    if name == "thunder":
+        x = t(1.7); n = np.random.RandomState(7).randn(len(x)); c = np.convolve(n, np.ones(90) / 90, mode="same"); c /= np.abs(c).max(); return (c * np.exp(-x * 2.2) * (1 + 0.5 * np.sin(2 * np.pi * 7 * x)) + n * 0.12 * np.exp(-x * 25)) * 0.75
+    if name == "fall":
+        x = t(0.9); f = 1500 * np.exp(-x * 1.9); return np.sin(2 * np.pi * np.cumsum(f * (1 + .02 * np.sin(2 * np.pi * 14 * x))) / SR) * np.minimum(x / .02, 1) * np.minimum((0.9 - x) / .1, 1) * 0.26
+    if name == "siren":
+        x = t(0.9); f = 760 + 230 * np.sign(np.sin(2 * np.pi * 3.4 * x)); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(x / .02, 1) * np.minimum((0.9 - x) / .15, 1) * 0.17
+    if name == "ring":
+        x = t(0.8); return (np.sin(2 * np.pi * 1050 * x) + np.sin(2 * np.pi * 1320 * x)) * (np.sin(2 * np.pi * 20 * x) > 0) * np.minimum((0.8 - x) / .1, 1) * 0.12
     return np.zeros(10)
 
 
@@ -139,14 +167,41 @@ def music(seconds, seed=0):
     return out[:n].astype(np.float32)
 
 
-def mix(total, speech, events, music_gain=0.55):
+MOOD = {"hai": (116, [(0, [0, 4, 7]), (5, [0, 4, 7]), (7, [0, 4, 7]), (0, [0, 4, 7])]), "bian": (96, [(9, [0, 3, 7]), (5, [0, 4, 7]), (2, [0, 3, 7]), (4, [0, 4, 7])]),
+        "gaycan": (124, [(9, [0, 3, 7]), (9, [0, 3, 7]), (5, [0, 4, 7]), (7, [0, 4, 7])])}
+
+
+def beat_music(seconds, mood, seed=0):
+    """Nhạc có nhịp trống theo không khí tập: hài, bí ẩn, gay cấn."""
+    bpm, prog = MOOD.get(mood, MOOD["hai"]); rnd = random.Random(seed); b = 60 / bpm; n = int(seconds * SR); o = np.zeros(n + 2 * SR); root = rnd.choice([0, 2, 3]); m = lambda k: 440 * 2 ** ((k - 69) / 12)
+    def put(at, w): s = int(at * SR); o[s:s + len(w)] += w[:max(0, len(o) - s)]
+    X = lambda d: np.arange(int(d * SR)) / SR
+    x = X(.2); kick = np.sin(2 * np.pi * np.cumsum(110 * np.exp(-x * 22) + 45) / SR) * np.exp(-x * 16) * 0.34
+    x = X(.05); hat = np.diff(np.random.RandomState(3).randn(len(x)), prepend=0) * np.exp(-x * 90) * 0.045
+    x = X(.13); clap = np.random.RandomState(5).randn(len(x)) * np.exp(-x * 34) * 0.07
+    pat = [0, 2, 1, 2, 3, 2, 1, 2] if mood != "bian" else [0, 3, 1, 3, 2, 3, 1, 0]
+    for bar in range(int(seconds / (4 * b)) + 1):
+        r, ch = prog[bar % 4]; base = 48 + root + r; t0 = bar * 4 * b
+        for k in range(8):
+            at = t0 + k * b / 2; f = m(base + 12 + (ch + [12])[pat[k]]); x = X(.32)
+            put(at, (np.sin(2 * np.pi * f * x) + .35 * np.sin(4 * np.pi * f * x) + .15 * np.sin(6 * np.pi * f * x)) * np.exp(-x * 11) * 0.085)
+            if k % 2 or mood == "gaycan": put(at, hat)
+        for k in range(4):
+            x = X(.4); f = m(base - 12 + (7 if k == 3 else 0)); put(t0 + k * b, np.sin(2 * np.pi * f * x) * np.exp(-x * 5) * 0.17)
+            if k % 2 == 0 or mood == "gaycan": put(t0 + k * b, kick)
+            elif mood != "bian": put(t0 + k * b, clap)
+    return o[:n].astype(np.float32)
+
+
+def mix(total, speech, events, music_gain=0.55, mood=None, stops=()):
     """speech: [(start, np.array)], events: [(t, sfxname)]"""
     n = int((total + 1.0) * SR); a = np.zeros(n, np.float32); duck = np.ones(n, np.float32)
     for st, w in speech:
         s = int(st * SR); a[s:s + len(w)] += w[:max(0, n - s)]
         d0 = max(0, s - int(.15 * SR)); d1 = min(n, s + len(w) + int(.25 * SR)); duck[d0:d1] = 0.35
-    k = np.ones(int(.2 * SR)) / int(.2 * SR); duck = np.convolve(duck, k, mode="same")
-    m = music(total + 2, seed=int(total)); m = m[:n] if len(m) >= n else np.pad(m, (0, n - len(m)))
+    for a0, a1 in stops: duck[max(0, int((a0 - .25) * SR)):int(a1 * SR)] = 0.0      # khoảng lặng trước câu chốt
+    k = np.ones(int(.12 * SR)) / int(.12 * SR); duck = np.convolve(duck, k, mode="same")
+    m = beat_music(total + 2, mood, int(total)) if mood else music(total + 2, seed=int(total)); m = m[:n] if len(m) >= n else np.pad(m, (0, n - len(m)))
     a += m * duck * music_gain
     for t, name in events:
         s = int(t * SR); w = sfx(name)
