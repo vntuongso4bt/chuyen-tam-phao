@@ -1,9 +1,8 @@
 name: dang-tap
 on:
-  schedule:            # 11:30, 18:30, 21:00 giờ VN (UTC+7)
+  schedule:            # 2 tập dài: 11:30, 18:30 giờ VN; 2 video ngắn
     - cron: "30 4 * * *"
     - cron: "30 11 * * *"
-    - cron: "0 14 * * *"
     - cron: "10 0 * * *"     # video dọc ngắn, khoảng 7-8 giờ sáng VN
     - cron: "10 9 * * *"     # video dọc ngắn, khoảng 16-17 giờ VN
   workflow_dispatch:
