@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 
 W, H = 1280, 720
 VIV = ["#ff2d6f", "#00b4ff", "#ffb100", "#2fd600", "#a64dff", "#ff6a00"]
-NEWBG = ("phong_khach", "san_truong", "vuon", "bien", "phong_hoc", "nui", "pho")
+NEWBG = ("phong_khach", "san_truong", "vuon", "bien", "phong_hoc", "nui", "pho", "vu_tru", "long_dat", "loi_dat", "giong", "duoi_bien", "phong_tam")
 
 
 def vivid(im, k=1.3):
@@ -232,6 +232,63 @@ def bg(t, BW, BH, r):
         d.rectangle([0, 480, BW, 520], fill=(200, 190, 180, 255)); d.rectangle([0, 520, BW, BH], fill=(90, 90, 105, 255))
         for sx in range(0, BW, 140): d.rectangle([sx, 610, sx + 70, 622], fill=(255, 235, 150, 255))
         for lx in (260, 780, 1180): d.rectangle([lx, 250, lx + 8, 480], fill=(60, 60, 75, 255)); d.ellipse([lx - 14, 230, lx + 22, 266], fill=(255, 240, 160, 255))
+        return im
+    if t == "vu_tru":
+        im = _grad(BW, BH, (12, 10, 45), (70, 30, 110)); g = Image.new("RGBA", (BW, BH), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+        for x, y, w, c in [(200, 150, 420, (255, 80, 170, 80)), (900, 300, 520, (60, 150, 255, 80)), (600, 60, 380, (150, 90, 255, 80))]: gd.ellipse([x - w / 2, y - w / 4, x + w / 2, y + w / 4], fill=c)
+        im = Image.alpha_composite(im.convert("RGBA"), g.filter(ImageFilter.GaussianBlur(60))).convert("RGB"); d = ImageDraw.Draw(im, "RGBA")
+        for _ in range(170): x, y, q = r.randint(0, BW), r.randint(0, BH), r.choice([1, 1, 2, 3]); d.ellipse([x - q, y - q, x + q, y + q], fill=(255, 255, r.randint(200, 255), 235))
+        d.ellipse([1080, 60, 1230, 210], fill=(255, 170, 90, 255)); d.ellipse([1080, 60, 1200, 180], fill=(255, 200, 130, 255)); d.arc([1030, 100, 1280, 175], 0, 360, fill=(255, 235, 190, 255), width=9)
+        d.ellipse([-200, 500, BW + 200, 1500], fill=(120, 115, 150, 255))
+        for _ in range(24): x, y, q = r.randint(0, BW), r.randint(545, BH - 10), r.randint(12, 44); d.ellipse([x - q, y - q / 3, x + q, y + q / 3], fill=(92, 88, 122, 255)); d.arc([x - q, y - q / 3, x + q, y + q / 3], 180, 360, fill=(160, 155, 190, 255), width=3)
+        return im
+    if t in ("long_dat", "loi_dat"):
+        core = t == "loi_dat"; im = _grad(BW, BH, (255, 120, 20) if core else (75, 40, 30), (255, 225, 90) if core else (190, 60, 20)); d = ImageDraw.Draw(im, "RGBA")
+        for k in range(7):      # các lớp đất đá, hố xuyên ở giữa
+            y = k * 112; c = [(255, 190, 50), (255, 160, 30)][k % 2] if core else (95 + k * 14, 55 + k * 3, 40); d.polygon([(0, y)] + [(x, y + 16 * math.sin(x / 70 + k * 2)) for x in range(0, BW + 40, 40)] + [(BW, y + 112), (0, y + 112)], fill=c + (255,))
+        for _ in range(46):
+            x, y, q = r.randint(0, BW), r.randint(0, BH), r.randint(12, 40); d.polygon([(x + q * math.cos(a / 6 * 6.283) * r.uniform(.7, 1.1), y + q * .7 * math.sin(a / 6 * 6.283)) for a in range(6)], fill=((255, 240, 150, 150) if core else (60, 34, 28, 170)))
+        g = Image.new("RGBA", (BW, BH), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+        for _ in range(9):      # mạch dung nham
+            x, y = r.randint(0, BW), r.randint(0, BH); pts = [(x, y)]
+            for _ in range(5): x += r.randint(-80, 80); y += r.randint(20, 80); pts.append((x, y))
+            gd.line(pts, fill=(255, 245, 160, 230) if core else (255, 130, 30, 230), width=11)
+        im = Image.alpha_composite(im.convert("RGBA"), g.filter(ImageFilter.GaussianBlur(7))); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(1))); d = ImageDraw.Draw(im, "RGBA")
+        sh = Image.new("RGBA", (BW, BH), (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle([330, 0, 1050, BH], fill=(255, 250, 200, 150) if core else (20, 10, 14, 190)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
+        for _ in range(26): x = r.randint(350, 1030); y = r.randint(0, BH); d.line([x, y, x, y + r.randint(50, 150)], fill=(255, 255, 255, 60), width=4)
+        return im.convert("RGB")
+    if t == "giong":
+        im = _grad(BW, BH, (28, 30, 58), (92, 98, 135)); d = ImageDraw.Draw(im, "RGBA")
+        for _ in range(16):
+            cx, cy = r.randint(-60, BW), r.randint(-30, 130); c = r.randint(45, 85)
+            for k in range(5): d.ellipse([cx + k * 46, cy - (k % 2) * 22, cx + k * 46 + 130, cy + 80 - (k % 2) * 22], fill=(c, c + 4, c + 28, 235))
+        for x0 in (170, 1130):
+            pts = [(x0, 150)]
+            for k in range(6): pts.append((pts[-1][0] + (34 if k % 2 else -44), pts[-1][1] + 48))
+            d.line(pts, fill=(170, 190, 255, 120), width=20); d.line(pts, fill=(255, 255, 225, 255), width=7)
+        for cx in (150, 640, 1100): d.ellipse([cx - 380, 400, cx + 380, 760], fill=(46, 82, 72, 255))
+        d.rectangle([0, 500, BW, BH], fill=(52, 92, 74, 255))
+        for _ in range(9): x, y = r.randint(0, BW), r.randint(530, BH - 20); d.ellipse([x - 70, y - 9, x + 70, y + 9], fill=(120, 150, 180, 150))
+        for _ in range(210): x, y = r.randint(0, BW), r.randint(0, BH); d.line([x, y, x - 9, y + 30], fill=(200, 215, 255, 95), width=2)
+        return im
+    if t == "duoi_bien":
+        im = _grad(BW, BH, (60, 200, 235), (8, 60, 130)); g = Image.new("RGBA", (BW, BH), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+        for x in range(60, BW, 230): gd.polygon([(x, 0), (x + 70, 0), (x + 230, BH), (x + 40, BH)], fill=(255, 255, 255, 46))
+        im = Image.alpha_composite(im.convert("RGBA"), g.filter(ImageFilter.GaussianBlur(14))).convert("RGB"); d = ImageDraw.Draw(im, "RGBA"); d.ellipse([-200, 500, BW + 200, 1300], fill=(235, 208, 150, 255))
+        for x in range(30, BW, 95):
+            c = r.choice([(255, 100, 130), (255, 160, 70), (170, 100, 255), (60, 200, 130)]); h = r.randint(60, 170)
+            for k in (-1, 0, 1): d.line([(x, 540), (x + k * 26, 540 - h * .6), (x + k * 34, 540 - h)], fill=c + (255,), width=14, joint="curve"); d.ellipse([x + k * 34 - 11, 529 - h, x + k * 34 + 11, 551 - h], fill=c + (255,))
+        for _ in range(46): x, y, q = r.randint(0, BW), r.randint(0, 480), r.randint(4, 17); d.ellipse([x - q, y - q, x + q, y + q], outline=(255, 255, 255, 190), width=3)
+        return im
+    if t == "phong_tam":
+        im = Image.new("RGB", (BW, BH), (175, 232, 235)); d = ImageDraw.Draw(im, "RGBA")
+        for y in range(0, 490, 62):
+            for x in range(-40, BW, 124): d.rounded_rectangle([x + (62 if (y // 62) % 2 else 0) + 3, y + 3, x + (62 if (y // 62) % 2 else 0) + 121, y + 59], 7, fill=(202, 245, 246, 255))
+        d.rounded_rectangle([140, 70, 380, 330], 30, fill=(255, 255, 255, 255)); d.rounded_rectangle([156, 86, 364, 314], 22, fill=(165, 215, 240, 255)); d.line([190, 200, 280, 110], fill=(255, 255, 255, 190), width=12)
+        d.rectangle([860, 120, 1180, 134], fill=(150, 160, 175, 255)); d.rectangle([900, 128, 1040, 300], fill=(255, 130, 150, 255)); d.rectangle([900, 262, 1040, 278], fill=(255, 255, 255, 255)); d.rectangle([1070, 128, 1150, 250], fill=(120, 180, 255, 255))
+        d.rectangle([0, 482, BW, BH], fill=(125, 175, 195, 255))
+        for x in range(0, BW, 90): d.line([x, 482, x - 80, BH], fill=(255, 255, 255, 90), width=3)
+        for y in range(530, BH, 60): d.line([0, y, BW, y], fill=(255, 255, 255, 90), width=3)
         return im
     return None
 
