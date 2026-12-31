@@ -33,8 +33,14 @@ def run_short(st, now, pub, sid=None):
     try: rec["fb"] = publish.post_facebook(final, f"out/tap_s_{sp['id']}/thumb.jpg", sp["title"], f"{sp['title']}\n\n{ht}")
     except Exception as e: print("Facebook lỗi:", str(e)[:200])
     if rec.get("yt") or rec.get("fb"): st.setdefault("shorts_done", []).append(sp["id"]); st.setdefault("shorts", []).append(rec); save(st)
-    print(rec)
+    print(rec); thu_bia(st)
     if not (rec.get("yt") and rec.get("fb")): sys.exit(1)
+
+
+def thu_bia(st):
+    """Sau mỗi lần đăng: tự bù ảnh bìa cho các tập chưa có (dừng ngay khi YouTube từ chối)."""
+    try: fix_thumbs(st)
+    except Exception as e: print("Bù ảnh bìa lỗi:", str(e)[:200])
 
 
 def fix_thumbs(st):
@@ -109,6 +115,7 @@ def main():
                 if ok: st["pending"].remove(p)
     st["count"] = no; st["history"].append(rec); st["history"] = st["history"][-120:]
     json.dump(st, open(STATE, "w"), ensure_ascii=False, indent=1); print(rec)
+    if not a.no_publish: thu_bia(st)
 
 
 if __name__ == "__main__": main()
