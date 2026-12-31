@@ -306,15 +306,23 @@
    "sec": 154,
    "yt": "5rt_5FbGmzw",
    "fb": "1060699957083530"
+  },
+  {
+   "no": 40,
+   "title": "Cá vàng kiện tin đồn \"nhớ 3 giây\": ai thắng?",
+   "t": "2026-12-31 12:11",
+   "sec": 127,
+   "yt": "2U64a8vGmPE",
+   "fb": "1687178733453320"
   }
  ],
- "count": 39,
+ "count": 40,
  "pending": [
   {
-   "fb": "1060699957083530",
-   "ans": "💡 Đáp án câu hỏi tập 39: Có! Mặt đất ở miệng hố chuyển động nhanh hơn các lớp bên dưới, nên người rơi giữ đà cũ và bị lệch vào thành hố. Chỉ khi đào thẳng từ cực Bắc sang cực Nam thì mới không bị.",
-   "after": 40,
-   "yt": "5rt_5FbGmzw"
+   "fb": "1687178733453320",
+   "ans": "💡 Đáp án câu hỏi tập 40: Câu lợi hại nhất: \"Bằng chứng đâu, ai đã thử?\". Tin đồn cá vàng nhớ 3 giây sống được bao năm vì rất ít người hỏi câu này.",
+   "after": 41,
+   "yt": "2U64a8vGmPE"
   }
  ],
  "queue_done": [
@@ -351,7 +359,8 @@
   "q26.json",
   "q27.json",
   "q28.json",
-  "n01"
+  "n01",
+  "n02"
  ],
  "shorts_done": [
   "ot",
