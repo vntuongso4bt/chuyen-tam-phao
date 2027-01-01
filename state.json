@@ -314,15 +314,23 @@
    "sec": 127,
    "yt": "2U64a8vGmPE",
    "fb": "1687178733453320"
+  },
+  {
+   "no": 41,
+   "title": "Nếu Mặt Trăng nghỉ việc một ngày thì chuyện gì xảy ra?",
+   "t": "2027-01-01 05:26",
+   "sec": 130,
+   "yt": "EXkdl5ihANE",
+   "fb": "3798042803683916"
   }
  ],
- "count": 40,
+ "count": 41,
  "pending": [
   {
-   "fb": "1687178733453320",
-   "ans": "💡 Đáp án câu hỏi tập 40: Câu lợi hại nhất: \"Bằng chứng đâu, ai đã thử?\". Tin đồn cá vàng nhớ 3 giây sống được bao năm vì rất ít người hỏi câu này.",
-   "after": 41,
-   "yt": "2U64a8vGmPE"
+   "fb": "3798042803683916",
+   "ans": "💡 Đáp án câu hỏi tập 41: Không. Khoảng vài trăm triệu năm nữa, Mặt Trăng nhìn từ Trái Đất sẽ quá nhỏ để che kín Mặt Trời, và nhật thực toàn phần sẽ không còn.",
+   "after": 42,
+   "yt": "EXkdl5ihANE"
   }
  ],
  "queue_done": [
@@ -360,7 +368,8 @@
   "q27.json",
   "q28.json",
   "n01",
-  "n02"
+  "n02",
+  "n03"
  ],
  "shorts_done": [
   "ot",
