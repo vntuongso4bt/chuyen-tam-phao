@@ -69,10 +69,27 @@ def fake_tts(text, wav):
     write_wav(wav, np.concatenate(out).astype(np.float32))
 
 
-def tts_line(text, voice_id, wav, tmp_dir, fake=False):
+# cảm xúc -> (cộng tốc độ %, cộng cao độ Hz, mức to của câu so với mức chuẩn dB): giọng gắt, có lên xuống
+GAT = {"angry": (10, 12, 2.5), "shock": (9, 16, 2.0), "happy": (6, 8, 1.0), "smug": (1, -5, 0.5), "sweat": (9, 7, 0.5), "sad": (-5, -7, -0.5), "neutral": (4, 0, 0.5)}
+MUC_GIONG = 0.17      # RMS chuẩn của mỗi câu thoại
+
+
+def lam_gat(wav, emo):
+    """Giọng dày và gắt hơn: cắt ù, tăng độ rõ vùng 2-5 kHz, nén mạnh, rồi đưa mọi câu về cùng độ to."""
+    t = wav + ".g.wav"
+    nen = "acompressor=threshold=0.07:ratio=5:attack=4:release=70:makeup=2"
+    _run(["ffmpeg", "-y", "-i", wav, "-af", f"highpass=f=95,equalizer=f=300:t=q:w=1:g=-2,equalizer=f=3000:t=q:w=0.9:g=5,equalizer=f=5200:t=q:w=1.2:g=2.5,{nen}", "-ar", str(SR), "-ac", "1", t])
+    a = read_wav(t); on = a[np.abs(a) > 0.02]; r = float(np.sqrt((on ** 2).mean())) if len(on) else 0
+    if r > 0: a = a * (MUC_GIONG * 10 ** (GAT.get(emo, GAT["neutral"])[2] / 20) / r)
+    k = 1.5 if emo in ("angry", "shock") else 1.15
+    write_wav(wav, (np.tanh(a * k) / k * 0.98).astype(np.float32)); os.remove(t)
+
+
+def tts_line(text, voice_id, wav, tmp_dir, fake=False, emo="neutral"):
     if fake:
-        fake_tts(text, wav); return
-    v, rate, pitch = VOICES.get(voice_id, VOICES["hoaimy"])
+        fake_tts(text, wav); lam_gat(wav, emo); return
+    v, rate, pitch = VOICES.get(voice_id, VOICES["hoaimy"]); g = GAT.get(emo, GAT["neutral"])
+    rate = "%+d%%" % (int(rate.strip("%")) + g[0]); pitch = "%+dHz" % (int(pitch.replace("Hz", "")) + g[1])
     mp3 = os.path.join(tmp_dir, os.path.basename(wav) + ".mp3")
     ok = False
     for vv, rr, pp in ((v, rate, pitch), (v, "+0%", "+0Hz"), ("vi-VN-HoaiMyNeural", "+0%", "+0Hz"), ("vi-VN-NamMinhNeural", "+0%", "+0Hz")):
@@ -82,7 +99,7 @@ def tts_line(text, voice_id, wav, tmp_dir, fake=False):
             print("edge-tts lỗi, thử cấu hình khác:", vv, rr, pp, str(e)[:80])
     if not ok:
         raise RuntimeError("edge-tts lỗi ở mọi cấu hình")
-    _run(["ffmpeg", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", wav])
+    _run(["ffmpeg", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", wav]); lam_gat(wav, emo)
 
 
 # ---------- SFX tạo bằng mã ----------
@@ -206,5 +223,21 @@ def mix(total, speech, events, music_gain=0.55, mood=None, stops=()):
     for t, name in events:
         s = int(t * SR); w = sfx(name)
         if len(w) > 20 and s < n: a[s:s + len(w)] += w[:n - s] * 0.9
-    peak = np.abs(a).max() or 1
-    return a / peak * 0.92
+    return to_len(a)
+
+
+def to_len(a, dich=-13.0):
+    """Đưa cả video về độ to chuẩn của YouTube/Facebook (LUFS) và chặn đỉnh, thay vì chỉ chia theo đỉnh (làm tiếng bị nhỏ)."""
+    import re, tempfile
+    d = tempfile.mkdtemp(prefix="to_"); f0, f1 = d + "/0.wav", d + "/1.wav"; a = a / (np.abs(a).max() or 1) * 0.92; write_wav(f0, a.astype(np.float32)); g = 0.0
+    def do(p):
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", p, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+        return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
+    try:
+        g = dich - do(f0)
+        for _ in range(3):
+            _run(["ffmpeg", "-y", "-i", f0, "-af", f"volume={g:.2f}dB,alimiter=limit=0.89:attack=3:release=60:level=false", "-ar", str(SR), "-ac", "1", f1]); x = do(f1)
+            if abs(x - dich) < 0.4: break
+            g += dich - x
+        print("Độ to:", round(x, 1), "LUFS"); return read_wav(f1)
+    except Exception as e: print("Chuẩn hóa độ to lỗi:", str(e)[:120]); return a
