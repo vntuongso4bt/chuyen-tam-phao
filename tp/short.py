@@ -133,7 +133,7 @@ def build(sp, out, fake=False):
     os.makedirs(out, exist_ok=True); tmp = tempfile.mkdtemp(prefix="ts_"); vo = {c["id"]: c["voice"] for c in sp["characters"]}
     t = 0.05; tl = []; speech = []; ev = []
     for i, l in enumerate(sp["lines"]):
-        wav = f"{tmp}/l{i}.wav"; audio.tts_line(l["text"], vo[l["who"]], wav, tmp, fake); w = audio.read_wav(wav)
+        wav = f"{tmp}/l{i}.wav"; audio.tts_line(l["text"], vo[l["who"]], wav, tmp, fake, l["emo"]); w = audio.read_wav(wav)
         w = audio.trim(w)
         dur = len(w) / audio.SR
         tl.append(dict(i=i, text=l["text"], show=l.get("show"), sfx=l.get("sfx"), stop=l.get("stop"), scene=l.get("scene", 0), t0=t, dur=dur, who=l["who"], emo=l["emo"], ch=chunks(l["text"]), env=render.envelope(w, int(dur * FPS) + 3))); speech.append((t, w))
