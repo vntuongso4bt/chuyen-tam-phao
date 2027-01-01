@@ -10,11 +10,11 @@ def build(ep, out, fake=False, limit=None):
     lines = ep["lines"][:limit] if limit else ep["lines"]
     t = 3.4; tl = []; speech = []; events = []; prev = None
     hook = (ep.get("thumb") or {}).get("text") or ep.get("title", "")
-    hw = os.path.join(tmp, "hook.wav"); audio.tts_line(hook, voices["dan"], hw, tmp, fake); speech.append((0.55, audio.read_wav(hw))); events.append((0.3, "whoosh"))
+    hw = os.path.join(tmp, "hook.wav"); audio.tts_line(hook, voices["dan"], hw, tmp, fake, "shock"); speech.append((0.55, audio.read_wav(hw))); events.append((0.3, "whoosh"))
     moi = ep.get("moi")
     if moi: speech = [(0.1, speech[0][1])]; events = [(0.0, "thud")]; t = 0.1 + len(speech[0][1]) / audio.SR + 0.12
     for i, l in enumerate(lines):
-        wav = os.path.join(tmp, f"l{i}.wav"); audio.tts_line(l["text"], voices[l["who"]], wav, tmp, fake)
+        wav = os.path.join(tmp, f"l{i}.wav"); audio.tts_line(l["text"], voices[l["who"]], wav, tmp, fake, l.get("emo", "neutral"))
         w = audio.read_wav(wav)
         if moi: w = audio.trim(w)
         dur = len(w) / audio.SR
