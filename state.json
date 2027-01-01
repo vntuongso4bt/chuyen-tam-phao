@@ -360,15 +360,24 @@
    "yt": "EXkdl5ihANE",
    "fb": "3798042803683916",
    "thumb": 1
+  },
+  {
+   "no": 42,
+   "title": "Có phải mèo rơi từ trên cao luôn đáp đất bằng chân?",
+   "t": "2027-01-01 12:11",
+   "sec": 128,
+   "yt": "ibL3UhX9tpg",
+   "fb": "1994041808696392",
+   "thumb": 1
   }
  ],
- "count": 41,
+ "count": 42,
  "pending": [
   {
-   "fb": "3798042803683916",
-   "ans": "💡 Đáp án câu hỏi tập 41: Không. Khoảng vài trăm triệu năm nữa, Mặt Trăng nhìn từ Trái Đất sẽ quá nhỏ để che kín Mặt Trời, và nhật thực toàn phần sẽ không còn.",
-   "after": 42,
-   "yt": "EXkdl5ihANE"
+   "fb": "1994041808696392",
+   "ans": "💡 Đáp án câu hỏi tập 42: Ví dụ kinh điển: chỉ phỏng vấn người thành công rồi kết luận \"cứ liều là giàu\", mà quên đếm những người liều rồi thất bại. Giống chuyện chỉ đếm những con mèo được đưa tới phòng khám.",
+   "after": 43,
+   "yt": "ibL3UhX9tpg"
   }
  ],
  "queue_done": [
@@ -407,7 +416,8 @@
   "q28.json",
   "n01",
   "n02",
-  "n03"
+  "n03",
+  "n04"
  ],
  "shorts_done": [
   "ot",
