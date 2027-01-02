@@ -369,15 +369,24 @@
    "yt": "ibL3UhX9tpg",
    "fb": "1994041808696392",
    "thumb": 1
+  },
+  {
+   "no": 43,
+   "title": "Có phải xem video này bạn sẽ ngáp?",
+   "t": "2027-01-02 05:14",
+   "sec": 131,
+   "yt": "2j15SWf8cH4",
+   "fb": "2317932795441977",
+   "thumb": 1
   }
  ],
- "count": 42,
+ "count": 43,
  "pending": [
   {
-   "fb": "1994041808696392",
-   "ans": "💡 Đáp án câu hỏi tập 42: Ví dụ kinh điển: chỉ phỏng vấn người thành công rồi kết luận \"cứ liều là giàu\", mà quên đếm những người liều rồi thất bại. Giống chuyện chỉ đếm những con mèo được đưa tới phòng khám.",
-   "after": 43,
-   "yt": "ibL3UhX9tpg"
+   "fb": "2317932795441977",
+   "ans": "💡 Đáp án câu hỏi tập 43: Khoảng một nửa người lớn sẽ ngáp theo khi thấy, nghe hoặc chỉ nghĩ tới ngáp. Không ngáp cũng hoàn toàn bình thường.",
+   "after": 44,
+   "yt": "2j15SWf8cH4"
   }
  ],
  "queue_done": [
@@ -417,7 +426,8 @@
   "n01",
   "n02",
   "n03",
-  "n04"
+  "n04",
+  "n05"
  ],
  "shorts_done": [
   "ot",
