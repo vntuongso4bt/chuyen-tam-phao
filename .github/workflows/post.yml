@@ -1,6 +1,6 @@
 name: dang-tap
 on:
-  schedule:            # 2 tập dài: 11:30, 18:30 giờ VN; 2 video ngắn
+  schedule:            # 1 tập dài: 18:30 giờ VN; 3 video ngắn: 7:10, 11:30, 16:10 (thực tế trễ 30-60 phút)
     - cron: "30 4 * * *"
     - cron: "30 11 * * *"
     - cron: "10 0 * * *"     # video dọc ngắn, khoảng 7-8 giờ sáng VN
@@ -42,7 +42,7 @@ jobs:
           SLOT=0; [ "$H" = "11" ] && SLOT=1; [ "$H" = "14" ] && SLOT=2
           EXTRA=""; [ "$PUB" = "false" ] && EXTRA="--no-publish --force"
           [ -n "$EP" ] && EXTRA="$EXTRA --episode $EP"
-          case "$SCHED" in "10 0 * * *"|"10 9 * * *") MODE=short;; esac
+          case "$SCHED" in "10 0 * * *"|"30 4 * * *"|"10 9 * * *") MODE=short;; esac
           case "$MODE" in
             short) NP=""; [ "$PUB" = "false" ] && NP="--no-publish"; python -m tp.run --short $NP; exit $?;;
             thumbs) python -m tp.run --fix-thumbs; exit $?;;
