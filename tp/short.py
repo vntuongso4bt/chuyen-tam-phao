@@ -69,15 +69,16 @@ def frames(sp, tl, total, path):
         b = render.make_bg(nm, 7); k = H / b.height; b = b.resize((int(b.width * k), H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(3))
         sh = Image.new("RGBA", b.size, (10, 5, 40, 0)); sd = ImageDraw.Draw(sh)
         sd.rectangle([0, 0, b.width, 470], fill=(10, 5, 40, 90)); sd.rectangle([0, 1330, b.width, H], fill=(10, 5, 40, 110)); b = b.convert("RGBA"); b.alpha_composite(sh.filter(ImageFilter.GaussianBlur(60))); return b
-    bgs = [scene(x) for x in sp.get("scenes") or [sp["scene"]]]; z = 1.0
+    bgs = [scene(x) for x in sp.get("scenes") or [sp["scene"]]]; z = 1.55
     cmd = ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", path]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
     li = 0; pan = None; n = len(cs)
     for fi in range(int(total * FPS)):
         t = fi / FPS
         while li + 1 < len(tl) and t >= tl[li + 1]["t0"]: li += 1
-        L = tl[li]; lt = t - L["t0"]; talk = 0 <= lt <= L["dur"]; spk = by[L["who"]]
-        e = float(L["env"][min(len(L["env"]) - 1, int(lt * FPS))]) if talk else 0.0
+        L = tl[li]; lt = t - L["t0"]; talk = 0 <= lt <= L["dur"] or fi < 2; spk = by[L["who"]]
+        e = float(L["env"][min(len(L["env"]) - 1, max(0, int(lt * FPS)))]) if talk else 0.0
+        if fi < 2: e = 0.9      # khung đầu: miệng mở to, không đứng im
         b = bgs[L.get("scene", 0) % len(bgs)]; tp = (b.width - W) * (0.2 + 0.6 * spk.idx / max(1, n - 1)); pan = tp if pan is None else pan + (tp - pan) * 0.12
         fr = b.crop((int(pan), 0, int(pan) + W, H)).convert("RGB")
         others = [c for c in cs if c is not spk]; pos = {spk.id: (W / 2, 1.0)}
@@ -90,7 +91,7 @@ def frames(sp, tl, total, path):
         punch = 0.10 * max(0.0, 1 - lt / 0.3) if lt >= 0 else 0
         for c in sorted(cs, key=lambda c: c.k):
             me = c is spk; emo = L["emo"] if me else ("sweat" if L["emo"] == "angry" else "shock" if L["emo"] == "shock" else "neutral")
-            blink = ((t + c.idx * 1.3) % 3.4) < 0.1
+            blink = ((t + c.idx * 1.3) % 3.4) < 0.1 and t > 1
             size = int((270 + 370 * c.k) * (1 + (0.05 * e + punch if me else 0)))
             im = c.draw(emo, e if me else 0, (0, 0) if me else ((1 if spk.x > c.x else -1), 0.2), blink, size)
             hop = abs(math.sin(lt * 7)) * (12 + 26 * e) if me and talk else 5 * math.sin(t * 3 + c.idx)
@@ -108,6 +109,7 @@ def frames(sp, tl, total, path):
             if fl: fr = Image.blend(fr, Image.new("RGB", (W, H), "white"), fl)
         d = ImageDraw.Draw(fr, "RGBA")
         f, sz, ls = fit(d, sp["hook"], 940, (92, 84, 76, 68), 2)     # câu hỏi giữ trên màn hình suốt video
+        if t < 0.3: f = font(int(sz * (1 + 0.12 * (1 - t / 0.3))))      # chữ đập vào ở khung đầu
         y0 = 190
         for i, ln in enumerate(ls): outlined(d, ((W - d.textlength(ln, font=f)) / 2, y0 + i * (sz + 18)), ln, f, (255, 226, 70, 255) if i % 2 == 0 else (120, 230, 255, 255), 9)
         if sp.get("moi"): hieuung.draw(fr, L, lt, [(800, 515), (280, 515)], 250, 640); d = ImageDraw.Draw(fr, "RGBA")
@@ -139,8 +141,9 @@ def build(sp, out, fake=False):
         tl.append(dict(i=i, text=l["text"], show=l.get("show"), sfx=l.get("sfx"), stop=l.get("stop"), scene=l.get("scene", 0), t0=t, dur=dur, who=l["who"], emo=l["emo"], ch=chunks(l["text"]), env=render.envelope(w, int(dur * FPS) + 3))); speech.append((t, w))
         if sp.get("moi"): ev += hieuung.sounds(tl[-1], t)
         elif l["emo"] in audio.EMO_SFX: ev.append((t + .02, audio.EMO_SFX[l["emo"]]))
-        t += dur + 0.08 + (0.22 if l.get("stop") else 0)
+        t += dur + 0.05 + (0.22 if l.get("stop") else 0)
     total = t + 0.15
+    if sp.get("moi") and not sp["lines"][0].get("sfx"): ev.append((0.0, "thud"))
     mix = audio.mix(total, speech, ev, mood=sp.get("mood"), stops=[(x["t0"], x["t0"] + x["dur"]) for x in tl if x.get("stop")]); audio.write_wav(f"{tmp}/m.wav", mix); frames(sp, tl, total, f"{tmp}/v.mp4")
     final = f"{out}/final.mp4"
     subprocess.run(["ffmpeg", "-y", "-i", f"{tmp}/v.mp4", "-i", f"{tmp}/m.wav", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", final], check=True, stderr=subprocess.DEVNULL)
