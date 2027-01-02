@@ -378,15 +378,24 @@
    "yt": "2j15SWf8cH4",
    "fb": "2317932795441977",
    "thumb": 1
+  },
+  {
+   "no": 44,
+   "title": "Có phải sét không bao giờ đánh hai lần vào một chỗ?",
+   "t": "2027-01-02 12:00",
+   "sec": 137,
+   "yt": "u8BGYSqw9Uw",
+   "fb": "1228261456547878",
+   "thumb": 1
   }
  ],
- "count": 43,
+ "count": 44,
  "pending": [
   {
-   "fb": "2317932795441977",
-   "ans": "💡 Đáp án câu hỏi tập 43: Khoảng một nửa người lớn sẽ ngáp theo khi thấy, nghe hoặc chỉ nghĩ tới ngáp. Không ngáp cũng hoàn toàn bình thường.",
-   "after": 44,
-   "yt": "2j15SWf8cH4"
+   "fb": "1228261456547878",
+   "ans": "💡 Đáp án câu hỏi tập 44: Vì vỏ máy bay dẫn điện, dòng sét chạy vòng bên ngoài thân rồi thoát ra, giống hệt chiếc ô tô vỏ sắt.",
+   "after": 45,
+   "yt": "u8BGYSqw9Uw"
   }
  ],
  "queue_done": [
@@ -427,7 +436,8 @@
   "n02",
   "n03",
   "n04",
-  "n05"
+  "n05",
+  "n06"
  ],
  "shorts_done": [
   "ot",
